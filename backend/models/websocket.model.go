@@ -14,6 +14,7 @@ type WSHub struct {
 }
 
 type WebsocketIsland struct {
-	CPUHub    *WSHub
-	LoggerHub *WSHub
+	CPUHub     *WSHub
+	LoggerHub  *WSHub
+	SpotifyHub *WSHub
 }

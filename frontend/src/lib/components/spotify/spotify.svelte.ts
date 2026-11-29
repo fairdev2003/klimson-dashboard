@@ -13,7 +13,6 @@ class Spotify {
 	private progressInterval = 1000;
 	public gradient: string = $state('');
 
-	// Główny stan korzystający z typu, który przygotowaliśmy wcześniej
 	public spotify: SpotifyPlaybackState | null = $state(null);
 	public progress: number = $state(0);
 	public duration: number = $state(0);
@@ -93,7 +92,7 @@ class Spotify {
 		return `${min}:${sec.toString().padStart(2, '0')}`;
 	}
 
-	public getAlbumCover(): string | null {
+	public getAlbumCover(): string | undefined {
 		console.log(this.spotify?.item?.album.images[0].url);
 		return this.spotify?.item?.album.images[0].url;
 	}

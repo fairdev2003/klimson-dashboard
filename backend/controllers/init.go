@@ -59,9 +59,37 @@ func (controller GlobalController) RefreshCPU(ctx *gin.Context) {
 	}
 }
 
+func (controller GlobalController) RefreshSpotify(ctx *gin.Context) {
+
+	conn, err := helpers.Upgrader.Upgrade(ctx.Writer, ctx.Request, nil)
+	if err != nil {
+		return
+	}
+
+	controller.Hub.SpotifyHub.Mu.Lock()
+	controller.Hub.SpotifyHub.Clients[conn] = true
+	controller.Hub.SpotifyHub.Mu.Unlock()
+
+	defer func() {
+		controller.Hub.SpotifyHub.Mu.Lock()
+		delete(controller.Hub.SpotifyHub.Clients, conn)
+		controller.Hub.SpotifyHub.Mu.Unlock()
+		conn.Close()
+	}()
+
+	for {
+		_, _, err := conn.ReadMessage()
+
+		if err != nil {
+			break
+		}
+	}
+}
+
 func (controller GlobalController) RegisterRoutes() {
 
 	controller.publicPath.GET("/ws/stats/cpu", controller.RefreshCPU)
+	controller.publicPath.GET("/ws/spotify", controller.RefreshSpotify)
 
 	controller.RegisterV2StorageEndpoints()
 	controller.RegisterUserController()

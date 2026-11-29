@@ -104,6 +104,7 @@ export class ConsoleService {
 				}
 				usage_string = usage_string + ` <${argHandler.config?.auto_complete_args.join(' | ')}>`;
 			});
+
 			debug.log('Description: ', command.description);
 			debug.log('Usage: ', usage_string);
 			return;
@@ -422,7 +423,7 @@ console_service
 		const [l, f] = args;
 
 		const location = l ? l : 'Skawina';
-		const format = f ? f : '3';
+		const format = f || '3';
 
 		const controller = new AbortController();
 		console_service.activeRequests.set('weather', controller);

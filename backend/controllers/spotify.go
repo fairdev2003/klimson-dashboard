@@ -20,6 +20,8 @@ const (
 	SPOTIFY_STATUS_URL = "https://api.spotify.com/v1/me/player"
 )
 
+var spotifyResp map[string]interface{}
+
 type SpotifyAuthResponse struct {
 	AccessToken string `json:"access_token"`
 	TokenType   string `json:"token_type"`
@@ -42,6 +44,14 @@ type SpotifyTokenCache struct {
 }
 
 var tokenCache = &SpotifyTokenCache{}
+
+func SetSpotifyRaw(s map[string]interface{}) {
+	spotifyResp = s
+}
+
+func GetSpotifyRaw() map[string]interface{} {
+	return spotifyResp
+}
 
 func GetOrFetchAccessToken() (string, error) {
 	tokenCache.mu.Lock()

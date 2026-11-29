@@ -107,8 +107,10 @@ func InitRoutes() {
 	}
 	cpu_hub := helpers.NewHub("cpu")
 	logger_ws := helpers.NewHub("logger")
+	spotify := helpers.NewHub("spotify")
 	go cpu_hub.Run()
 	go logger_ws.Run()
+	go spotify.Run()
 
 	go func() {
 		ticker := time.NewTicker(2 * time.Second)
@@ -135,9 +137,25 @@ func InitRoutes() {
 			})
 		}
 	}()
+
+	go func() {
+		ticker := time.NewTicker(1 * time.Second)
+		for range ticker.C {
+			spotifyRaw, err := controllers.RequestSpotify(controllers.SPOTIFY_STATUS_URL)
+			if err != nil {
+				logger.ServerLog(err.Error())
+			}
+
+			controllers.SetSpotifyRaw(spotifyRaw)
+			logger.ServerLog(controllers.GetSpotifyRaw())
+			spotify.Send(controllers.GetSpotifyRaw())
+
+		}
+	}()
 	controller := controllers.NewQuizController(db, ctx, apiPath, adminPath, &models.WebsocketIsland{
-		CPUHub:    (*models.WSHub)(cpu_hub),
-		LoggerHub: (*models.WSHub)(logger_ws),
+		CPUHub:     (*models.WSHub)(cpu_hub),
+		LoggerHub:  (*models.WSHub)(logger_ws),
+		SpotifyHub: (*models.WSHub)(spotify),
 	}, rdb)
 	controller.RegisterRoutes()
 
