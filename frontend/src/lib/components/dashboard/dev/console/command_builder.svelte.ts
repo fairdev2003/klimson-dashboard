@@ -37,7 +37,6 @@ export class CommandBuilder {
 	public description: string | undefined;
 	private loadingState?: LoadingState;
 
-
 	constructor(public name: string) { }
 
 	addArgHandler<T>(handler: (arg: T) => any, config?: CommandConfig<T>): this {
@@ -65,8 +64,6 @@ export class CommandBuilder {
 
 		return this;
 	}
-
-
 
 	setDescription(desc: string): this {
 		this.description = desc;

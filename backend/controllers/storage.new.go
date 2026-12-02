@@ -1,14 +1,18 @@
 package controllers
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/zgierz/klimson/backend/api"
 	"github.com/zgierz/klimson/backend/logger"
 	"github.com/zgierz/klimson/backend/models"
+	"gorm.io/gorm"
 )
 
 func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
@@ -53,19 +57,34 @@ func (gc GlobalController) GetV2File(c *gin.Context) {
 	c.File(fullPath)
 }
 
+type DiskEntry struct {
+	Name     string `json:"file_name"`
+	FileType string `json:"file_type"`
+	Size     int64  `json:"size"`
+}
+
 func (gc GlobalController) GetRecords(ctx *gin.Context) {
 	filePath := ctx.Param("filepath")
-	logger.ServerLog(filePath)
-
 	var storage []models.Storage
+	err := gc.db.Debug().Where("path = ?", filePath).Find(&storage).Error
 
-	err := gc.db.Where("path = ?", filePath).Find(&storage).Error
 	if err != nil {
 		api.InternalServerErrorResponse(ctx, nil, err.Error())
 		return
 	}
+	api.SuccessResponse(ctx, gin.H{"data": storage})
+}
 
-	api.SuccessResponse(ctx, storage)
+func (gc GlobalController) DeleteAllRecords(ctx *gin.Context) {
+	result := gc.db.Session(&gorm.Session{AllowGlobalUpdate: true}).Delete(&models.Storage{})
+	if result.Error != nil {
+		api.InternalServerErrorResponse(ctx, nil, result.Error.Error())
+		return
+	}
+
+	api.SuccessResponse(ctx, gin.H{
+		"deleted_rows": result.RowsAffected,
+	})
 }
 
 type CreateFolderRequest struct {
@@ -77,35 +96,130 @@ func (gc GlobalController) CreateV2Folder(ctx *gin.Context) {
 	var req CreateFolderRequest
 
 	if err := ctx.ShouldBindJSON(&req); err != nil {
-		api.BadRequestResponse(ctx, nil, "Niepoprawne dane wejściowe: "+err.Error())
+		api.BadRequestResponse(ctx, nil, "Invalid request payload: "+err.Error())
 		return
 	}
 
-	fullPath := filepath.Join("./static/private", req.Path, req.Name)
+	req.Name = strings.TrimSpace(req.Name)
+	req.Path = strings.TrimSpace(req.Path)
 
-	err := os.MkdirAll(fullPath, 0755)
-	if err != nil {
-		api.InternalServerErrorResponse(ctx, nil, "Nie udało się stworzyć folderu: "+err.Error())
+	if req.Name == "" {
+		api.BadRequestResponse(ctx, nil, "Folder name cannot be empty")
+		return
+	}
+
+	if strings.ContainsAny(req.Name, `/\`) || req.Name == "." || req.Name == ".." {
+		api.BadRequestResponse(ctx, nil, "Invalid folder name")
+		return
+	}
+
+	if req.Path == "" {
+		req.Path = "/"
+	}
+	cleanRelPath := filepath.Clean("/" + req.Path)
+
+	baseDir := filepath.Clean("./static/private")
+	fullPath := filepath.Join(baseDir, cleanRelPath, req.Name)
+
+	if fullPath != baseDir && !strings.HasPrefix(fullPath, baseDir+string(filepath.Separator)) {
+		api.BadRequestResponse(ctx, nil, "Invalid target path")
+		return
+	}
+
+	if _, err := os.Stat(fullPath); err == nil {
+		api.BadRequestResponse(ctx, nil, "A folder with this name already exists")
+		return
+	} else if !os.IsNotExist(err) {
+		api.InternalServerErrorResponse(ctx, nil, "Failed to check directory: "+err.Error())
+		return
+	}
+
+	var existing models.Storage
+	errCheck := gc.db.Where("path = ? AND name = ? AND filetype = ?", cleanRelPath, req.Name, "folder").First(&existing).Error
+	if errCheck == nil {
+		api.BadRequestResponse(ctx, nil, "A folder with this name already exists")
+		return
+	} else if !errors.Is(errCheck, gorm.ErrRecordNotFound) {
+		api.InternalServerErrorResponse(ctx, nil, "Failed to check database: "+errCheck.Error())
+		return
+	}
+
+	if err := os.MkdirAll(fullPath, 0755); err != nil {
+		api.InternalServerErrorResponse(ctx, nil, "Failed to create folder: "+err.Error())
 		return
 	}
 
 	newFolder := &models.Storage{
 		Name:        req.Name,
-		Description: "Folder utworzony przez panel",
-		Filename:    "",
+		Description: "Folder created via dashboard",
+		Filename:    req.Name,
 		Filetype:    "folder",
-		Path:        req.Path,
+		Path:        cleanRelPath,
 	}
 
-	errDB := gc.db.Create(newFolder).Error
-	if errDB != nil {
-		api.InternalServerErrorResponse(ctx, nil, "Błąd zapisu w bazie: "+errDB.Error())
+	if errDB := gc.db.Create(newFolder).Error; errDB != nil {
+		_ = os.RemoveAll(fullPath)
+		api.InternalServerErrorResponse(ctx, nil, "Failed to save folder in database: "+errDB.Error())
 		return
 	}
 
-	api.SuccessResponse(ctx, nil, "Folder "+req.Name+" utworzony")
+	api.SuccessResponse(ctx, nil, "Folder "+req.Name+" created")
 }
 
-func (gc GlobalController) RegisterV2StorageEndpoints() {
+type RemoveFileRequest struct {
+	ID uint `json:"id" binding:"required"`
+}
 
+func (gc GlobalController) RemoveFile(ctx *gin.Context) {
+	rawID := ctx.Param("id")
+	logger.ServerLog(rawID)
+	parsedID, err := strconv.ParseUint(rawID, 10, 64)
+	if err != nil || parsedID == 0 {
+		api.BadRequestResponse(ctx, nil, "Invalid item ID")
+		return
+	}
+
+	var item models.Storage
+	if err := gc.db.Where("id = ?", parsedID).First(&item).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			api.NotFoundResponse(ctx)
+			return
+		}
+		api.InternalServerErrorResponse(ctx, nil, "Failed to fetch item: "+err.Error())
+		return
+	}
+
+	baseDir := filepath.Clean("./static/private")
+	cleanParentPath := filepath.Clean("/" + strings.TrimSpace(item.Path))
+
+	targetName := strings.TrimSpace(item.Filename)
+	if targetName == "" {
+		targetName = strings.TrimSpace(item.Name)
+	}
+
+	fullPath := filepath.Join(baseDir, cleanParentPath, targetName)
+
+	if fullPath == baseDir || !strings.HasPrefix(fullPath, baseDir+string(filepath.Separator)) {
+		api.BadRequestResponse(ctx, nil, "Invalid target path")
+		return
+	}
+
+	if item.Filetype == "folder" {
+		if err := os.RemoveAll(fullPath); err != nil && !os.IsNotExist(err) {
+			api.InternalServerErrorResponse(ctx, nil, "Failed to remove folder from disk: "+err.Error())
+			return
+		}
+	} else {
+		if err := os.Remove(fullPath); err != nil && !os.IsNotExist(err) {
+			api.InternalServerErrorResponse(ctx, nil, "Failed to remove file from disk: "+err.Error())
+			return
+		}
+	}
+
+	if err := gc.db.Delete(&item).Error; err != nil {
+		api.InternalServerErrorResponse(ctx, nil, "Failed to remove record from database: "+err.Error())
+		return
+	}
+
+	api.SuccessResponse(ctx, nil, "Removed "+item.Name)
 }

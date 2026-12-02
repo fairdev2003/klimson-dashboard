@@ -24,7 +24,7 @@
 
 		const response = await api.storage_v2.GetStorageRecords(storage_logic.selected_path || '');
 
-		storage_logic.storage_records = response.data;
+		storage_logic.storage_records = response.data.data;
 	}
 
 	async function UploadFile(event: Event) {
@@ -35,7 +35,7 @@
 
 		uploading = true;
 		try {
-			const response = await api.storage_v2.SendImageData(file, storage_logic.selected_path || '');
+			const response = await api.storage_v2.SendFile(file, storage_logic.selected_path || '');
 
 			if (response.data.success) {
 				toast.success('Success!');
@@ -50,14 +50,16 @@
 	}
 </script>
 
-<div class="flex flex-col">
-	{@render StorageHeader()}
-	<div class="flex flex-wrap gap-4 px-4">
-		{#each storage_logic.storage_records as storage_record}
-			<StorageCard {storage_record} path={params.path} />
-		{/each}
+{#if storage_logic.storage_records}
+	<div class="flex flex-col">
+		{@render StorageHeader()}
+		<div class="flex flex-wrap gap-4 px-4">
+			{#each storage_logic.storage_records as storage_record}
+				<StorageCard {storage_record} path={params.path} />
+			{/each}
+		</div>
 	</div>
-</div>
+{/if}
 
 {#snippet StorageHeader()}
 	<p>{storage_logic.selected_path}</p>
@@ -74,17 +76,24 @@
 			<Button
 				theme="base"
 				onclick={async () => {
-					const response = await api.storage_v2.CreateFolder('test', storage_logic.selected_path);
+					const response = await api.storage_v2.CreateFolder(
+						'test',
+						storage_logic.selected_path.trim()
+					);
 
 					console.log(response.data);
-				}}>Create a folder</Button
+				}}
 			>
+				Create a folder
+			</Button>
 			<Button
 				theme="secondary"
 				onclick={() => {
 					fileInput.click();
-				}}>Upload a file</Button
+				}}
 			>
+				Upload a file
+			</Button>
 		</div>
 	</div>
 {/snippet}

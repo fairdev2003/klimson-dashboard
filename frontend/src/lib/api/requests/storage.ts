@@ -1,5 +1,5 @@
 import type { AxiosInstance } from 'axios';
-import type { ServerResponse } from '../types';
+import type { BaseModel, ServerResponse } from '../types';
 import { Api } from '../api';
 
 export type StorageRecord = {
@@ -9,7 +9,7 @@ export type StorageRecord = {
 	modified: string;
 };
 
-export type V2StorageRecord = {
+export type V2StorageRecord = BaseModel & {
 	name: string;
 	file_type: string;
 	file_name: string;

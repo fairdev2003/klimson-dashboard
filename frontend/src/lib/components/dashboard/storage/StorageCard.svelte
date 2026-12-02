@@ -2,7 +2,9 @@
 	import { goto } from '$app/navigation';
 	import type { V2StorageRecord } from '$lib/api/requests/storage';
 	import { storage_logic } from '$lib/dashboard/storage/storage.svelte';
+	import Icon from '@iconify/svelte';
 	import { scale } from 'svelte/transition';
+	import RecordIcon from './RecordIcon.svelte';
 
 	type Props = {
 		storage_record: V2StorageRecord;
@@ -25,7 +27,8 @@
 			return;
 		}
 	}}
-	class="w-40 h-30 rounded-lg cursor-pointer bg-neutral-800/60 text-white relative"
+	class="w-40 min-h-24 flex justify-center flex-col items-center gap-y-3 text-xs h-auto p-3 rounded-lg cursor-pointer bg-neutral-800/60 text-white relative break-all"
 >
+	<RecordIcon file_name={storage_record.file_name} />
 	{storage_record.file_name}
 </div>

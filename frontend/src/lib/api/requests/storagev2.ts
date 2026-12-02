@@ -25,11 +25,18 @@ export class StorageV2 {
 		return response;
 	}
 
-	public async SendImageData(file: File, path: string) {
+	public async SendFile(file: File, path: string) {
+		let pathName: string = "";
+		if (path === "/") {
+			pathName = "/"
+		} else {
+			pathName = path
+		}
+
 		const formData = new FormData();
 		formData.append('file', file);
 		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.post(
-			`/admin/v2/storage/new-file/${path}`,
+			`/admin/v2/storage/new-file${pathName}`,
 			formData
 		);
 
@@ -37,11 +44,25 @@ export class StorageV2 {
 	}
 
 	public async CreateFolder(name: string, path: string) {
-		const pathName: string = '/ ' + path;
+		let pathName: string = "";
+		if (path === "/") {
+			pathName = "/"
+		} else {
+			pathName = path
+		}
+
 
 		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.post(
 			`/admin/v2/storage/create-folder`,
 			{ name: name, path: pathName }
+		);
+
+		return response;
+	}
+
+	public async RemoveFile(id: string) {
+		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.delete(
+			`/admin/v2/storage/remove/${id}`
 		);
 
 		return response;

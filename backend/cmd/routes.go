@@ -147,7 +147,6 @@ func InitRoutes() {
 			}
 
 			controllers.SetSpotifyRaw(spotifyRaw)
-			logger.ServerLog(controllers.GetSpotifyRaw())
 			spotify.Send(controllers.GetSpotifyRaw())
 
 		}

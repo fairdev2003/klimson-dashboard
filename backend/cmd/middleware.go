@@ -8,7 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/zgierz/klimson/backend/khttp"
+	"github.com/zgierz/klimson/backend/api"
 	"github.com/zgierz/klimson/backend/logger"
 )
 
@@ -18,7 +18,7 @@ func AuthMiddleware() gin.HandlerFunc {
 
 		if err != nil {
 			logger.ErrorLog("No cooklie 'k-token'!")
-			khttp.UnauthorizedResponse(ctx, nil, "Session is unauthorized!")
+			api.UnauthorizedResponse(ctx, nil, "Session is unauthorized!")
 			return
 		}
 

@@ -91,7 +91,6 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.publicPath.GET("/ws/stats/cpu", controller.RefreshCPU)
 	controller.publicPath.GET("/ws/spotify", controller.RefreshSpotify)
 
-	controller.RegisterV2StorageEndpoints()
 	controller.RegisterUserController()
 	controller.RegisterRedisEndpoints("/redis")
 	controller.RegisterMiscEndpoints("/misc")
@@ -126,9 +125,13 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.adminPath.POST("/v2/storage/new-file/*folder", helpers.RequirePermission(permission.V2_NEW_FILE), controller.UploadNewFile)
 	controller.adminPath.GET("/v2/storage/get/*filepath", helpers.RequirePermission(permission.V2_GET_FILE), controller.GetRecords)
 	controller.adminPath.POST("/v2/storage/create-folder", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.CreateV2Folder)
+	controller.adminPath.DELETE("/v2/storage/remove/:id", controller.RemoveFile)
+
+	controller.adminPath.GET("/v2/storage/wipe", controller.DeleteAllRecords)
 
 	// spotify
 	controller.publicPath.GET("/spotify/currently_playing", controller.GetPlaybackState)
+	controller.publicPath.GET("/spotify/websocket", controller.GetPlaybackWebsocketState)
 
 	// misc
 	controller.adminPath.GET("/disk", helpers.RequirePermission(permission.DISK_INFO), controller.GetStorageLeftPercentage)

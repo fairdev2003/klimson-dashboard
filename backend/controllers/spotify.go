@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -13,7 +14,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/zgierz/klimson/backend/api"
-	"github.com/zgierz/klimson/backend/logger"
 )
 
 const (
@@ -117,21 +117,20 @@ func FetchSpotifyAccessToken() (string, error) {
 	return authResp.AccessToken, nil
 }
 
-func RequestSpotify(spotify_url string, m ...string) (map[string]interface{}, error) {
+func RequestSpotify(spotifyURL string, m ...string) (map[string]any, error) {
 	accessToken, err := GetOrFetchAccessToken()
-	logger.ServerLog(accessToken)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("fetch token: %w", err)
 	}
 
-	method := "GET"
-	if len(m) > 0 {
-		method = m[0]
+	method := http.MethodGet
+	if len(m) > 0 && m[0] != "" {
+		method = strings.ToUpper(m[0])
 	}
 
-	req, err := http.NewRequest(method, spotify_url, nil)
+	req, err := http.NewRequest(method, spotifyURL, nil)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("new request: %w", err)
 	}
 
 	req.Header.Set("Authorization", "Bearer "+accessToken)
@@ -139,7 +138,7 @@ func RequestSpotify(spotify_url string, m ...string) (map[string]interface{}, er
 	client := &http.Client{Timeout: 5 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("do request: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -148,13 +147,13 @@ func RequestSpotify(spotify_url string, m ...string) (map[string]interface{}, er
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, nil
+		bodyBytes, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("spotify HTTP %d: %s", resp.StatusCode, string(bodyBytes))
 	}
 
-	var spotifyRaw map[string]interface{}
-
+	var spotifyRaw map[string]any
 	if err := json.NewDecoder(resp.Body).Decode(&spotifyRaw); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("decode json: %w", err)
 	}
 
 	return spotifyRaw, nil
@@ -168,4 +167,8 @@ func (controller GlobalController) GetPlaybackState(ctx *gin.Context) {
 	}
 
 	api.SuccessResponse(ctx, playback_state)
+}
+
+func (controller GlobalController) GetPlaybackWebsocketState(ctx *gin.Context) {
+	api.SuccessResponse(ctx, spotifyResp)
 }

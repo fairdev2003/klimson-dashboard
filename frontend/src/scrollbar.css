@@ -6,18 +6,22 @@
 
 /* Tor, po którym porusza się suwak (Tailwind neutral-900 lub neutral-800) */
 ::-webkit-scrollbar-track {
-    background-color: #171717; /* neutral-900 */
+    background-color: #171717;
+    /* neutral-900 */
     border-radius: 9999px;
 }
 
 /* Sam uchwyt/suwak (Tailwind neutral-700) */
 ::-webkit-scrollbar-thumb {
-    background-color: #404040; /* neutral-700 */
+    background-color: #404040;
+    /* neutral-700 */
     border-radius: 9999px;
-    border: 2px solid #171717; /* Tworzy elegancki odstęp wokół suwaka */
+    border: 2px solid #171717;
+    /* Tworzy elegancki odstęp wokół suwaka */
 }
 
 /* Stan po najechaniu myszką (Tailwind neutral-500) */
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #737373; /* neutral-500 */
+    background-color: #737373;
+    /* neutral-500 */
 }

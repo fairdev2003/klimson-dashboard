@@ -38,7 +38,6 @@ class WidgetService {
 
 const widget_service = new WidgetService()
 
-
 widget_service
     .registerWidget("disk")
     .setComponent(DiskSpaceWidget)

@@ -97,8 +97,10 @@
 									stroke="currentColor"
 									stroke-width="2.5"
 									stroke-linecap="round"
-									stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+									stroke-linejoin="round"
 								>
+									<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+								</svg>
 							</span>
 						{/if}
 					</div>
@@ -133,23 +135,26 @@
 						goto('/dashboard/settings');
 					}}
 					class="cursor-pointer border-b-1 border-neutral-700/60 p-3 text-start text-neutral-400 hover:text-white"
-					>Ustawienia</button
 				>
+					Ustawienia
+				</button>
 				<button
 					onclick={() => {
 						changeAccountModalOpen = true;
 					}}
 					class="cursor-pointer border-b border-neutral-700/60 p-3 text-start text-neutral-400 hover:text-white"
-					>Zmień konto</button
 				>
+					Zmień konto
+				</button>
 				<button
 					onclick={() => {
 						localStorage.setItem('token', '');
 						goto('/login');
 					}}
 					class="cursor-pointer border-neutral-700/60 p-3 text-start text-neutral-400 hover:text-white"
-					>Wyloguj</button
 				>
+					Wyloguj
+				</button>
 			</div>
 		</div>
 	</div>

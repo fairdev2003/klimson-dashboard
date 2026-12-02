@@ -34,7 +34,6 @@ func GenerateRootToken(isContributor bool) (string, error) {
 	}
 
 	secret := os.Getenv("TOKEN")
-	logger.ServerLog(secret)
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	return token.SignedString([]byte(secret))
 }
@@ -57,7 +56,6 @@ func GenerateToken(contributor models.Contributor) (string, error) {
 	}
 
 	secret := os.Getenv("TOKEN")
-	logger.ServerLog(secret)
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	return token.SignedString([]byte(secret))
 }

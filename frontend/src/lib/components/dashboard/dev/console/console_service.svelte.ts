@@ -10,7 +10,7 @@ import Dashboard from '$lib/dashboard/dashboard.svelte';
 
 import { bold, tail, italic, span } from '$lib/terminal/style';
 import { notifications, type NotificationRecord } from '../../navbar/notification_service.svelte';
-import type { StorageRecord } from '$lib/api/requests/storage';
+import type { StorageRecord, V2StorageRecord } from '$lib/api/requests/storage';
 import { base_url } from '$lib/api/api.store';
 
 import { redirectTo } from '$lib/dashboard/stores/persist';
@@ -136,6 +136,9 @@ console_service.onUnknownCommand((input, name) => {
 	debug.system(`Type 'cmds' to view available commands.`);
 });
 
+
+
+
 console_service.onCommand((command, input) => {
 	if (!command) {
 		return;
@@ -149,6 +152,15 @@ console_service.onCommand((command, input) => {
 	debug.console(input);
 	terminal.last_record_user_iterator = -1;
 });
+
+console_service
+	.registerCommand('v2')
+	.setDescription("Operate on v2 storage endpoints")
+	.setAction(async (args) => {
+		if (args[0] === "list") {
+			const response = await api.storage_v2.GetStorageRecords("/")
+		}
+	})
 
 console_service
 	.registerCommand('clear')
@@ -346,26 +358,115 @@ console_service
 		}
 	});
 
+console_service.registerCommand("mkdir")
+	.setDescription("Creating new folder in v2 storage")
+	.setAction(async (args) => {
+		let [name] = args
+		try {
+			const response = await api.storage_v2.CreateFolder(name, Dashboard.state.current_directory)
+
+			debug.system(response.data)
+
+		} catch (error) {
+			if (axios.isAxiosError(error)) {
+				debug.log(error.response?.data)
+			}
+		}
+	})
+
+console_service.registerCommand("rm")
+	.setDescription("Removing folder or file by id")
+	.setAction(async (args) => {
+		let [id] = args
+		debug.system(id)
+		try {
+			const response = await api.storage_v2.RemoveFile(id)
+
+			debug.system(response.data)
+
+		} catch (error) {
+			if (axios.isAxiosError(error)) {
+				debug.log(error.response?.data)
+			}
+		}
+	})
+
+function pickFileFromDialog(): Promise<File | null> {
+	return new Promise((resolve) => {
+		const input = document.createElement("input");
+		input.type = "file";
+		input.onchange = () => {
+			resolve(input.files?.[0] ?? null);
+		};
+		input.oncancel = () => {
+			resolve(null);
+		};
+		input.click();
+	});
+}
+
+console_service.registerCommand("upload")
+	.setDescription("Uploading file to v2 storage")
+	.setAction(async () => {
+		try {
+			const file = await pickFileFromDialog();
+			if (!file) {
+				debug.log("Cancelled file choose");
+				return;
+			}
+
+			debug.system(Dashboard.state.current_directory + "siema")
+
+			const response = await api.storage_v2.SendFile(
+				file,
+				Dashboard.state.current_directory
+			);
+
+			debug.log(response.data.message ?? `File sent: ${file.name}`);
+		} catch (error) {
+			if (axios.isAxiosError(error)) {
+				debug.error(error.response?.data?.message ?? error.message);
+			} else {
+				debug.error(String(error));
+			}
+		}
+	});
+
+
+console_service.registerCommand("path")
+	.setDescription("Changes path")
+	.addArgHandler((arg) => { return arg }, { customName: "path", required: true, type: "string" })
+	.setAction(async (args) => {
+		let [path] = args
+
+		if (!path) {
+			debug.error("No path defined")
+			return
+		}
+
+		Dashboard.state.current_directory = path
+	})
+
 console_service
 	.registerCommand('ls')
 	.setDescription('Storage file listing')
 	.setAction(async () => {
 		let cleaned_records: string[] = [];
-		const connection_string = `/storage/list/${Dashboard.state.current_directory}`;
+		const connection_string = `/admin/v2/storage/get${Dashboard.state.current_directory}`;
 		try {
-			const response: ServerResponse<StorageRecord[]> = await api.api.get(connection_string);
+			const response: ServerResponse<{ data: V2StorageRecord[] }> = await api.api.get(connection_string);
 
-			if (response.data === null || response.data.length === 0) {
+			if (response.data === null || response.data.data.length === 0) {
 				debug.format('No files here');
 				return;
 			}
 
 			if (response.status === 200) {
-				response.data.forEach((record) => {
-					if (record.is_dir) {
-						cleaned_records.push(bold(tail(record.name, 'text-blue-500 col-span-1 font-bold')));
+				response.data.data.forEach((record) => {
+					if (record.file_type === "folder") {
+						cleaned_records.push(bold(tail(`${record.name} (ID: ${record.id})`, 'text-blue-500 col-span-1 font-bold')));
 					} else {
-						cleaned_records.push(bold(tail(record.name, 'col-span-1 font-bold')));
+						cleaned_records.push(bold(tail(`${record.name} (ID: ${record.id})`, 'col-span-1 font-bold')));
 					}
 				});
 
