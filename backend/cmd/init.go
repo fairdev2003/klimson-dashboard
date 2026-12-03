@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strconv"
 	"time"
 
@@ -19,6 +20,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 	"gorm.io/driver/postgres"
+	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
@@ -26,6 +28,7 @@ var (
 	server          *gin.Engine
 	cfg             *models.Config
 	db              *gorm.DB
+	fileDB          *gorm.DB
 	auth_token      string
 	hashed_password string
 	db_conn_string  string
@@ -86,6 +89,31 @@ func Db() *gorm.DB {
 	logger.GreenServerLog("✓ Sucessfully connected to the database")
 
 	return DB
+}
+
+func FileDb() *gorm.DB {
+	sqlitePath := "./data/storage.db"
+
+	if err := os.MkdirAll(filepath.Dir(sqlitePath), 0755); err != nil {
+		logger.ErrorLog("Failed to create sqlite directory: " + err.Error())
+		return nil
+	}
+
+	dsn := sqlitePath + "?_journal_mode=WAL&_busy_timeout=5000"
+
+	fileDB, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{})
+	if err != nil {
+		logger.ErrorLog("Failed to connect to SQLite database: " + err.Error())
+		return nil
+	}
+
+	if err := fileDB.AutoMigrate(&models.Storage{}); err != nil {
+		logger.ErrorLog("Failed to migrate SQLite database: " + err.Error())
+		return nil
+	}
+
+	logger.GreenServerLog("✓ Successfully connected to the SQLite file database")
+	return fileDB
 }
 
 func Redis() *redis.Client {
@@ -162,6 +190,7 @@ func Init() {
 	LoadConfig()
 	FetchEnvVariables()
 	db = Db()
+	fileDB = FileDb()
 	rdb = Redis()
 	AutoMigrateModels()
 	StartGinServer()

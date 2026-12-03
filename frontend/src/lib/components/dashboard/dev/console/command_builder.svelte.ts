@@ -65,6 +65,8 @@ export class CommandBuilder {
 		return this;
 	}
 
+
+
 	setDescription(desc: string): this {
 		this.description = desc;
 

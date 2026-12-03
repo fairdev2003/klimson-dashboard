@@ -29,6 +29,11 @@ func build_response(ctx *gin.Context, statusCode int, isError bool, message stri
 		}
 	}
 
+	if isError {
+		ctx.AbortWithStatusJSON(statusCode, response)
+		return
+	}
+
 	ctx.JSON(statusCode, response)
 }
 

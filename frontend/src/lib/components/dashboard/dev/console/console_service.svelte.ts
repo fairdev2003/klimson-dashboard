@@ -68,7 +68,9 @@ export class ConsoleService {
 		return this.commands.get(commandName);
 	}
 
-	public run(input: string) {
+
+
+	public async run(input: string) {
 		const regex = /[^\s"]+|"([^"]*)"/g;
 		const parts: string[] = [];
 		let match;
@@ -121,8 +123,8 @@ export class ConsoleService {
 		}
 	}
 
-	public runAndOpenTerminal(input: string) {
-		this.run(input);
+	public async runAndOpenTerminal(input: string) {
+		await this.run(input);
 
 		terminal.terminalOpened = true;
 	}
@@ -160,6 +162,7 @@ console_service
 		if (args[0] === "list") {
 			const response = await api.storage_v2.GetStorageRecords("/")
 		}
+		return "siema"
 	})
 
 console_service
@@ -173,9 +176,9 @@ console_service
 	.registerCommand('test')
 	.setDescription('Test command')
 	.setAction(async (args) => {
-		const register = console_service.getCommandsRegister();
+		const variable = console_service.run("v2")
 
-		debug.log(register);
+		debug.system(variable)
 	});
 
 console_service
@@ -430,6 +433,26 @@ console_service.registerCommand("upload")
 				debug.error(String(error));
 			}
 		}
+	});
+
+console_service.registerCommand("file")
+	.setDescription("Serves the file")
+	.setAction(async (args) => {
+		const [fileName] = args;
+		if (!fileName) {
+			debug.log("Usage: file <filename>");
+			return;
+		}
+
+		const currentDir = (Dashboard.state.current_directory || "/").replace(/^\/+|\/+$/g, "");
+		const cleanFile = String(fileName).replace(/^\/+/, "");
+		const relativePath = currentDir ? `${currentDir}/${cleanFile}` : cleanFile;
+
+		const url = `${get(base_url)}/admin/v2/storage/get-file/${relativePath}`;
+		debug.log(`Opening file: ${url}`);
+
+		window.open(url, "_blank", "noopener,noreferrer");
+
 	});
 
 

@@ -20,9 +20,10 @@ type GlobalController struct {
 	adminPath  *gin.RouterGroup
 	Hub        *models.WebsocketIsland
 	rdb        *redis.Client
+	fileDB     *gorm.DB
 }
 
-func NewQuizController(db *gorm.DB, ctx context.Context, publicPath *gin.RouterGroup, adminPath *gin.RouterGroup, hub *models.WebsocketIsland, rdb *redis.Client) GlobalController {
+func NewQuizController(db *gorm.DB, ctx context.Context, publicPath *gin.RouterGroup, adminPath *gin.RouterGroup, hub *models.WebsocketIsland, rdb *redis.Client, fileDb *gorm.DB) GlobalController {
 	return GlobalController{
 		db:         db,
 		ctx:        ctx,
@@ -30,6 +31,7 @@ func NewQuizController(db *gorm.DB, ctx context.Context, publicPath *gin.RouterG
 		adminPath:  adminPath,
 		Hub:        hub,
 		rdb:        rdb,
+		fileDB:     fileDb,
 	}
 }
 
@@ -125,7 +127,11 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.adminPath.POST("/v2/storage/new-file/*folder", helpers.RequirePermission(permission.V2_NEW_FILE), controller.UploadNewFile)
 	controller.adminPath.GET("/v2/storage/get/*filepath", helpers.RequirePermission(permission.V2_GET_FILE), controller.GetRecords)
 	controller.adminPath.POST("/v2/storage/create-folder", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.CreateV2Folder)
-	controller.adminPath.DELETE("/v2/storage/remove/:id", controller.RemoveFile)
+	controller.adminPath.DELETE("/v2/storage/remove/:id", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.RemoveFile)
+	controller.adminPath.GET("/v2/storage/get-file/*filepath", controller.GetV2File)
+	controller.adminPath.GET("/admin/v2/storage/test", func(ctx *gin.Context) {
+		ctx.JSON(200, gin.H{"test": "test"})
+	})
 
 	controller.adminPath.GET("/v2/storage/wipe", controller.DeleteAllRecords)
 

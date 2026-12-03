@@ -126,6 +126,7 @@ func RequirePermission(meta PermissionsMetadata) gin.HandlerFunc {
 			c.AbortWithStatusJSON(403, gin.H{
 				"error": "Brak uprawnień: " + meta.Name,
 			})
+			return
 		}
 	}
 }

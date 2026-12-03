@@ -155,7 +155,7 @@ func InitRoutes() {
 		CPUHub:     (*models.WSHub)(cpu_hub),
 		LoggerHub:  (*models.WSHub)(logger_ws),
 		SpotifyHub: (*models.WSHub)(spotify),
-	}, rdb)
+	}, rdb, fileDB)
 	controller.RegisterRoutes()
 
 	apiPath.POST("/login", func(c *gin.Context) {
@@ -217,7 +217,10 @@ func InitRoutes() {
 	})
 
 	apiPath.POST("/auth/logout", func(ctx *gin.Context) {
-		ctx.SetCookie("k-token", "", -1, "/", "", false, true)
+		isSecure := ctx.Request.TLS != nil || ctx.GetHeader("X-Forwarded-Proto") == "https"
+
+		ctx.SetCookie("k-token", "", -1, "/", ".klimson.dev", isSecure, true)
+		ctx.SetCookie("k-token", "", -1, "/", "", isSecure, true)
 
 		khttp.SuccessResponse(ctx, gin.H{"success": true}, "Cookie is successfully deleted!")
 	})

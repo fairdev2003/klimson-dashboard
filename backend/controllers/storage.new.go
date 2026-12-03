@@ -3,6 +3,7 @@ package controllers
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -39,7 +40,7 @@ func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 		Filetype:    file.Header.Get("Content-Type"),
 	}
 
-	errDB := gc.db.Debug().Create(storageEntry).Error
+	errDB := gc.fileDB.Debug().Create(storageEntry).Error
 	if errDB != nil {
 		fmt.Printf("BŁĄD BAZY: %v\n", errDB)
 		api.InternalServerErrorResponse(ctx, nil, errDB.Error())
@@ -47,14 +48,6 @@ func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 	}
 
 	api.SuccessResponse(ctx, nil, "Plik przesłany pomyślnie")
-}
-
-func (gc GlobalController) GetV2File(c *gin.Context) {
-	filePath := c.Param("filepath")
-
-	fullPath := "/" + filePath
-
-	c.File(fullPath)
 }
 
 type DiskEntry struct {
@@ -66,7 +59,7 @@ type DiskEntry struct {
 func (gc GlobalController) GetRecords(ctx *gin.Context) {
 	filePath := ctx.Param("filepath")
 	var storage []models.Storage
-	err := gc.db.Debug().Where("path = ?", filePath).Find(&storage).Error
+	err := gc.fileDB.Debug().Where("path = ?", filePath).Find(&storage).Error
 
 	if err != nil {
 		api.InternalServerErrorResponse(ctx, nil, err.Error())
@@ -76,7 +69,7 @@ func (gc GlobalController) GetRecords(ctx *gin.Context) {
 }
 
 func (gc GlobalController) DeleteAllRecords(ctx *gin.Context) {
-	result := gc.db.Session(&gorm.Session{AllowGlobalUpdate: true}).Delete(&models.Storage{})
+	result := gc.fileDB.Session(&gorm.Session{AllowGlobalUpdate: true}).Delete(&models.Storage{})
 	if result.Error != nil {
 		api.InternalServerErrorResponse(ctx, nil, result.Error.Error())
 		return
@@ -135,7 +128,7 @@ func (gc GlobalController) CreateV2Folder(ctx *gin.Context) {
 	}
 
 	var existing models.Storage
-	errCheck := gc.db.Where("path = ? AND name = ? AND filetype = ?", cleanRelPath, req.Name, "folder").First(&existing).Error
+	errCheck := gc.fileDB.Where("path = ? AND name = ? AND filetype = ?", cleanRelPath, req.Name, "folder").First(&existing).Error
 	if errCheck == nil {
 		api.BadRequestResponse(ctx, nil, "A folder with this name already exists")
 		return
@@ -157,7 +150,7 @@ func (gc GlobalController) CreateV2Folder(ctx *gin.Context) {
 		Path:        cleanRelPath,
 	}
 
-	if errDB := gc.db.Create(newFolder).Error; errDB != nil {
+	if errDB := gc.fileDB.Create(newFolder).Error; errDB != nil {
 		_ = os.RemoveAll(fullPath)
 		api.InternalServerErrorResponse(ctx, nil, "Failed to save folder in database: "+errDB.Error())
 		return
@@ -180,7 +173,7 @@ func (gc GlobalController) RemoveFile(ctx *gin.Context) {
 	}
 
 	var item models.Storage
-	if err := gc.db.Where("id = ?", parsedID).First(&item).Error; err != nil {
+	if err := gc.fileDB.Where("id = ?", parsedID).First(&item).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			api.NotFoundResponse(ctx)
 			return
@@ -216,10 +209,60 @@ func (gc GlobalController) RemoveFile(ctx *gin.Context) {
 		}
 	}
 
-	if err := gc.db.Delete(&item).Error; err != nil {
+	if err := gc.fileDB.Delete(&item).Error; err != nil {
 		api.InternalServerErrorResponse(ctx, nil, "Failed to remove record from database: "+err.Error())
 		return
 	}
 
 	api.SuccessResponse(ctx, nil, "Removed "+item.Name)
+}
+
+func (gc GlobalController) GetV2File(ctx *gin.Context) {
+	rawParam := strings.TrimSpace(ctx.Param("filepath"))
+	if rawParam == "" {
+		api.BadRequestResponse(ctx, nil, "Missing filepath parameter")
+		return
+	}
+
+	unescaped, err := url.PathUnescape(rawParam)
+	if err != nil {
+		api.BadRequestResponse(ctx, nil, "Invalid filepath encoding")
+		return
+	}
+
+	cleanRelPath := filepath.Clean("/" + strings.TrimSpace(unescaped))
+	baseDir := filepath.Clean("./static/private")
+	fullPath := filepath.Join(baseDir, cleanRelPath)
+
+	// Zabezpieczenie przed wyjściem poza ./static/private
+	if fullPath == baseDir || !strings.HasPrefix(fullPath, baseDir+string(filepath.Separator)) {
+		api.BadRequestResponse(ctx, nil, "Invalid file path")
+		return
+	}
+
+	info, err := os.Stat(fullPath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			api.NotFoundResponse(ctx)
+			return
+		}
+		api.InternalServerErrorResponse(ctx, nil, "Failed to access file: "+err.Error())
+		return
+	}
+
+	if info.IsDir() {
+		api.BadRequestResponse(ctx, nil, "Target is a directory")
+		return
+	}
+
+	ctx.Header("Cache-Control", "no-store, no-cache, must-revalidate, private")
+	ctx.Header("Pragma", "no-cache")
+	ctx.Header("Expires", "0")
+
+	if ctx.Query("download") == "1" {
+		ctx.FileAttachment(fullPath, info.Name())
+		return
+	}
+
+	ctx.File(fullPath)
 }

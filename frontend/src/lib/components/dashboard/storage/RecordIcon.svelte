@@ -10,3 +10,4 @@
 {#if file_name.endsWith('.txt')}
 	<Icon width={50} height={50} icon="bi:file-earmark-text-fill" />
 {/if}
+
