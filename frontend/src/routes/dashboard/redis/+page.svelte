@@ -74,28 +74,34 @@
 					<p class="text-red-500">Redis Storage</p>
 				</div>
 			</Heading>
-			<span class="text-sm font-md text-neutral-400"
-				><b>Fast</b> and easy solution to store one-way data. Redis data is reactive!</span
-			>
+			<span class="text-sm font-md text-neutral-400">
+				<b>Fast</b> and easy solution to store one-way data. Redis data is reactive!
+			</span>
 			<div class="flex mt-4 gap-2 flex-wrap">
 				<button
 					onclick={() => change_view('start')}
 					class="base-label-pill"
 					class:normal-label-pill={current_view !== 'start'}
-					class:selected-label-pill={current_view === 'start'}>Current Redis Keys</button
+					class:selected-label-pill={current_view === 'start'}
 				>
+					Current Redis Keys
+				</button>
 				<button
 					class:normal-label-pill={current_view !== 'auth'}
 					class:selected-label-pill={current_view === 'auth'}
 					onclick={() => change_view('auth')}
-					class="base-label-pill">Authorization</button
+					class="base-label-pill"
 				>
+					Authorization
+				</button>
 				<button
 					class:normal-label-pill={current_view !== 'react'}
 					class:selected-label-pill={current_view === 'react'}
 					onclick={() => change_view('react')}
-					class="base-label-pill">Reactive State</button
+					class="base-label-pill"
 				>
+					Reactive State
+				</button>
 			</div>
 		</div>
 
@@ -109,8 +115,10 @@
 						onclick={() => {
 							redisWritableForm = { value: '', key: '' };
 							addRedisRecordModalOpened = !addRedisRecordModalOpened;
-						}}>Add new key</Button
+						}}
 					>
+						Add new key
+					</Button>
 				</div>
 			{/if}
 			{#if current_view === 'auth'}
@@ -120,8 +128,10 @@
 						onclick={() => {
 							redisWritableForm = { value: '', key: '' };
 							addRedisRecordModalOpened = !addRedisRecordModalOpened;
-						}}>New key authorization</Button
+						}}
 					>
+						New key authorization
+					</Button>
 				</div>
 			{/if}
 		</div>
@@ -415,3 +425,8 @@
 		</div>
 	</div>
 </RDBModal>
+
+<svelte:head>
+	<title>Redis</title>
+	<meta name="description" content="View redis store" />
+</svelte:head>

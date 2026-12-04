@@ -126,6 +126,7 @@ func (controller GlobalController) RegisterRoutes() {
 
 	controller.adminPath.POST("/v2/storage/new-file/*folder", helpers.RequirePermission(permission.V2_NEW_FILE), controller.UploadNewFile)
 	controller.adminPath.GET("/v2/storage/get/*filepath", helpers.RequirePermission(permission.V2_GET_FILE), controller.GetRecords)
+	controller.adminPath.GET("/v2/storage/get-latest", controller.GetLatestRecords)
 	controller.adminPath.POST("/v2/storage/create-folder", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.CreateV2Folder)
 	controller.adminPath.DELETE("/v2/storage/remove/:id", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.RemoveFile)
 	controller.adminPath.GET("/v2/storage/get-file/*filepath", controller.GetV2File)

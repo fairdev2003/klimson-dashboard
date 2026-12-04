@@ -519,15 +519,19 @@ console_service
 
 			Dashboard.state.current_directory = splitted.join('/');
 
+
 			return;
 		}
 
 		if (Dashboard.state.current_directory.endsWith('/')) {
 			Dashboard.state.current_directory = Dashboard.state.current_directory + `${dir}`;
+			terminal.set_terminal_naming({ name: terminal.terminal_naming?.name, path: Dashboard.state.current_directory })
 			return;
 		}
 
-		Dashboard.state.current_directory = Dashboard.state.current_directory + `/${dir}`;
+		Dashboard.state.current_directory = Dashboard.state.current_directory + `${dir}`;
+		terminal.set_terminal_naming({ name: terminal.terminal_naming?.name, path: Dashboard.state.current_directory })
+
 		debug.log('Current Directory: ', Dashboard.state.current_directory);
 	});
 

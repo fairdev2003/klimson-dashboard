@@ -129,6 +129,7 @@ func Redis() *redis.Client {
 	response, err := client.Ping(ctx).Result()
 	if err != nil {
 		logger.ErrorLog("Error during connecting to redis database: %v", err)
+
 	}
 
 	logger.GreenServerLog("✓ Connected to redis storage successfully with message: ", response)

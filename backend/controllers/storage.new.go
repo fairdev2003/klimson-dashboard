@@ -68,6 +68,19 @@ func (gc GlobalController) GetRecords(ctx *gin.Context) {
 	api.SuccessResponse(ctx, gin.H{"data": storage})
 }
 
+func (gc GlobalController) GetLatestRecords(ctx *gin.Context) {
+	var storage []models.Storage
+	err := gc.fileDB.Debug().
+		Order("id DESC").
+		Limit(5).
+		Find(&storage).Error
+
+	if err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+	api.SuccessResponse(ctx, gin.H{"data": storage})
+}
 func (gc GlobalController) DeleteAllRecords(ctx *gin.Context) {
 	result := gc.fileDB.Session(&gorm.Session{AllowGlobalUpdate: true}).Delete(&models.Storage{})
 	if result.Error != nil {

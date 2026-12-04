@@ -34,16 +34,14 @@
 		onclick={() => redirectTo(content)}
 		class:selected={$route === content.route}
 		class:normal={$route !== content.route}
-		class="h-8 cursor-pointer relative flex items-center group overflow-hidden w-full"
+		class="p-3 py-4 cursor-pointer rounded-md relative flex items-center group overflow-hidden w-full"
 	>
-		{@render RouteRecordIndicator($route === content.route)}
-
 		{@render ChildComponentsDropdown(content.child ? true : false)}
 
 		<div class="flex items-center gap-2 px-4">
 			{#if content && content.icon}
 				<Icon icon={content.icon} />
-				<p>{content.name}</p>
+				<p class="text-sm">{content.name}</p>
 			{/if}
 		</div>
 	</button>
@@ -55,8 +53,6 @@
 					class:selected={$route === child.route}
 					class:normal={$route !== child.route}
 				>
-					{@render RouteRecordIndicator($route === child.route)}
-
 					<div class=" flex items-center gap-2 px-4">
 						{#if child && child.icon}
 							<Icon icon={child.icon} />
@@ -94,10 +90,10 @@
 	@import 'tailwindcss';
 
 	.selected {
-		@apply bg-blue-700/40;
+		@apply bg-blue-500/20 text-blue-500 transition-colors;
 	}
 
 	.normal {
-		@apply hover:bg-white/10 hover:border-blue-800/60 text-neutral-400;
+		@apply hover:bg-white/10 hover:border-blue-800/60 text-neutral-400 transition-colors;
 	}
 </style>

@@ -25,6 +25,17 @@ export class StorageV2 {
 		return response;
 	}
 
+	public async GetLatestStorageRecords(): Promise<ServerResponse<{ data: V2StorageRecord[] }>> {
+
+		const response: ServerResponse<V2StorageRecord[]> = await this.api.get(
+			`/admin/v2/storage/get-latest`
+		);
+
+		return response;
+	}
+
+
+
 	public async SendFile(file: File, path: string) {
 		let pathName: string = "";
 		if (path === "/") {

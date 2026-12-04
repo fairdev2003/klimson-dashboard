@@ -60,7 +60,7 @@
 {/if}
 
 <div
-	style="width: {$sidebar_open ? '300px' : '0px'}; transition: width 0.3s ease;"
+	style="width: {$sidebar_open ? '250px' : '0px'}; transition: width 0.3s ease;"
 	class="sticky left-0 top-16.25 h-dvh z-500 overflow-auto flex flex-col"
 >
 	{#if $sidebar_open}
@@ -73,12 +73,10 @@
 				$sidebar_open = false;
 			}}
 		>
-			<div class="m-5">
+			<!-- <div class="m-5">
 				<SidebarPill />
-			</div>
+			</div> -->
 			<nav>
-				<StarredContents />
-				<LatestUserContents />
 				<DashboardContents />
 			</nav>
 		</div>

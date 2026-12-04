@@ -11,8 +11,8 @@ type TerminalSavedInput = {
 };
 
 export type TerminalNaming = {
-	name: string;
-	path: string;
+	name?: string;
+	path?: string;
 };
 
 export type TerminalPage = 'user' | 'http' | 'only-logs';
