@@ -5,7 +5,7 @@ import type {
 } from '$lib/components/dashboard/sidebar/sidebar.types';
 
 class Constants {
-	public TerminalNaming: TerminalNaming = { name: 'dashboard', path: 'main' };
+	public TerminalNaming: TerminalNaming = { name: 'dashboard', path: '/main' };
 	public SidebarContents: SidebarItems = contents;
 
 	public retrieveSidebarSlugs(): string[] {

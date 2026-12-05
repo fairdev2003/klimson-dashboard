@@ -14,11 +14,11 @@ export class StorageV2 {
 		this.api = api;
 	}
 
-	public async GetStorageRecords(path: string): Promise<ServerResponse<V2StorageRecord[]>> {
+	public async GetStorageRecords(path: string): Promise<ServerResponse<{ data: V2StorageRecord[] }>> {
 		const pathname = path ? path : '';
 		console.log(path);
 
-		const response: ServerResponse<V2StorageRecord[]> = await this.api.get(
+		const response: ServerResponse<{ data: V2StorageRecord[] }> = await this.api.get(
 			`/admin/v2/storage/get/${pathname}`
 		);
 
@@ -27,7 +27,7 @@ export class StorageV2 {
 
 	public async GetLatestStorageRecords(): Promise<ServerResponse<{ data: V2StorageRecord[] }>> {
 
-		const response: ServerResponse<V2StorageRecord[]> = await this.api.get(
+		const response: ServerResponse<{ data: V2StorageRecord[] }> = await this.api.get(
 			`/admin/v2/storage/get-latest`
 		);
 
@@ -65,7 +65,7 @@ export class StorageV2 {
 
 		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.post(
 			`/admin/v2/storage/create-folder`,
-			{ name: name, path: pathName }
+			{ name: `${name}`, path: pathName }
 		);
 
 		return response;

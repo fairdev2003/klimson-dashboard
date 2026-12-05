@@ -22,7 +22,7 @@
 	});
 </script>
 
-<div class="flex gap-3 items-center border-b border-white/5 pb-1">
+<div class="flex gap-3 items-center border-b border-white/5">
 	<span class="text-neutral-600 flex whitespace-nowrap shrink-0 text-sm">
 		<TerminalPrefix naming={terminal.terminal_naming} />
 	</span>

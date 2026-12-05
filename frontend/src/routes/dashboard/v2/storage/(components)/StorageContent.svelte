@@ -1,0 +1,26 @@
+<script lang="ts">
+	import { onMount, untrack } from 'svelte';
+	import { api } from '$lib/api/api';
+	import { debug } from '$lib/terminal/logic';
+	import storage_service from '../storage/storage_service.svelte';
+	import StorageRecord from './StorageRecord.svelte';
+	import type { V2StorageRecord } from '$lib/api/requests/storage';
+
+	let { storage_records } = $props();
+
+	$effect(() => {
+		storage_service.storage_state.storage_records = storage_records;
+	});
+</script>
+
+<div class="col-span-16 w-full">
+	<div class="flex gap-4 p-4">
+		{#if !storage_records}
+			<p class="text-sm text-neutral-400">Loading...</p>
+		{:else}
+			{#each storage_service.storage_state.storage_records as storage_record}
+				<StorageRecord {storage_record} />
+			{/each}
+		{/if}
+	</div>
+</div>

@@ -20,7 +20,7 @@ func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 	file, err := ctx.FormFile("file")
 
 	if err != nil {
-		api.BadRequestResponse(ctx, nil, "Brak pliku w żądaniu")
+		api.BadRequestResponse(ctx, nil, "No file in response")
 		return
 	}
 
@@ -42,12 +42,12 @@ func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 
 	errDB := gc.fileDB.Debug().Create(storageEntry).Error
 	if errDB != nil {
-		fmt.Printf("BŁĄD BAZY: %v\n", errDB)
+		fmt.Printf("Database error: %v\n", errDB)
 		api.InternalServerErrorResponse(ctx, nil, errDB.Error())
 		return
 	}
 
-	api.SuccessResponse(ctx, nil, "Plik przesłany pomyślnie")
+	api.SuccessResponse(ctx, nil, "File sent successfully")
 }
 
 type DiskEntry struct {

@@ -67,7 +67,7 @@
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
 			bind:this={contentRef}
-			class="h-full bg-neutral-900/90 backdrop-blur-md border-r border-neutral-800"
+			class="h-full bg-neutral-900/90 backdrop-blur-md"
 			onmouseleave={() => {
 				if ($dashboard_config.sidebarBehavior === 'alwaysOn') return;
 				$sidebar_open = false;

@@ -11,7 +11,7 @@ export type StorageRecord = {
 
 export type V2StorageRecord = BaseModel & {
 	name: string;
-	file_type: string;
+	file_type: "image/png" | "application/pdf" | "folder" | "image/jpeg";
 	file_name: string;
 	path: string;
 	description: string;

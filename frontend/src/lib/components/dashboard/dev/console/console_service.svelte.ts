@@ -14,6 +14,7 @@ import type { StorageRecord, V2StorageRecord } from '$lib/api/requests/storage';
 import { base_url } from '$lib/api/api.store';
 
 import { redirectTo } from '$lib/dashboard/stores/persist';
+import storage_service from '../../../../../routes/dashboard/v2/storage/storage/storage_service.svelte';
 
 export class ConsoleService {
 	public activeRequests = $state(new Map<string, AbortController>());
@@ -366,7 +367,7 @@ console_service.registerCommand("mkdir")
 	.setAction(async (args) => {
 		let [name] = args
 		try {
-			const response = await api.storage_v2.CreateFolder(name, Dashboard.state.current_directory)
+			const response = await api.storage_v2.CreateFolder(name, storage_service.storage_state.storage_path)
 
 			debug.system(response.data)
 
@@ -418,11 +419,11 @@ console_service.registerCommand("upload")
 				return;
 			}
 
-			debug.system(Dashboard.state.current_directory + "siema")
+			debug.system(storage_service.storage_state.storage_path + "siema")
 
 			const response = await api.storage_v2.SendFile(
 				file,
-				Dashboard.state.current_directory
+				storage_service.storage_state.storage_path
 			);
 
 			debug.log(response.data.message ?? `File sent: ${file.name}`);
@@ -444,11 +445,12 @@ console_service.registerCommand("file")
 			return;
 		}
 
-		const currentDir = (Dashboard.state.current_directory || "/").replace(/^\/+|\/+$/g, "");
-		const cleanFile = String(fileName).replace(/^\/+/, "");
-		const relativePath = currentDir ? `${currentDir}/${cleanFile}` : cleanFile;
+		let filePath: string = ""
 
-		const url = `${get(base_url)}/admin/v2/storage/get-file/${relativePath}`;
+		filePath = storage_service.storage_state.storage_path
+
+
+		const url = `${get(base_url)}/admin/v2/storage/get-file${filePath}/${fileName}`;
 		debug.log(`Opening file: ${url}`);
 
 		window.open(url, "_blank", "noopener,noreferrer");
@@ -462,12 +464,16 @@ console_service.registerCommand("path")
 	.setAction(async (args) => {
 		let [path] = args
 
+
+
 		if (!path) {
-			debug.error("No path defined")
+			debug.error("No path provided")
 			return
 		}
 
-		Dashboard.state.current_directory = path
+		storage_service.storage_state.storage_path = path
+		debug.system(`Current path: ${get(base_url)}/admin/v2/storage/get${storage_service.storage_state.storage_path}`)
+
 	})
 
 console_service
@@ -475,7 +481,10 @@ console_service
 	.setDescription('Storage file listing')
 	.setAction(async () => {
 		let cleaned_records: string[] = [];
-		const connection_string = `/admin/v2/storage/get${Dashboard.state.current_directory}`;
+
+		debug.system(storage_service.storage_state.storage_path)
+
+		const connection_string = `/admin/v2/storage/get${storage_service.storage_state.storage_path}`;
 		try {
 			const response: ServerResponse<{ data: V2StorageRecord[] }> = await api.api.get(connection_string);
 
@@ -492,6 +501,8 @@ console_service
 						cleaned_records.push(bold(tail(`${record.name} (ID: ${record.id})`, 'col-span-1 font-bold')));
 					}
 				});
+
+				debug.system(`Current path: ${get(base_url)}/admin/v2/storage/get${storage_service.storage_state.storage_path}`)
 
 				debug.format(tail(cleaned_records.join(''), 'flex flex-wrap gap-x-10'));
 			}
@@ -510,29 +521,35 @@ console_service
 	.setDescription('Changes current directory')
 	.addArgHandler((arg) => arg, { customName: "path" })
 	.setAction(async (args) => {
-		let dir: string = args[0] || '';
+		let [dir] = args;
+		debug.log(dir)
 
-		if (dir === '..') {
-			let splitted = Dashboard.state.current_directory.split('/');
+		debug.log(storage_service.storage_state.storage_records)
+		const find = storage_service.storage_state.storage_records.find(
+			(e) => e.file_name === dir || e.name === dir
+		);
 
-			splitted.pop();
+		if (find) {
+			let storage_path = storage_service.storage_state.storage_path
+			if (storage_service.storage_state.storage_path = "/") {
 
-			Dashboard.state.current_directory = splitted.join('/');
+				storage_service.storage_state.storage_path = storage_service.storage_state.storage_path + find.file_name
+			} else {
+				storage_service.storage_state.storage_path = storage_service.storage_state.storage_path + "/" + find.file_name
+			}
+			try {
+				const response = await api.storage_v2.GetStorageRecords(storage_service.storage_state.storage_path)
 
 
-			return;
+				storage_service.storage_state.storage_records = response.data.data
+			} catch (error) {
+				debug.error(error)
+			}
+
+		} else {
+			debug.error("Directory not found")
 		}
 
-		if (Dashboard.state.current_directory.endsWith('/')) {
-			Dashboard.state.current_directory = Dashboard.state.current_directory + `${dir}`;
-			terminal.set_terminal_naming({ name: terminal.terminal_naming?.name, path: Dashboard.state.current_directory })
-			return;
-		}
-
-		Dashboard.state.current_directory = Dashboard.state.current_directory + `${dir}`;
-		terminal.set_terminal_naming({ name: terminal.terminal_naming?.name, path: Dashboard.state.current_directory })
-
-		debug.log('Current Directory: ', Dashboard.state.current_directory);
 	});
 
 console_service
@@ -858,7 +875,7 @@ console_service
 		}
 	});
 
-console_service.registerCommand('klimsonfetch').setDescription("Server info inspired by neofetch").setAction(async () => {
+console_service.registerCommand('klimsonfetch').setDescription("Server info inspired by fastfetch").setAction(async () => {
 	try {
 		const response = await api.misc.Fastfetch();
 
