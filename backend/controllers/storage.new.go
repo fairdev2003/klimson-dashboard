@@ -38,6 +38,7 @@ func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 		Filename:    file.Filename,
 		Path:        folderPath,
 		Filetype:    file.Header.Get("Content-Type"),
+		FileSize:    file.Size,
 	}
 
 	errDB := gc.fileDB.Debug().Create(storageEntry).Error
@@ -161,6 +162,7 @@ func (gc GlobalController) CreateV2Folder(ctx *gin.Context) {
 		Filename:    req.Name,
 		Filetype:    "folder",
 		Path:        cleanRelPath,
+		FileSize:    0,
 	}
 
 	if errDB := gc.fileDB.Create(newFolder).Error; errDB != nil {

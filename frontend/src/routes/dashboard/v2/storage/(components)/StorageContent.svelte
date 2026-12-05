@@ -13,8 +13,13 @@
 	});
 </script>
 
-<div class="col-span-16 w-full">
-	<div class="flex gap-4 p-4">
+<div
+	class="col-span-15 w-full"
+	onclick={() => {
+		storage_service.storage_state.SetSelectedRecord(-1);
+	}}
+>
+	<div class="flex gap-4 p-4 flex-wrap">
 		{#if !storage_records}
 			<p class="text-sm text-neutral-400">Loading...</p>
 		{:else}

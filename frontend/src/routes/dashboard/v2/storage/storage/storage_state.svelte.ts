@@ -9,6 +9,7 @@ class StorageState {
 
     public storage_records: V2StorageRecord[] = $state([])
     public storage_record: V2StorageRecord | undefined = $state()
+    public selected_record: number = $state(-1)
 
     constructor(private storage_service: StorageService) {
 
@@ -16,6 +17,10 @@ class StorageState {
 
     public SetStorageRecord(record: V2StorageRecord) {
         this.storage_record = record
+    }
+
+    public SetSelectedRecord(id: number) {
+        this.selected_record = id
     }
 
 }

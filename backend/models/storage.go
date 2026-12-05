@@ -12,4 +12,6 @@ type Storage struct {
 	Filetype string `json:"file_type" gorm:"size:50"`
 	// path to file without filename for example: /klimson.dev/images
 	Path string `json:"path" `
+
+	FileSize int64 `json:"file_size" gorm:"column:file_size"`
 }

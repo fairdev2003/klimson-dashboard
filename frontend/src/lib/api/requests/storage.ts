@@ -9,12 +9,15 @@ export type StorageRecord = {
 	modified: string;
 };
 
+export type FileType = "image/png" | "application/pdf" | "folder" | "image/jpeg" | "image/gif" | "application/vnd.rar" | "application/x-7z-compressed" | "application/zip"
+
 export type V2StorageRecord = BaseModel & {
 	name: string;
-	file_type: "image/png" | "application/pdf" | "folder" | "image/jpeg";
+	file_type: FileType;
 	file_name: string;
 	path: string;
 	description: string;
+	file_size: number
 };
 
 type FolderCreationBody = {
