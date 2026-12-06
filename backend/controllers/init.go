@@ -130,6 +130,8 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.adminPath.POST("/v2/storage/create-folder", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.CreateV2Folder)
 	controller.adminPath.DELETE("/v2/storage/remove/:id", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.RemoveFile)
 	controller.adminPath.GET("/v2/storage/get-file/*filepath", controller.GetV2File)
+	controller.adminPath.PATCH("/v2/storage/rename/*path", controller.RenameRecord)
+
 	controller.adminPath.GET("/admin/v2/storage/test", func(ctx *gin.Context) {
 		ctx.JSON(200, gin.H{"test": "test"})
 	})

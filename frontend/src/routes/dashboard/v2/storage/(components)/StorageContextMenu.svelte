@@ -3,6 +3,14 @@
 	import { base_url } from '$lib/api/api.store';
 	import { get } from 'svelte/store';
 	import Icon from '@iconify/svelte';
+	import { api } from '$lib/api/api';
+	import { debug } from '$lib/terminal/logic';
+
+	type Props = {
+		path: string;
+	};
+
+	let { path }: Props = $props();
 
 	const menu = $derived(storage_service.storage_state.context_menu);
 
@@ -77,6 +85,23 @@
 		>
 			<Icon icon="carbon:copy-link" />
 			<p>Copy Link</p>
+		</button>
+
+		<button
+			type="button"
+			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-800/40 cursor-pointer"
+			onclick={async () => {
+				try {
+					const response = await api.storage_v2.RenameRecord('/' + path, {
+						old_name: menu.storage_record?.name,
+						new_name: 'siemson'
+					});
+					debug.log(response);
+				} catch (error) {}
+			}}
+		>
+			<Icon icon="ant-design:edit-filled" />
+			<p>Rename</p>
 		</button>
 
 		<button

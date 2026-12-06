@@ -7,14 +7,18 @@
 	import type { V2StorageRecord } from '$lib/api/requests/storage';
 	import StorageContextMenu from './StorageContextMenu.svelte';
 
-	let { storage_records } = $props();
+	let { storage_records, path } = $props();
 
 	$effect(() => {
 		storage_service.storage_state.storage_records = storage_records;
 	});
+
+	$effect(() => {
+		storage_service.storage_state.storage_path = '/' + path;
+	});
 </script>
 
-<StorageContextMenu />
+<StorageContextMenu {path} />
 
 <div
 	class="col-span-15 w-full"

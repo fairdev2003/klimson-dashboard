@@ -3,14 +3,20 @@
 	import storage_service from '../storage/storage_service.svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { debug } from '$lib/terminal/logic';
+	import { console_service } from '$lib/components/dashboard/dev/console/console_service.svelte';
+
+	let pathToggled: boolean = $state(false);
 
 	type Props = {
 		path: string;
 	};
-
 	let { path }: Props = $props();
-	let currentPath = $derived(page.url.pathname);
-	let pathToggled: boolean = $state(false);
+
+	onMount(() => {
+		debug.log('Header path: ', storage_service.storage_state.storage_path);
+	});
 </script>
 
 <div class="row-span-1 grid grid-cols-20 border-b border-neutral-800 bg-neutral-900">
@@ -35,15 +41,12 @@
 	<div class="col-span-15 flex gap-1 cursor-text items-center bg-neutral-800 m-1.5 rounded-md px-3">
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div
-			class="flex gap-2"
-			onclick={() => {
-				pathToggled = !path;
-			}}
-		>
-			{#each currentPath.replace('/dashboard/v2/storage', '').split('/') as p}
-				<button class="p-1 px-2 border border-neutral-800 hover:border-blue-600 rounded-md">
-					/{p}
+		<div class="flex gap-1" onclick={() => {}}>
+			{#each path.split('/') as pathName}
+				<button
+					class="border border-neutral-800 hover:border-blue-700 hover:bg-blue-700/20 rounded-md p-1"
+				>
+					/{pathName}
 				</button>
 			{/each}
 		</div>

@@ -14,7 +14,7 @@
 </script>
 
 <div class="grid h-full grid-rows-20">
-	<StorageHeader path={params.path} />
+	<StorageHeader path={'/' + params.path} />
 	<div
 		class:row-span-19={!terminalOpened}
 		class:row-span-14={terminalOpened}

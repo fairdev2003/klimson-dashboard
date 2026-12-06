@@ -3,6 +3,7 @@ package controllers
 import (
 	"errors"
 	"fmt"
+	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -15,6 +16,59 @@ import (
 	"github.com/zgierz/klimson/backend/models"
 	"gorm.io/gorm"
 )
+
+func (gc GlobalController) RenameRecord(ctx *gin.Context) {
+	oldPath := ctx.Param("path")
+	logger.ServerLog(oldPath)
+
+	var req struct {
+		OldName string `json:"old_name"`
+		NewName string `json:"new_name"`
+	}
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Błędne dane"})
+		return
+	}
+
+	cleanNewName := filepath.Base(strings.TrimSpace(req.NewName))
+	if cleanNewName == "" || cleanNewName == "." || cleanNewName == ".." || strings.ContainsAny(cleanNewName, `/\`) {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Nieprawidłowa nazwa"})
+		return
+	}
+
+	var storage models.Storage
+	err := gc.fileDB.Debug().Where("path = ? AND name = ?", oldPath, req.OldName).First(&storage).Error
+	if err != nil {
+		api.NotFoundResponse(ctx)
+		return
+	}
+
+	cleanRelPath := strings.Trim(filepath.ToSlash(oldPath), "/")
+	oldFullPath := filepath.Join("./static/private", cleanRelPath, storage.Filename)
+	newFullPath := filepath.Join("./static/private", cleanRelPath, cleanNewName)
+
+	logger.ServerLog(oldFullPath)
+
+	if err := os.Rename(oldFullPath, newFullPath); err != nil {
+		api.InternalServerErrorResponse(ctx, nil, "Changing file name failed")
+		return
+	}
+
+	err = gc.fileDB.Debug().Model(&storage).Updates(map[string]any{
+		"filename": cleanNewName,
+		"name":     cleanNewName,
+	}).Error
+	if err != nil {
+		_ = os.Rename(newFullPath, oldFullPath)
+		api.InternalServerErrorResponse(ctx, nil, "Changing file name on the database failed")
+		return
+	}
+
+	storage.Filename = cleanNewName
+	storage.Name = cleanNewName
+
+	api.SuccessResponse(ctx, gin.H{"data": storage, "old_path": oldPath})
+}
 
 func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
 	file, err := ctx.FormFile("file")

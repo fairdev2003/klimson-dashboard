@@ -3,7 +3,7 @@ import type { BackendResponse, ServerResponse } from '$lib/api/types';
 import { debug } from '$lib/dashboard/stores/debug';
 import { get, writable } from 'svelte/store';
 import { AutoComplete, CommandBuilder } from './command_builder.svelte';
-import { goto } from '$app/navigation';
+import { goto, invalidate, invalidateAll } from '$app/navigation';
 import { terminal } from './terminal.svelte';
 import axios from 'axios';
 import Dashboard from '$lib/dashboard/dashboard.svelte';
@@ -371,12 +371,39 @@ console_service.registerCommand("mkdir")
 
 			debug.system(response.data)
 
+			await invalidateAll()
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
 				debug.log(error.response?.data)
 			}
 		}
 	})
+
+console_service.registerCommand("rename").setDescription("Renames the item").setAction(async (args) => {
+	let [old_name, new_name] = args
+
+	if (!old_name) {
+		debug.error("No file specified")
+		return
+	}
+
+	if (!new_name) {
+		debug.error("No name specified")
+		return
+	}
+
+
+	try {
+		const response = await api.storage_v2.RenameRecord(storage_service.storage_state.storage_path, { old_name, new_name })
+
+		debug.log(response.data)
+
+		await invalidateAll()
+	} catch (error) {
+		debug.error(error)
+	}
+})
+
 
 console_service.registerCommand("rm")
 	.setDescription("Removing folder or file by id")
@@ -387,6 +414,7 @@ console_service.registerCommand("rm")
 			const response = await api.storage_v2.RemoveFile(id)
 
 			debug.system(response.data)
+			await invalidateAll()
 
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
@@ -426,7 +454,9 @@ console_service.registerCommand("upload")
 				storage_service.storage_state.storage_path
 			);
 
+			await invalidateAll()
 			debug.log(response.data.message ?? `File sent: ${file.name}`);
+
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
 				debug.error(error.response?.data?.message ?? error.message);

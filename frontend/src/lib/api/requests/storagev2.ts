@@ -78,4 +78,13 @@ export class StorageV2 {
 
 		return response;
 	}
+
+	public async RenameRecord(path: string, data: { old_name: string | undefined, new_name: string | undefined }) {
+		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.patch(
+			`/admin/v2/storage/rename${path}`,
+			data
+		);
+
+		return response.data.data;
+	}
 }
