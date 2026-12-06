@@ -2,7 +2,7 @@
 	import { get } from 'svelte/store';
 	import storage_service from '../storage/storage_service.svelte';
 	import { base_url } from '$lib/api/api.store';
-	import type { FileType } from '$lib/api/requests/storage';
+
 	import Icon from '@iconify/svelte';
 	import { debug } from '$lib/terminal/logic';
 	import FileInfo from './FileInfo.svelte';
@@ -20,7 +20,7 @@
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="p-3 hover:bg-blue-500/40 flex items-center justify-center"
+		class="p-3 hover:bg-blue-500/40 flex items-center justify-center cursor-pointer"
 		onclick={() => {
 			if (!storage_service.storage_state.storage_record) {
 				return;

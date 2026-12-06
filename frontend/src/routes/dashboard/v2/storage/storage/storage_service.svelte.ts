@@ -1,4 +1,10 @@
+import { goto } from "$app/navigation";
+import type { V2StorageRecord } from "$lib/api/requests/storage";
+import { debug } from "$lib/terminal/logic";
+import { get } from "svelte/store";
 import StorageState from "./storage_state.svelte"
+import { base_url } from "$lib/api/api.store";
+import { toast } from "$lib/dashboard/stores/toast";
 
 
 class StorageService {
@@ -41,6 +47,98 @@ class StorageService {
         }).format(date);
 
         return formatted.replace(/,\s(?=[^,]+(?:AM|PM)$)/i, ' at ');
+    }
+
+    public onDoubleClickRecord(storage_record: V2StorageRecord) {
+        if (storage_record.file_type === 'folder') {
+            const folderName = (storage_record.file_name || storage_record.name || '').replace(
+                /^\/+|\/+$/g,
+                ''
+            );
+            const basePath = (storage_record.path || '').replace(/^\/+|\/+$/g, '');
+
+            const normalizedPath = [basePath, folderName].filter(Boolean).join('/');
+            const targetUrl = normalizedPath
+                ? `/dashboard/v2/storage/${normalizedPath}`
+                : '/dashboard/v2/storage';
+
+            debug.log('Navigating to folder:', targetUrl);
+            goto(targetUrl);
+            return;
+        }
+
+        const url = `${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`;
+        debug.log(`Opening file: ${url}`);
+
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    public onClickRecord(event: MouseEvent, storage_record: V2StorageRecord) {
+        event.stopPropagation();
+        if (storage_record.id) {
+            this.storage_state.SetSelectedRecord(storage_record.id);
+        }
+    }
+
+    public onMouseEnterRecord(storage_record: V2StorageRecord) {
+        this.storage_state.SetStorageRecord(storage_record);
+        debug.log(this.storage_state.storage_record?.file_type);
+    }
+
+    public onContextMenuRecord(event: MouseEvent, storage_record: V2StorageRecord) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (storage_record.id) {
+            this.storage_state.selected_record = storage_record.id;
+        }
+        this.storage_state.context_menu = {
+            open: true,
+            x: event.clientX,
+            y: event.clientY,
+            storage_record
+        };
+    }
+
+    public CloseContextMenu() {
+        this.storage_state.context_menu.open = false;
+        this.storage_state.context_menu.storage_record = null;
+    }
+
+    public CopyLinkRecord(storage_record: V2StorageRecord) {
+        if (storage_record.file_type === 'folder') {
+            const folderName = (storage_record.file_name || storage_record.name || '').replace(
+                /^\/+|\/+$/g,
+                ''
+            );
+            const basePath = (storage_record.path || '').replace(/^\/+|\/+$/g, '');
+
+            const normalizedPath = [basePath, folderName].filter(Boolean).join('/');
+            const targetUrl = normalizedPath
+                ? `/dashboard/v2/storage/${normalizedPath}`
+                : '/dashboard/v2/storage';
+
+            navigator.clipboard.writeText(targetUrl)
+            toast.show("Copied folder url to clipboard!")
+            return;
+        }
+
+        const url = `${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`;
+        navigator.clipboard.writeText(url)
+        toast.show("Copied to clipboard!")
+    }
+
+    public CopyPath(path: string) {
+        debug.log(this.storage_state.storage_path)
+    }
+
+    public SetCutRecordId(id: number) {
+
+        if (this.storage_state.cut_record === id) {
+            this.storage_state.cut_record = -1
+            return
+        }
+        this.storage_state.cut_record = id
     }
 }
 

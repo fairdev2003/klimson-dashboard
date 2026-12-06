@@ -6,6 +6,7 @@
 	import { Rows } from '@lucide/svelte';
 	import StorageTerminal from '../(components)/StorageTerminal.svelte';
 	import { debug } from '$lib/terminal/logic';
+	import StorageContextMenu from '../(components)/StorageContextMenu.svelte';
 
 	let terminalOpened: boolean = $state(false);
 

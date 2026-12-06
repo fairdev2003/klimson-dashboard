@@ -27,39 +27,19 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class={`${storage_service.storage_state.selected_record === storage_record.id ? 'bg-blue-600/20 hover:bg-blue-600/40 border border-blue-600' : 'bg-neutral-950 border border-neutral-950 hover:bg-neutral-800 hover:border hover:border-neutral-800'} rounded-md p-2 w-30 h-auto flex gap-1 flex-col cursor-pointer items-center`}
+	class:opacity-50={storage_record.id === storage_service.storage_state.cut_record}
+	class={`${storage_service.storage_state.selected_record === storage_record.id ? 'bg-blue-600/20 hover:bg-blue-600/40 border border-blue-600' : 'bg-neutral-950 border border-neutral-950 hover:bg-neutral-800 hover:border hover:border-neutral-800'}  rounded-md p-2 w-30 h-auto flex gap-1 flex-col cursor-pointer items-center`}
 	ondblclick={() => {
-		if (storage_record.file_type === 'folder') {
-			const folderName = (storage_record.file_name || storage_record.name || '').replace(
-				/^\/+|\/+$/g,
-				''
-			);
-			const basePath = (storage_record.path || '').replace(/^\/+|\/+$/g, '');
-
-			const normalizedPath = [basePath, folderName].filter(Boolean).join('/');
-			const targetUrl = normalizedPath
-				? `/dashboard/v2/storage/${normalizedPath}`
-				: '/dashboard/v2/storage';
-
-			debug.log('Navigating to folder:', targetUrl);
-			goto(targetUrl);
-			return;
-		}
-
-		const url = `${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`;
-		debug.log(`Opening file: ${url}`);
-
-		window.open(url, '_blank', 'noopener,noreferrer');
+		storage_service.onDoubleClickRecord(storage_record);
 	}}
 	onclick={(e) => {
-		e.stopPropagation();
-		if (storage_record.id) {
-			storage_service.storage_state.SetSelectedRecord(storage_record.id);
-		}
+		storage_service.onClickRecord(e, storage_record);
 	}}
 	onmouseenter={() => {
-		storage_service.storage_state.SetStorageRecord(storage_record);
-		debug.log(storage_service.storage_state.storage_record?.file_type);
+		storage_service.onMouseEnterRecord(storage_record);
+	}}
+	oncontextmenu={(e) => {
+		storage_service.onContextMenuRecord(e, storage_record);
 	}}
 >
 	<div class="flex flex-col items-center justify-center">

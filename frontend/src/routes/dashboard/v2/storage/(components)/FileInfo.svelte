@@ -44,4 +44,7 @@
 			{storage_service.formatFileDate(storage_service.storage_state.storage_record.created_at)}
 		</p>
 	</div>
+	{#if storage_service.storage_state.storage_record && ['image/png', 'image/jpeg', 'image/gif'].includes(storage_service.storage_state.storage_record.file_type)}
+
+	{/if}
 {/if}

@@ -5,6 +5,7 @@
 	import storage_service from '../storage/storage_service.svelte';
 	import StorageRecord from './StorageRecord.svelte';
 	import type { V2StorageRecord } from '$lib/api/requests/storage';
+	import StorageContextMenu from './StorageContextMenu.svelte';
 
 	let { storage_records } = $props();
 
@@ -12,6 +13,8 @@
 		storage_service.storage_state.storage_records = storage_records;
 	});
 </script>
+
+<StorageContextMenu />
 
 <div
 	class="col-span-15 w-full"
