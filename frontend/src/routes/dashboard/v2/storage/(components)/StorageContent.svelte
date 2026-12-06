@@ -1,10 +1,7 @@
 <script lang="ts">
-	import { onMount, untrack } from 'svelte';
-	import { api } from '$lib/api/api';
-	import { debug } from '$lib/terminal/logic';
 	import storage_service from '../storage/storage_service.svelte';
 	import StorageRecord from './StorageRecord.svelte';
-	import type { V2StorageRecord } from '$lib/api/requests/storage';
+	import RecordContextMenu from './RecordContextMenu.svelte';
 	import StorageContextMenu from './StorageContextMenu.svelte';
 
 	let { storage_records, path } = $props();
@@ -18,7 +15,7 @@
 	});
 </script>
 
-<StorageContextMenu {path} />
+<RecordContextMenu {path} />
 
 <div
 	class="col-span-15 w-full"

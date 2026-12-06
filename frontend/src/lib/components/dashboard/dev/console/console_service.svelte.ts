@@ -423,31 +423,18 @@ console_service.registerCommand("rm")
 		}
 	})
 
-function pickFileFromDialog(): Promise<File | null> {
-	return new Promise((resolve) => {
-		const input = document.createElement("input");
-		input.type = "file";
-		input.onchange = () => {
-			resolve(input.files?.[0] ?? null);
-		};
-		input.oncancel = () => {
-			resolve(null);
-		};
-		input.click();
-	});
-}
+
 
 console_service.registerCommand("upload")
 	.setDescription("Uploading file to v2 storage")
 	.setAction(async () => {
 		try {
-			const file = await pickFileFromDialog();
+			const file = await storage_service.PickFileFromDialog();
 			if (!file) {
 				debug.log("Cancelled file choose");
 				return;
 			}
 
-			debug.system(storage_service.storage_state.storage_path + "siema")
 
 			const response = await api.storage_v2.SendFile(
 				file,

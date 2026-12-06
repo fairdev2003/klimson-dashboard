@@ -92,7 +92,7 @@ class StorageService {
         if (storage_record.id) {
             this.storage_state.selected_record = storage_record.id;
         }
-        this.storage_state.context_menu = {
+        this.storage_state.record_context_menu = {
             open: true,
             x: event.clientX,
             y: event.clientY,
@@ -101,8 +101,22 @@ class StorageService {
     }
 
     public CloseContextMenu() {
-        this.storage_state.context_menu.open = false;
-        this.storage_state.context_menu.storage_record = null;
+        this.storage_state.record_context_menu.open = false;
+        this.storage_state.record_context_menu.storage_record = null;
+    }
+
+    public PickFileFromDialog(): Promise<File | null> {
+        return new Promise((resolve) => {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.onchange = () => {
+                resolve(input.files?.[0] ?? null);
+            };
+            input.oncancel = () => {
+                resolve(null);
+            };
+            input.click();
+        });
     }
 
     public CopyLinkRecord(storage_record: V2StorageRecord) {

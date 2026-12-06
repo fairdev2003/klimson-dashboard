@@ -11,9 +11,9 @@ type ContextMenu = {
 class StorageState {
 
 
-    public storage_path: string = '/'
+    public storage_path: string = $state('/');
 
-    public context_menu: ContextMenu = $state({
+    public record_context_menu: ContextMenu = $state({
         open: false,
         x: 0,
         y: 0,
