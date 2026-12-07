@@ -47,26 +47,40 @@
 	</div>
 
 	<div class="col-span-15 flex gap-1 cursor-text items-center bg-neutral-800 m-1.5 rounded-md px-3">
-		<div class="flex items-center gap-1">
-			<button
-				type="button"
-				class="border border-neutral-800 hover:border-blue-700 hover:bg-blue-700/20 rounded-md px-2 py-1 text-sm"
-				onclick={navigateToRoot}
-			>
-				/
-			</button>
-
-			{#each segments as segment, index}
-				<span class="text-neutral-500">/</span>
+		{#if storage_service.search.searchState.opened && storage_service.search.searchState.query}
+			<div class="text-sm flex gap-1">
+				<p>Search results for '{storage_service.search.searchState.query}'</p>
+				{#if storage_service.search.searchState.scope === 'here'}
+					<div class="flex gap-1">
+						<p>in</p>
+						<span class="text-blue-500">
+							{path}
+						</span>
+					</div>
+				{/if}
+			</div>
+		{:else}
+			<div class="flex items-center gap-1">
 				<button
 					type="button"
 					class="border border-neutral-800 hover:border-blue-700 hover:bg-blue-700/20 rounded-md px-2 py-1 text-sm"
-					onclick={() => navigateToSegment(index)}
+					onclick={navigateToRoot}
 				>
-					{segment}
+					/
 				</button>
-			{/each}
-		</div>
+
+				{#each segments as segment, index}
+					<span class="text-neutral-500">/</span>
+					<button
+						type="button"
+						class="border border-neutral-800 hover:border-blue-700 hover:bg-blue-700/20 rounded-md px-2 py-1 text-sm"
+						onclick={() => navigateToSegment(index)}
+					>
+						{segment}
+					</button>
+				{/each}
+			</div>
+		{/if}
 	</div>
 
 	<div class="col-span-3 flex gap-1 items-center justify-end px-1">
@@ -94,7 +108,15 @@
 			<p class="text-sm">Upload</p>
 		</button>
 		<button
+			onclick={() => {
+				if (storage_service.search.searchState.opened) {
+					storage_service.search.closeSearch();
+					return;
+				}
+				storage_service.search.searchState.opened = true;
+			}}
 			type="button"
+			class:bg-neutral-800={storage_service.search.searchState.opened}
 			class="w-9 h-9 flex justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500"
 		>
 			<Icon icon="ant-design:search-outlined" />

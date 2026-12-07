@@ -5,14 +5,21 @@ import { get } from "svelte/store";
 import StorageState from "./storage_state.svelte"
 import { base_url } from "$lib/api/api.store";
 import { toast } from "$lib/dashboard/stores/toast";
+import SearchService from "./search_service.svelte";
 
 
 class StorageService {
 
     private _storage_state: StorageState
+    private _search: SearchService
 
     constructor() {
         this._storage_state = new StorageState(this)
+        this._search = new SearchService(this)
+    }
+
+    public get search() {
+        return this._search
     }
 
     public get storage_state() {

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -139,16 +140,19 @@ func InitRoutes() {
 	}()
 
 	go func() {
-		ticker := time.NewTicker(1 * time.Second)
-		for range ticker.C {
-			spotifyRaw, err := controllers.RequestSpotify(controllers.SPOTIFY_STATUS_URL)
-			if err != nil {
-				logger.ServerLog(err.Error())
+		// securing main loop on prod
+		if os.Getenv("APP_ENV") != "dev" {
+			ticker := time.NewTicker(1 * time.Second)
+			for range ticker.C {
+				spotifyRaw, err := controllers.RequestSpotify(controllers.SPOTIFY_STATUS_URL)
+				if err != nil {
+					logger.ServerLog(err.Error())
+				}
+
+				controllers.SetSpotifyRaw(spotifyRaw)
+				logger.ServerLog("Spotify goruitine working")
+				spotify.Send(controllers.GetSpotifyRaw())
 			}
-
-			controllers.SetSpotifyRaw(spotifyRaw)
-			spotify.Send(controllers.GetSpotifyRaw())
-
 		}
 	}()
 	controller := controllers.NewQuizController(db, ctx, apiPath, adminPath, &models.WebsocketIsland{

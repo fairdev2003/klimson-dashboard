@@ -111,15 +111,42 @@ type DiskEntry struct {
 	Size     int64  `json:"size"`
 }
 
-func (gc GlobalController) GetRecords(ctx *gin.Context) {
-	filePath := ctx.Param("filepath")
-	var storage []models.Storage
-	err := gc.fileDB.Debug().Where("path = ?", filePath).Find(&storage).Error
+func applyPathFilter(db *gorm.DB, cleanPath string) *gorm.DB {
+	if cleanPath == "" {
+		return db.Where("path IN ?", []string{"", "/"})
+	}
+	return db.Where("path IN ?", []string{cleanPath, "/" + cleanPath})
+}
 
-	if err != nil {
+func (gc GlobalController) GetRecords(ctx *gin.Context) {
+	rawPath := ctx.Param("filepath")
+	cleanPath := strings.Trim(filepath.ToSlash(rawPath), "/")
+
+	q := strings.TrimSpace(ctx.Query("q"))
+	scope := ctx.DefaultQuery("scope", "here")
+	if scope != "here" && scope != "everywhere" {
+		scope = "here"
+	}
+
+	db := gc.fileDB.Debug().Model(&models.Storage{})
+
+	if q != "" {
+		pattern := "%" + q + "%"
+		db = db.Where("(name LIKE ? OR filename LIKE ?)", pattern, pattern)
+
+		if scope == "here" {
+			db = applyPathFilter(db, cleanPath)
+		}
+	} else {
+		db = applyPathFilter(db, cleanPath)
+	}
+
+	var storage []models.Storage
+	if err := db.Find(&storage).Error; err != nil {
 		api.InternalServerErrorResponse(ctx, nil, err.Error())
 		return
 	}
+
 	api.SuccessResponse(ctx, gin.H{"data": storage})
 }
 
