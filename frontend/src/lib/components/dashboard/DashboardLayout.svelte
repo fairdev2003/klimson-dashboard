@@ -36,7 +36,7 @@
 	oncontextmenu={(e) => handleRightClick(e)}
 	class="flex flex-col h-screen bg-primary-background ring-1 ring-black text-text"
 >
-	<header class="flex items-center bg-slate-900 mt-20">
+	<header class="flex items-center bg-slate-900 mt-12">
 		<CMSNavbar />
 	</header>
 

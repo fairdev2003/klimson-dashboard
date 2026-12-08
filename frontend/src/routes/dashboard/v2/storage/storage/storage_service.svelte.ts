@@ -107,9 +107,29 @@ class StorageService {
         };
     }
 
-    public CloseContextMenu() {
+    public onContextMenuStorage(event: MouseEvent, storage_record: V2StorageRecord) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (storage_record.id) {
+            this.storage_state.selected_record = storage_record.id;
+        }
+        this.storage_state.storage_context_menu = {
+            open: true,
+            x: event.clientX,
+            y: event.clientY,
+            storage_record
+        };
+    }
+
+    public CloseRecordContextMenu() {
         this.storage_state.record_context_menu.open = false;
         this.storage_state.record_context_menu.storage_record = null;
+    }
+
+    public CloseStorageContextMenu() {
+        this.storage_state.storage_context_menu.open = false;
+        this.storage_state.storage_context_menu.storage_record = null;
     }
 
     public PickFileFromDialog(): Promise<File | null> {

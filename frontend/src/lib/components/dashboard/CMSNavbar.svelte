@@ -38,7 +38,7 @@
 </script>
 
 <div
-	class="absolute top-0 left-0 flex h-[80px] z-110 w-full items-center justify-between border-b border-border bg-background px-5 text-[14px] text-white"
+	class="absolute top-0 left-0 flex h-12 z-110 w-full items-center justify-between border-b border-border bg-background px-5 text-[14px] text-white"
 >
 	{#if Dashboard.state.dashboard_loader_on}
 		<div
@@ -54,9 +54,9 @@
 		{@render CMSTextLogo()}
 
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
-		<div class="flex-1 max-w-sm min-w-0">
+		<!-- <div class="flex-1 max-w-sm min-w-0">
 			<SearchNavbarBox />
-		</div>
+		</div> -->
 	</div>
 
 	<!-- Prawa strona -->
@@ -68,6 +68,6 @@
 
 {#snippet CMSTextLogo()}
 	<a class="pr-5 text-text pb-2 ml-5" href="/dashboard">
-		<Icon icon="dinkie-icons:mango" width="40" height="40" />
+		<Icon icon="dinkie-icons:mango" width="25" height="25" />
 	</a>
 {/snippet}

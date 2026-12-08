@@ -20,6 +20,14 @@ class StorageState {
         storage_record: null as V2StorageRecord | null
     })
 
+    public storage_context_menu: ContextMenu = $state({
+        open: false,
+        x: 0,
+        y: 0,
+        storage_record: null as V2StorageRecord | null
+    })
+
+
 
     public storage_records: V2StorageRecord[] = $state([])
     public storage_record: V2StorageRecord | undefined = $state()

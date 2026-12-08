@@ -3,6 +3,9 @@
 	import StorageRecord from './StorageRecord.svelte';
 	import RecordContextMenu from './RecordContextMenu.svelte';
 	import StorageSearchBox from './StorageSearchBox.svelte';
+	import StorageContextMenu from './StorageContextMenu.svelte';
+	import KDEModal from './KDEModal.svelte';
+	import StorageCounter from './StorageCounter.svelte';
 
 	let { storage_records, path } = $props();
 
@@ -13,14 +16,21 @@
 	$effect(() => {
 		storage_service.storage_state.storage_path = '/' + path;
 	});
+
+	let opened = $state(true);
 </script>
 
 <RecordContextMenu {path} />
+<StorageContextMenu {path} />
 
 <div
-	class="col-span-15 w-full"
+	class="col-span-15 relative w-full"
 	onclick={() => {
 		storage_service.storage_state.SetSelectedRecord(-1);
+	}}
+	oncontextmenu={(e) => {
+		e.preventDefault();
+		storage_service.onContextMenuStorage(e, storage_records);
 	}}
 >
 	<StorageSearchBox />
@@ -37,4 +47,5 @@
 			<p class="w-full text-center text-neutral-400">No results</p>
 		{/if}
 	</div>
+	<StorageCounter {storage_records} />
 </div>

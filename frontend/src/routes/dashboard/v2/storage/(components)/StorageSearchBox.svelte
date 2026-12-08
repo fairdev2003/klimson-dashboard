@@ -13,14 +13,17 @@
 {#if storage_service.search.searchState.opened}
 	<div class="bg-neutral-900 flex flex-col p-1 gap-0.5">
 		<div class="flex gap-0.5">
-			<input
-				bind:this={storage_service.search.inputEl}
-				placeholder="Search..."
-				spellcheck={false}
-				value={storage_service.search.searchState.query}
-				oninput={(e) => storage_service.search.handleInput(e.currentTarget.value)}
-				class="h-8 w-full text-sm bg-neutral-950 border border-neutral-800 rounded-md"
-			/>
+			<div class="relative w-full h-8">
+				<input
+					bind:this={storage_service.search.inputEl}
+					placeholder="Search..."
+					spellcheck={false}
+					value={storage_service.search.searchState.query}
+					oninput={(e) => storage_service.search.handleInput(e.currentTarget.value)}
+					class="h-8 w-full text-sm bg-neutral-950 border border-neutral-800 rounded-md"
+				/>
+				<Icon icon="entypo:erase" class="absolute right-3 top-1/2 -translate-y-1/2" />
+			</div>
 
 			<button
 				type="button"
