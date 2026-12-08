@@ -38,7 +38,7 @@
 </script>
 
 <div
-	class="absolute top-0 left-0 flex h-12 z-110 w-full items-center justify-between border-b border-border bg-background px-5 text-[14px] text-white"
+	class="absolute top-0 left-0 px-3 flex h-12 z-110 w-full items-center justify-between border-b border-border bg-background text-[14px] text-white"
 >
 	{#if Dashboard.state.dashboard_loader_on}
 		<div
@@ -59,8 +59,7 @@
 		</div> -->
 	</div>
 
-	<!-- Prawa strona -->
-	<div class="flex items-center gap-6 mr-5 shrink-0">
+	<div class="flex items-center gap-1 shrink-0">
 		<Notification />
 		<PowerOffDashboard />
 	</div>

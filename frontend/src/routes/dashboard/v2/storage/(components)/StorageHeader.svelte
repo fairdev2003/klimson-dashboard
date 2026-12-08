@@ -6,6 +6,7 @@
 	import { debug } from '$lib/terminal/logic';
 	import { console_service } from '$lib/components/dashboard/dev/console/console_service.svelte';
 	import { api } from '$lib/api/api';
+	import StorageSettingsButton from './StorageSettingsButton.svelte';
 
 	type Props = {
 		path: string;
@@ -121,11 +122,6 @@
 		>
 			<Icon icon="ant-design:search-outlined" />
 		</button>
-		<button
-			type="button"
-			class="w-9 h-9 flex gap-1 justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500"
-		>
-			<Icon icon="charm:menu-hamburger" />
-		</button>
+		<StorageSettingsButton />
 	</div>
 </div>
