@@ -34,18 +34,19 @@
 		onclick={() => redirectTo(content)}
 		class:selected={$route === content.route}
 		class:normal={$route !== content.route}
-		class="p-3 py-4 cursor-pointer rounded-md relative flex items-center group overflow-hidden w-full"
+		class="h-8 w-full rounded-md relative flex items-center group overflow-hidden"
 	>
-		{@render ChildComponentsDropdown(content.child ? true : false)}
-
-		<div class="flex items-center gap-2 px-4">
+		<div class="flex w-full items-center relative gap-2 px-4">
 			{#if content && content.icon}
 				<Icon icon={content.icon} />
 				<p class="text-sm">{content.name}</p>
+				{#if content.child}
+					<Icon icon="akar-icons:chevron-right" class="absolute right-2 top-1/2 -translate-y-1/2" />
+				{/if}
 			{/if}
 		</div>
 	</button>
-	{#if opened}
+	<!-- {#if opened}
 		<div transition:slide={{ duration: 150 }} class="w-full flex flex-col gap-1 pl-6">
 			{#each content.child as child}
 				<button
@@ -62,7 +63,7 @@
 				</button>
 			{/each}
 		</div>
-	{/if}
+	{/if} -->
 </div>
 
 {#snippet RouteRecordIndicator(selected: boolean)}
@@ -90,10 +91,10 @@
 	@import 'tailwindcss';
 
 	.selected {
-		@apply bg-blue-500/20 text-blue-500 transition-colors;
+		@apply bg-blue-500 border-blue-500 text-white transition-colors;
 	}
 
 	.normal {
-		@apply hover:bg-white/10 hover:border-blue-800/60 text-neutral-400 transition-colors;
+		@apply hover:bg-blue-600/20 border border-neutral-900 hover:border-blue-500 text-neutral-400 transition-colors;
 	}
 </style>

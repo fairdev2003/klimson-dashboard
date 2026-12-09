@@ -16,6 +16,7 @@
 	import StarredContents from './StarredContents.svelte';
 	import LatestUserContents from './LatestUserContents.svelte';
 	import { toast } from '$lib/dashboard/stores/toast';
+	import StorageSettingsButton from '../../../../routes/dashboard/v2/storage/(components)/StorageSettingsButton.svelte';
 
 	let contentRef: HTMLElement | null = $state(null);
 
@@ -60,23 +61,28 @@
 {/if}
 
 <div
-	style="width: {$sidebar_open ? '250px' : '0px'}; transition: width 0.3s ease;"
+	style="width: {$sidebar_open ? '265px' : '0px'}; transition: width 0.3s ease;"
 	class="sticky left-0 top-16.25 h-dvh z-500 overflow-auto flex flex-col"
 >
 	{#if $sidebar_open}
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
 			bind:this={contentRef}
-			class="h-full bg-neutral-900/90 backdrop-blur-md"
+			class="bg-neutral-900/90backdrop-blur-md"
 			onmouseleave={() => {
 				if ($dashboard_config.sidebarBehavior === 'alwaysOn') return;
 				$sidebar_open = false;
 			}}
 		>
-			<!-- <div class="m-5">
-				<SidebarPill />
-			</div> -->
-			<nav>
+			<div class="p-2 flex gap-1 items-center">
+				<input
+					placeholder="Search..."
+					spellcheck={false}
+					class="h-8 px-2 w-full text-sm bg-neutral-950 border-0.5 focus:border-blue-600 border-neutral-800 rounded-md"
+				/>
+				<StorageSettingsButton />
+			</div>
+			<nav class="">
 				<DashboardContents />
 			</nav>
 		</div>

@@ -35,7 +35,7 @@ export default Constants;
 
 const contents: SidebarItems = [
 	{
-		icon: 'material-symbols:home',
+		icon: 'withicons-plush:home',
 		href: '/dashboard',
 		route: '/',
 		name: 'Hub',
@@ -44,7 +44,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'material-symbols:database',
+		icon: 'withicons-plush:database',
 		href: '/dashboard/database',
 		route: 'database',
 		name: 'Database Editor',
@@ -63,7 +63,7 @@ const contents: SidebarItems = [
 	},
 
 	{
-		icon: 'thesvg:craft-cms',
+		icon: 'withicons-plush:app-window',
 		href: '/dashboard/cms',
 		route: 'cms',
 		name: 'Klimson.dev',
@@ -119,7 +119,7 @@ const contents: SidebarItems = [
 		]
 	},
 	{
-		icon: 'mdi:files',
+		icon: 'withicons-plush:file',
 		href: '/dashboard/storage',
 		route: 'storage',
 		name: 'File Storage',
@@ -128,7 +128,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'mdi:files',
+		icon: 'withicons-plush:cloud',
 		href: '/dashboard/v2/storage',
 		route: 'v2/storage',
 		name: 'V2 Storage',
@@ -137,7 +137,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'mdi:tools',
+		icon: 'withicons-plush:wrench',
 		href: '/dashboard/tools',
 		route: 'tools',
 		name: 'Tools',
@@ -147,7 +147,7 @@ const contents: SidebarItems = [
 	},
 
 	{
-		icon: 'ri:todo-fill',
+		icon: 'withicons-plush:list-todo',
 		href: '/dashboard/todo',
 		route: 'todo',
 		name: 'Todo List',
@@ -156,7 +156,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'mdi:link',
+		icon: 'withicons-plush:link',
 		href: '/dashboard/routes',
 		route: 'routes',
 		name: 'API Routes',
@@ -165,7 +165,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'mdi:user-key',
+		icon: 'withicons-plush:user-pen',
 		href: '/dashboard/users?label=acc',
 		route: 'users',
 		name: 'CMS Access',
@@ -175,7 +175,7 @@ const contents: SidebarItems = [
 	}
 	,
 	{
-		icon: 'material-symbols:shield',
+		icon: 'withicons-plush:shield-check',
 		href: '/dashboard/security',
 		route: 'security',
 		name: 'Security',

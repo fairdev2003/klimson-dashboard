@@ -28,7 +28,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	class:opacity-50={storage_record.id === storage_service.storage_state.cut_record}
-	class={`${storage_service.storage_state.selected_record === storage_record.id ? 'bg-blue-600/20 hover:bg-blue-600/40 border border-blue-600' : 'bg-neutral-950 border border-neutral-950 hover:bg-neutral-800 hover:border hover:border-neutral-800'}  rounded-md p-2 w-30 h-auto flex gap-1 flex-col cursor-pointer items-center`}
+	class={`${storage_service.storage_state.selected_record === storage_record.id ? 'bg-blue-600/20 hover:bg-blue-600/40 border border-blue-600' : 'bg-neutral-950 border border-neutral-950 hover:bg-neutral-800 hover:border hover:border-neutral-800'}  rounded-md p-2 w-30 h-auto flex gap-1 flex-col items-center`}
 	ondblclick={() => {
 		storage_service.onDoubleClickRecord(storage_record);
 	}}
