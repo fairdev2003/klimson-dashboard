@@ -50,7 +50,7 @@
 			onclick={() => {
 				notificationWindowToggled = !notificationWindowToggled;
 			}}
-			class="size-9 bg-neutral-900 border border-neutral-900 hover:border-blue-700 rounded-md flex justify-center cursor-pointer items-center"
+			class="size-9 bg-neutral-900 border border-neutral-900 hover:border-blue-700 rounded-md flex justify-center items-center"
 		>
 			<Icon icon="mingcute:notification-fill" width="20" height="20" />
 		</button>

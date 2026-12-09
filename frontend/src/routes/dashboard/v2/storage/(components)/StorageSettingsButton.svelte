@@ -45,7 +45,7 @@
 			e.stopPropagation();
 			opened = !opened;
 		}}
-		class="w-9 h-9 flex gap-1 justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500 bg-neutral-900 cursor-pointer"
+		class="w-9 h-9 flex gap-1 justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500 bg-neutral-900"
 	>
 		<Icon icon="charm:menu-hamburger" />
 	</button>

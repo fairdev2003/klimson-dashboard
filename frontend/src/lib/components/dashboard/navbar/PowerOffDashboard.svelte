@@ -40,7 +40,7 @@
 	<button
 		type="button"
 		onclick={handleLogout}
-		class="rounded-md rounded-r-none p-1 px-2 h-9 hover:border-blue-600 border border-neutral-900 gap-1 text-text flex justify-center items-center text-danger bg-neutral-900 cursor-pointer"
+		class="rounded-md rounded-r-none p-1 px-2 h-9 hover:border-blue-600 border border-neutral-900 gap-1 text-text flex justify-center items-center text-danger bg-neutral-900"
 	>
 		<Icon icon="tdesign:poweroff" width="20" height="20" />
 		<p class="text-xs">Logout</p>
@@ -53,7 +53,7 @@
 				e.stopPropagation();
 				opened = !opened;
 			}}
-			class="px-1.5 h-9 flex border-l-1 items-center justify-center rounded-r-md border border-l-0 hover:border-blue-600 border-neutral-900 bg-neutral-900 cursor-pointer"
+			class="px-1.5 h-9 flex border-l-1 items-center justify-center rounded-r-md border border-l-0 hover:border-blue-600 border-neutral-900 bg-neutral-900"
 		>
 			<Icon icon="akar-icons:chevron-down-small" />
 		</button>
@@ -67,7 +67,7 @@
 			>
 				<button
 					type="button"
-					class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
+					class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700"
 					onclick={handleLogout}
 				>
 					<Icon icon="tdesign:poweroff" />
