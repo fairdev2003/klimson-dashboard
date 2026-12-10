@@ -7,6 +7,7 @@ class State {
 	public dashboard_loader_on: boolean = $state(false);
 	public current_directory: string = $state('/');
 	public dockComponent: Component | undefined = $state(BaseDockComponent);
+	public sidebarChild: SidebarItemType | undefined = $state()
 
 	public latestRoutes: SidebarItemType[] = $state([])
 

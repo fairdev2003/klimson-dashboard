@@ -18,6 +18,7 @@
 
 		if (routeRecord.child && routeRecord.child.length > 0) {
 			opened = !opened;
+			Dashboard.state.sidebarChild = routeRecord;
 		}
 
 		if (routeRecord.disabled) return;

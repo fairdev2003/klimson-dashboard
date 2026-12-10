@@ -1,0 +1,119 @@
+<script lang="ts">
+	import { debug, type FastfetchMetadata } from '$lib/dashboard/stores/debug';
+	import type { KlimsonFetchType } from '$lib/types/stats';
+	import { onMount } from 'svelte';
+
+	let { data } = $props();
+
+	export function formatTimeAgo(dateInput: string | number | Date): string {
+		const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+		const timestamp = date.getTime();
+
+		if (Number.isNaN(timestamp)) {
+			return '';
+		}
+
+		const diffSeconds = Math.round((timestamp - Date.now()) / 1000);
+		const absSeconds = Math.abs(diffSeconds);
+
+		const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+		if (absSeconds < 60) {
+			return rtf.format(diffSeconds, 'second');
+		}
+
+		const diffMinutes = Math.round(diffSeconds / 60);
+		if (Math.abs(diffMinutes) < 60) {
+			return rtf.format(diffMinutes, 'minute');
+		}
+
+		const diffHours = Math.round(diffMinutes / 60);
+		if (Math.abs(diffHours) < 24) {
+			return rtf.format(diffHours, 'hour');
+		}
+
+		const diffDays = Math.round(diffHours / 24);
+		if (Math.abs(diffDays) < 7) {
+			return rtf.format(diffDays, 'day');
+		}
+
+		const diffWeeks = Math.round(diffDays / 7);
+		if (Math.abs(diffWeeks) < 4) {
+			return rtf.format(diffWeeks, 'week');
+		}
+
+		const diffMonths = Math.round(diffDays / 30);
+		if (Math.abs(diffMonths) < 12) {
+			return rtf.format(diffMonths, 'month');
+		}
+
+		const diffYears = Math.round(diffDays / 365);
+		return rtf.format(diffYears, 'year');
+	}
+</script>
+
+<div class="flex flex-col gap-5">
+	<div class="flex w-xl justify-center gap-5">
+		<img
+			aria-hidden="true"
+			src="https://api.klimson.dev/interface/bucket/random/banana.webp"
+			alt="fastfetch-image"
+			class="size-30"
+		/>
+		<div class="flex flex-col items-center justify-center">
+			<h1 class="text-lg">Klimson Dashboard</h1>
+			<a class="text-blue-500 text-sm underline" href="https://www.klimson.dev" target="_blank">
+				https://www.klimson.dev
+			</a>
+		</div>
+	</div>
+	<div class="mt-5">
+		<h1 class="text-md text-center font-black w-3/4">Software</h1>
+		<div class="mt-2">
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Author:</p>
+				<p class="text-sm w-1/2">Jakub Klimkiewicz</p>
+			</div>
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Last Commit:</p>
+				<p class="text-sm w-1/2">
+					{#if data.github}
+						{formatTimeAgo(data.github[0].commit.author.date)}
+					{/if}
+				</p>
+			</div>
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Go version:</p>
+				<p class="text-sm w-1/2">{data.fastfetch.go_version}</p>
+			</div>
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Goroutines:</p>
+				<p class="text-sm w-1/2">{data.fastfetch.goroutines}</p>
+			</div>
+		</div>
+	</div>
+	<div>
+		<h1 class="text-md text-center font-black w-3/4">Hardware</h1>
+		<div class="mt-2">
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Operating System:</p>
+				<p class="text-sm w-1/2">{data.fastfetch.system_os}</p>
+			</div>
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Uptime:</p>
+				<p class="text-sm w-1/2">
+					{data.fastfetch.uptime}
+				</p>
+			</div>
+
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Architecture:</p>
+				<p class="text-sm w-1/2">{data.fastfetch.arch}</p>
+			</div>
+			<div class="flex gap-3">
+				<p class="text-sm w-1/4 text-right">Number of cores:</p>
+				<p class="text-sm w-1/2">{data.fastfetch.num_cpu}</p>
+			</div>
+		</div>
+	</div>
+</div>

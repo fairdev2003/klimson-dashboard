@@ -23,6 +23,8 @@
 <RecordContextMenu {path} />
 <StorageContextMenu {path} />
 
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	class="col-span-15 relative w-full"
 	onclick={() => {
@@ -44,7 +46,15 @@
 		{/if}
 
 		{#if storage_records.length === 0}
-			<p class="w-full text-center text-neutral-400">No results</p>
+			{#if storage_service.search.searchState.query}
+				<div class="flex w-full h-full items-center justify-center h-full">
+					<p class="text-neutral-400">No results matching the search</p>
+				</div>
+			{:else}
+				<div class="flex w-full items-center h-full justify-center h-full">
+					<p class="text-neutral-400">No records in current directory</p>
+				</div>
+			{/if}
 		{/if}
 	</div>
 	<StorageCounter {storage_records} />

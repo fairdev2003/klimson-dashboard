@@ -183,4 +183,69 @@ const contents: SidebarItems = [
 		slug: 'security',
 		category: 'General'
 	},
+	{
+		icon: 'withicons-skeuo:settings',
+		href: '/dashboard/settings',
+		route: 'settings',
+		name: 'Settings',
+		disabled: false,
+		slug: 'security',
+		category: 'General',
+		child: [
+			{
+				icon: 'withicons-skeuo:settings-2',
+				href: '/dashboard/settings',
+				route: '/dashboard/settings',
+				name: 'General',
+				disabled: false,
+				slug: 'settings',
+				category: 'Settings'
+			},
+			{
+				icon: 'withicons-skeuo:palette',
+				href: '/dashboard/settings/appearence',
+				route: '/dashboard/settings/appearence',
+				name: 'Appearence',
+				disabled: false,
+				slug: 'dashboard-info',
+				category: 'Settings'
+			},
+			{
+				icon: 'withicons-skeuo:monitor',
+				href: '/dashboard/settings/session',
+				route: '/dashboard/settings/session',
+				name: 'Current Session',
+				disabled: false,
+				slug: 'dashboard-info',
+				category: 'Settings'
+			},
+			{
+				icon: 'withicons-skeuo:server',
+				href: '/dashboard/settings/server',
+				route: '/dashboard/settings/server',
+				name: 'Server',
+				disabled: false,
+				slug: 'dashboard-info',
+				category: 'Settings'
+			},
+			{
+				icon: 'withicons-skeuo:user',
+				href: '/dashboard/settings/user',
+				route: '/dashboard/settings/user',
+				name: 'Account',
+				disabled: false,
+				slug: 'dashboard-info',
+				category: 'Settings'
+			},
+			{
+				icon: 'withicons-skeuo:help-circle',
+				href: '/dashboard/settings/info',
+				route: '/dashboard/settings/info',
+				name: 'About this dashboard',
+				disabled: false,
+				slug: 'dashboard-info',
+				category: 'Settings'
+			},
+		]
+	},
 ];

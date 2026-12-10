@@ -28,41 +28,6 @@
 	const current_page = $derived(settings.find((e) => e.slug === $settings_page_open)?.name);
 </script>
 
-<!-- category container -->
-<div class="col-span-2 lg:p-10 mb-10 sticky top-0">
-	<h1 class="font-bold">
-		<Heading>Categories</Heading>
-	</h1>
-	<div class="mt-5 flex flex-col gap-3">
-		{#each settings as { slug, name }}
-			<button
-				onclick={() => {
-					$settings_page_open = slug;
-				}}
-				class:selected={$settings_page_open === slug}
-				class="text-start p-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-semibold cursor-pointer transition-colors"
-				>{name}
-			</button>
-		{/each}
-	</div>
-</div>
-
-<!-- settings container -->
-<div class="col-span-8 lg:p-10 flex flex-col gap-5">
-	{#key current_page}
-		<h1 in:blur={{ duration: 300 }} class="text-3xl text-text font-bold">
-			{current_page}
-		</h1>
-	{/key}
-	<div class="">
-		{#each settings as setting}
-			{#if setting.slug === $settings_page_open}
-				<setting.component />
-			{/if}
-		{/each}
-	</div>
-</div>
-
 <style>
 	@import 'tailwindcss';
 
