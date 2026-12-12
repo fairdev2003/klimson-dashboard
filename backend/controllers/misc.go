@@ -53,6 +53,40 @@ func (controller GlobalController) Neofetch(ctx *gin.Context) {
 
 }
 
+func formatDurationHMS(d time.Duration) string {
+	if d < 0 {
+		d = 0
+	}
+	totalSeconds := int64(d.Seconds())
+	hours := totalSeconds / 3600
+	minutes := (totalSeconds % 3600) / 60
+	seconds := totalSeconds % 60
+	return fmt.Sprintf("%dh %dm %ds", hours, minutes, seconds)
+}
+
+func (controller GlobalController) GetExp(ctx *gin.Context) {
+	var exp int64
+	if val, exists := ctx.Get("exp"); exists {
+		switch v := val.(type) {
+		case int64:
+			exp = v
+		case float64:
+			exp = int64(v)
+		case int:
+			exp = int64(v)
+		}
+	}
+
+	remaining := time.Until(time.Unix(exp, 0))
+	formatted := formatDurationHMS(remaining)
+
+	api.SuccessResponse(ctx, gin.H{
+		"exp":       exp,
+		"remaining": formatted,
+		"expired":   remaining <= 0,
+	})
+}
+
 func ListFiles(folderPath string) ([]models.ListRecord, error) {
 	fullPath := "./static/uploads" + folderPath
 
@@ -160,5 +194,6 @@ func (controller GlobalController) RegisterMiscEndpoints(groupPrefix string) {
 	miscGroupAdmin := controller.adminPath.Group(groupPrefix)
 
 	miscGroupAdmin.GET("/klimson-fetch", controller.KlimsonFetch)
+	miscGroupAdmin.GET("/exp", controller.GetExp)
 
 }

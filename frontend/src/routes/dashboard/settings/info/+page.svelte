@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Dashboard from '$lib/dashboard/dashboard.svelte.js';
 	import { debug, type FastfetchMetadata } from '$lib/dashboard/stores/debug';
 	import type { KlimsonFetchType } from '$lib/types/stats';
 	import { onMount } from 'svelte';
@@ -52,7 +53,7 @@
 	}
 </script>
 
-<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-5 mt-10">
 	<div class="flex w-xl justify-center gap-5">
 		<img
 			aria-hidden="true"
@@ -68,13 +69,13 @@
 		</div>
 	</div>
 	<div class="mt-5">
-		<h1 class="text-md text-center font-black w-3/4">Software</h1>
+		<h1 class="text-md text-center font-black">Software</h1>
 		<div class="mt-2">
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Author:</p>
 				<p class="text-sm w-1/2">Jakub Klimkiewicz</p>
 			</div>
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Last Commit:</p>
 				<p class="text-sm w-1/2">
 					{#if data.github}
@@ -82,35 +83,35 @@
 					{/if}
 				</p>
 			</div>
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Go version:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.go_version}</p>
 			</div>
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Goroutines:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.goroutines}</p>
 			</div>
 		</div>
 	</div>
 	<div>
-		<h1 class="text-md text-center font-black w-3/4">Hardware</h1>
+		<h1 class="text-md text-center font-black">Hardware</h1>
 		<div class="mt-2">
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Operating System:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.system_os}</p>
 			</div>
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Uptime:</p>
 				<p class="text-sm w-1/2">
 					{data.fastfetch.uptime}
 				</p>
 			</div>
 
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Architecture:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.arch}</p>
 			</div>
-			<div class="flex gap-3">
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Number of cores:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.num_cpu}</p>
 			</div>

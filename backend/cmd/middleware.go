@@ -48,11 +48,12 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		if exp, ok := claims["exp"].(float64); ok {
-			if int64(exp) < time.Now().Unix() {
+		if expFloat, ok := claims["exp"].(float64); ok {
+			if int64(expFloat) < time.Now().Unix() {
 				ctx.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token wygasł"})
 				return
 			}
+			ctx.Set("exp", int64(expFloat))
 		}
 
 		contributor, _ := claims["contributor"].(bool)

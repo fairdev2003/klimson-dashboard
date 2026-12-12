@@ -9,15 +9,13 @@
 	type Props = { content: SidebarItemType };
 	let { content }: Props = $props();
 
-	let opened: boolean = $state(false);
-
 	function redirectTo(routeRecord: SidebarItemType) {
 		$route = content.route;
 
 		Dashboard.state.latestRoutes.push(routeRecord);
+		Dashboard.state.sidebarItem = routeRecord;
 
 		if (routeRecord.child && routeRecord.child.length > 0) {
-			opened = !opened;
 			Dashboard.state.sidebarChild = routeRecord;
 		}
 
