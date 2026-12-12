@@ -13,6 +13,7 @@ import (
 	"github.com/shirou/gopsutil/disk"
 	"github.com/shirou/gopsutil/host"
 	"github.com/zgierz/klimson/backend/api"
+	"github.com/zgierz/klimson/backend/handlers"
 	"github.com/zgierz/klimson/backend/helpers"
 	"github.com/zgierz/klimson/backend/models"
 )
@@ -62,6 +63,29 @@ func formatDurationHMS(d time.Duration) string {
 	minutes := (totalSeconds % 3600) / 60
 	seconds := totalSeconds % 60
 	return fmt.Sprintf("%dh %dm %ds", hours, minutes, seconds)
+}
+
+func setToken(ctx *gin.Context, tokenName string, token string) {
+	ctx.SetCookie(tokenName, token, 86400, "/", ".klimson.dev", false, true)
+	ctx.SetCookie(tokenName, token, 86400, "/", "", false, true)
+}
+
+func (controller GlobalController) ExtendSession(ctx *gin.Context) {
+	var isRoot = ctx.GetBool("isRoot")
+
+	if isRoot {
+		token, err := handlers.GenerateRootToken(false)
+		if err != nil {
+			api.InternalServerErrorResponse(ctx, nil, "Error during generating the token:"+err.Error())
+			return
+		}
+
+		setToken(ctx, "k-token", token)
+		api.SuccessResponse(ctx, nil, "Token successfully created")
+	} else {
+
+		api.SuccessResponse(ctx, nil, "Token successfully created")
+	}
 }
 
 func (controller GlobalController) GetExp(ctx *gin.Context) {
@@ -195,5 +219,6 @@ func (controller GlobalController) RegisterMiscEndpoints(groupPrefix string) {
 
 	miscGroupAdmin.GET("/klimson-fetch", controller.KlimsonFetch)
 	miscGroupAdmin.GET("/exp", controller.GetExp)
+	miscGroupAdmin.PATCH("/extend-session", controller.ExtendSession)
 
 }

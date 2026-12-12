@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { invalidate, invalidateAll } from '$app/navigation';
+	import { api } from '$lib/api/api.js';
+	import { debug } from '$lib/terminal/logic.js';
 	import Icon from '@iconify/svelte';
 	import { onMount } from 'svelte';
 
@@ -7,18 +10,37 @@
 	onMount(() => {
 		console.log(data);
 	});
+
+	async function extendSession() {
+		try {
+			const response = await api.api.patch('/admin/misc/extend-session');
+
+			if (response.status === 200) {
+				invalidateAll();
+			}
+		} catch (error) {
+			debug.log(error);
+		}
+	}
 </script>
 
 <div class="flex flex-col gap-5 h-full">
 	<div class="pt-5">
 		<h1 class="text-md text-center font-black">Session Info</h1>
 		<div class="mt-2">
-			<div class="flex gap-3 justify-center">
+			<div class="flex gap-3 justify-center items-center">
 				<p class="text-sm w-1/4 text-right">Time Remaining:</p>
 				<div class="text-sm w-1/2 flex gap-2 items-center">
 					<p>
 						{data.exp.remaining}
 					</p>
+					<button
+						type="button"
+						onclick={async () => extendSession()}
+						class="w-7 h-7 flex justify-center rounded-md items-center border border-neutral-950 hover:border-blue-500"
+					>
+						<Icon icon="boxicons:refresh-ccw-alt-filled" />
+					</button>
 				</div>
 			</div>
 			<div class="flex gap-3 justify-center">

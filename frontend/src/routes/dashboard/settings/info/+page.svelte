@@ -84,6 +84,22 @@
 				</p>
 			</div>
 			<div class="flex gap-3 justify-center">
+				<p class="text-sm w-1/4 text-right">Last Commit Name:</p>
+				<p class="text-sm w-1/2">
+					{#if data.github}
+						{data.github[0].commit.message}
+					{/if}
+				</p>
+			</div>
+			<div class="flex gap-3 justify-center">
+				<p class="text-sm w-1/4 text-right">Commit Author:</p>
+				<p class="text-sm w-1/2">
+					{#if data.github}
+						{data.github[0].commit.author.name}
+					{/if}
+				</p>
+			</div>
+			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Go version:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.go_version}</p>
 			</div>
