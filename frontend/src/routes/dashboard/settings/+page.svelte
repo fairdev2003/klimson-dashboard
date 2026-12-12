@@ -28,6 +28,11 @@
 	const current_page = $derived(settings.find((e) => e.slug === $settings_page_open)?.name);
 </script>
 
+<svelte:head>
+	<title>Settings - General</title>
+	<meta name="description" content="General Settings" />
+</svelte:head>
+
 <style>
 	@import 'tailwindcss';
 

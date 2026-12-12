@@ -59,7 +59,7 @@
 			aria-hidden="true"
 			src="https://api.klimson.dev/interface/bucket/random/banana.webp"
 			alt="fastfetch-image"
-			class="size-30"
+			class="size-30 rounded-lg"
 		/>
 		<div class="flex flex-col items-center justify-center">
 			<h1 class="text-lg">Klimson Dashboard</h1>
@@ -118,3 +118,8 @@
 		</div>
 	</div>
 </div>
+
+<svelte:head>
+	<title>Settings - Information</title>
+	<meta name="description" content="Dashboard Information" />
+</svelte:head>

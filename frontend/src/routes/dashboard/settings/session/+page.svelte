@@ -46,3 +46,8 @@
 		</div>
 	</div>
 </div>
+
+<svelte:head>
+	<title>Settings - Session</title>
+	<meta name="description" content="Session Settings" />
+</svelte:head>
