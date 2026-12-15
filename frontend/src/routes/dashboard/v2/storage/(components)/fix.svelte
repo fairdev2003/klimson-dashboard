@@ -7,6 +7,7 @@
 	$effect(() => {
 		// Above the async part, obtain local references to necessary $state vars.
 		// This lets the Svelte compiler know these are used for this $effect.
+		// https://github.com/sveltejs/svelte/issues/9520#issuecomment-2158918693
 		const sync = { foo, bar };
 
 		// Use the good old `.then` instead of `await` to keep TypeScript happy.

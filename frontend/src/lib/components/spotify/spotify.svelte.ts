@@ -2,9 +2,12 @@ import axios from 'axios';
 import type { SpotifyPlaybackState } from '$lib/types/spotify';
 import { base_url } from '$lib/api/api.store';
 import { get } from 'svelte/store';
+import { dev } from '$app/environment';
 
 class Spotify {
-	private readonly apiRoute = `${get(base_url)}/spotify/websocket`;
+	private readonly apiRoute: string = !dev ?
+		// preventing from rate limiting from spotify and makes spotify Happy Again :)
+		`${get(base_url)}/spotify/websocket` : `https://api.klimson.dev/spotify/websocket`;
 	private pollingInterval = 1000;
 	private progressInterval = 1000;
 	public gradient: string = $state('');
