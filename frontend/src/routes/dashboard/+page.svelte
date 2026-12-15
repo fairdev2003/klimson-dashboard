@@ -49,31 +49,48 @@
 	const settings_page_open = useLocalStorage<SettingKey>('settings_page_open', 'main');
 </script>
 
-<div
-	in:blur={{ duration: 300 }}
-	class=" p-8 py-4 text-text bg-neutral-900 h-full flex flex-col gap-5"
->
-	<div class="my-2 flex justify-between">
-		<div class="flex flex-col">
-			<Heading>Hub</Heading>
-			<span class="text-sm font-md text-secondary-text">
-				System load at: {$dashboard_load_date}
-			</span>
+<div class="h-full bg-neutral-900">
+	<div class="h-12 flex px-4 justify-between items-center border-b border-neutral-800">
+		<h2 class="text-lg">Hub</h2>
+		<div class="flex gap-1">
+			<button
+				onclick={() => {
+					settingsModalOpened = true;
+					/**
+					 * TODO
+					 */
+
+					// goto('/dashboard/settings/appearence');
+					settings_page_open.set('customization');
+				}}
+				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md cursor-pointer"
+			>
+				<Icon icon="boxicons:edit-filled" />
+			</button>
+			<button
+				onclick={() => {
+					settingsModalOpened = true;
+					/**
+					 * TODO
+					 */
+
+					// goto('/dashboard/settings/appearence');
+					settings_page_open.set('customization');
+				}}
+				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md cursor-pointer"
+			>
+				<Icon icon="boxicons:cog" />
+			</button>
 		</div>
-		<button
-			onclick={() => {
-				settingsModalOpened = true;
-				settings_page_open.set('customization');
-			}}
-			class="size-13 items-center flex justify-center hover:bg-neutral-700 rounded-xl cursor-pointer"
-		>
-			<Icon icon="boxicons:edit-filled" width="30" height="30" />
-		</button>
 	</div>
 
-	<WidgetContainer />
+	<div in:blur={{ duration: 300 }} class=" p-8 py-4 text-text bg-neutral-900 flex flex-col gap-5">
+		<div class="flex justify-between"></div>
 
-	<SecondHubContainer />
+		<WidgetContainer />
+
+		<SecondHubContainer />
+	</div>
 </div>
 
 <SettingsModal bind:opened={settingsModalOpened} />

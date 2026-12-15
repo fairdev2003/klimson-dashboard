@@ -51,7 +51,7 @@
 	<!-- Lewa strona -->
 	<div class="flex flex-1 items-center min-w-0">
 		<!-- Logo (tylko desktop) -->
-		{@render CMSTextLogo()}
+		{@render CMSLogotype()}
 
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
 		<!-- <div class="flex-1 max-w-sm min-w-0">
@@ -65,8 +65,10 @@
 	</div>
 </div>
 
-{#snippet CMSTextLogo()}
-	<a class="pr-5 text-text pb-2 ml-5" href="/dashboard">
-		<Icon icon="dinkie-icons:mango" width="25" height="25" />
+{#snippet CMSLogotype()}
+	<a class="pr-5 ml-5 flex items-center" href="/dashboard">
+		<div class="font-black text-lg items-center flex text-blue-400 p-1 px-2">
+			<h3>KD_</h3>
+		</div>
 	</a>
 {/snippet}

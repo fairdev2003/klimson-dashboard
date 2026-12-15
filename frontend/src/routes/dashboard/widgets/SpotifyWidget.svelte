@@ -16,7 +16,7 @@
 		onclick={() => {
 			goto('/dashboard/spotify');
 		}}
-		class="relative cursor-pointer text-start group rounded-xl flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border hover:ring-green-500 hover:ring-2 border-widget-border bg-widget-background"
+		class="relative cursor-pointer text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border hover:ring-green-500 hover:ring-2 border-widget-border bg-widget-background"
 	>
 		<div class="absolute group-hover:flex hidden w-full h-full bg-green-500/20"></div>
 		<div class="p-5 w-full">

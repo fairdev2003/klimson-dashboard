@@ -70,53 +70,6 @@ const contents: SidebarItems = [
 		disabled: false,
 		slug: 'users-access',
 		category: 'General',
-		child: [
-			{
-				icon: 'thesvg:craft-cms',
-				href: 'cms/stories',
-				route: 'users',
-				name: 'Stories',
-				disabled: false,
-				slug: 'users-access',
-				category: 'General'
-			},
-			{
-				icon: 'thesvg:craft-cms',
-				href: 'cms/docs',
-				route: 'users',
-				name: 'Job Documents',
-				disabled: false,
-				slug: 'users-access',
-				category: 'General'
-			},
-			{
-				icon: 'thesvg:craft-cms',
-				href: 'cms/blog',
-				route: 'users',
-				name: 'Blog',
-				disabled: false,
-				slug: 'users-access',
-				category: 'General'
-			},
-			{
-				icon: 'thesvg:craft-cms',
-				href: 'cms/server',
-				route: 'users',
-				name: 'Server Settings',
-				disabled: false,
-				slug: 'users-access',
-				category: 'General'
-			},
-			{
-				icon: 'thesvg:craft-cms',
-				href: 'cms/diary',
-				route: 'diary',
-				name: 'Diary',
-				disabled: false,
-				slug: 'diary',
-				category: 'General'
-			}
-		]
 	},
 	{
 		icon: 'withicons-plush:file',

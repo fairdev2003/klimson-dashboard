@@ -20,7 +20,7 @@
 </script>
 
 <div
-	class="relative overflow-hidden p-3 min-h-80 text-start group rounded-xl flex flex-col col-span-3 border gap-3 border-widget-border bg-widget-background"
+	class="relative overflow-hidden p-3 min-h-80 text-start group rounded-md flex flex-col col-span-3 border gap-3 border-widget-border bg-widget-background"
 >
 	<div class="flex flex-col">
 		<h2 class="text-lg font-bold">Latest Files</h2>

@@ -37,9 +37,10 @@
 					<button
 						type="button"
 						onclick={async () => extendSession()}
-						class="w-7 h-7 flex justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500"
+						class="h-7 gap-1 px-1 flex justify-center rounded-md items-center border border-neutral-900 hover:border-blue-500"
 					>
 						<Icon icon="boxicons:refresh-ccw-alt-filled" />
+						<p>Refresh</p>
 					</button>
 				</div>
 			</div>

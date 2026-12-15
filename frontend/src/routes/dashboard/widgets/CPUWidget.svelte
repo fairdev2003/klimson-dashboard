@@ -45,7 +45,7 @@
 	onclick={() => {
 		opened = !opened;
 	}}
-	class="relative overflow-hidden cursor-pointer text-start group rounded-xl flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border gap-3 hover:ring-purple-400 hover:ring-2 border-widget-border bg-widget-background"
+	class="relative overflow-hidden cursor-pointer text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border gap-3 hover:ring-purple-400 hover:ring-2 border-widget-border bg-widget-background"
 >
 	<div class="absolute group-hover:flex hidden w-full h-full bg-purple-500/20"></div>
 	{#if ws_connection_opened && cpu > 0}
