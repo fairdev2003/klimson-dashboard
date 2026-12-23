@@ -128,7 +128,7 @@
 
 <div class="relative hidden justify-center w-125 md:flex lg:flex z-100">
 	<input
-		class="h-12.5 w-full flex items-center placeholder:text-secondary-text bg-background border border-border rounded-xl px-4 outline-none"
+		class="h-8 w-full flex items-center placeholder:text-secondary-text bg-background border border-border rounded-xl px-4 outline-none"
 		bind:value
 		onclick={() => {
 			opened = true;

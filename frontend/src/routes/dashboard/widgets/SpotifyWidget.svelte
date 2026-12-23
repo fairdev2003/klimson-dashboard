@@ -16,9 +16,8 @@
 		onclick={() => {
 			goto('/dashboard/spotify');
 		}}
-		class="relative cursor-pointer text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border hover:ring-green-500 hover:ring-2 border-widget-border bg-widget-background"
+		class="relative text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 bg-widget-background"
 	>
-		<div class="absolute group-hover:flex hidden w-full h-full bg-green-500/20"></div>
 		<div class="p-5 w-full">
 			<div class="flex gap-3">
 				<img
@@ -74,12 +73,6 @@
 					<p class="text-[11px] text-secondary-text">
 						{spotifyApp.spotify.is_playing ? spotifyApp.formatMs(spotifyApp.duration) : '--'}
 					</p>
-				</div>
-
-				<div
-					class="absolute group-hover:flex hidden bottom-0 px-5 border-b-0 right-1/2 translate-x-1/2 rounded-t-lg border-2 p-1 border-neutral-700 bg-neutral-800"
-				>
-					<p class="text-xs text-white font-semibold">{spotifyApp.spotify?.device.name}</p>
 				</div>
 			</div>
 		</div>

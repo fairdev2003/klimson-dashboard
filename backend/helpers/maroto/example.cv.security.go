@@ -51,8 +51,9 @@ func GetSecCompile() core.Maroto {
 	cfg := config.NewBuilder().
 		WithPageNumber().
 		WithLeftMargin(10).
-		WithTopMargin(15).
+		WithTopMargin(10).
 		WithRightMargin(10).
+		WithBottomMargin(10).
 		Build()
 
 	mrt := maroto.New(cfg)
@@ -80,7 +81,7 @@ func GetSecCompile() core.Maroto {
 				text.New("Location: Krakow, Polska", props.Text{Top: 8, Size: 7, Align: align.Right}),
 			),
 		),
-		row.New(4),
+		row.New(3),
 	)
 
 	// SUMMARY
@@ -94,14 +95,14 @@ func GetSecCompile() core.Maroto {
 	).WithStyle(&props.Cell{BackgroundColor: getDarkBlueColor()})
 
 	m.AddRows(
-		row.New(3),
+		row.New(2),
 		row.New(12).Add(
 			text.NewCol(12, "Wszechstronny specjalista łączący wysokie standardy obsługi klienta z dbałością o bezpieczeństwo i płynne funkcjonowanie obiektu. Posiadam doświadczenie w pracy w międzynarodowym środowisku, gdzie sprawna komunikacja, empatia oraz orientacja na rozwiązywanie problemów są kluczowe. Cechuje mnie odpowiedzialność, wysoka kultura osobista, czujność oraz umiejętność profesjonalnego reprezentowania firmy w kontaktach z klientami i gośćmi.", props.Text{
 				Top:  1,
 				Size: 7.5,
 			}),
 		),
-		row.New(4),
+		row.New(3),
 	)
 
 	// WORK EXPERIENCE
@@ -115,7 +116,7 @@ func GetSecCompile() core.Maroto {
 	).WithStyle(&props.Cell{BackgroundColor: getDarkBlueColor()})
 
 	m.AddRows(
-		row.New(3),
+		row.New(2),
 		row.New(5).Add(
 			text.NewCol(8, "Specjalista ds. Obslugi Recepcji i Bezpieczenstwa", props.Text{Top: 1, Size: 8.5, Style: fontstyle.Bold}),
 			text.NewCol(4, "01.2026 - 26.06.2026", props.Text{Top: 1, Size: 8, Align: align.Right, Style: fontstyle.Italic}),
@@ -126,7 +127,7 @@ func GetSecCompile() core.Maroto {
 				Size: 7.5,
 			}),
 		),
-		row.New(3),
+		row.New(2),
 		row.New(5).Add(
 			text.NewCol(8, "Junior Sales Specialist", props.Text{Top: 1, Size: 8.5, Style: fontstyle.Bold}),
 			text.NewCol(4, "03.2024 - 10.2025", props.Text{Top: 1, Size: 8, Align: align.Right, Style: fontstyle.Italic}),
@@ -137,7 +138,7 @@ func GetSecCompile() core.Maroto {
 				Size: 7.5,
 			}),
 		),
-		row.New(3),
+		row.New(2),
 		row.New(5).Add(
 			text.NewCol(8, "Asystent w Dziale Administracji", props.Text{Top: 1, Size: 8.5, Style: fontstyle.Bold}),
 			text.NewCol(4, "07.2021 - 10.2021", props.Text{Top: 1, Size: 8, Align: align.Right, Style: fontstyle.Italic}),
@@ -148,7 +149,7 @@ func GetSecCompile() core.Maroto {
 				Size: 7.5,
 			}),
 		),
-		row.New(4),
+		row.New(3),
 	)
 
 	// EDUCATION
@@ -162,7 +163,7 @@ func GetSecCompile() core.Maroto {
 	).WithStyle(&props.Cell{BackgroundColor: getDarkBlueColor()})
 
 	m.AddRows(
-		row.New(3),
+		row.New(2),
 		row.New(5).Add(
 			text.NewCol(8, "Zespol Szkol Techniczno-Ekonomicznych w Skawinie", props.Text{Top: 1, Size: 8.5, Style: fontstyle.Bold}),
 			text.NewCol(4, "2019 - 2023", props.Text{Top: 1, Size: 8, Align: align.Right, Style: fontstyle.Italic}),
@@ -170,7 +171,7 @@ func GetSecCompile() core.Maroto {
 		row.New(4).Add(
 			text.NewCol(12, "Technik Rachunkowosci", props.Text{Size: 7.5, Style: fontstyle.Italic}),
 		),
-		row.New(3),
+		row.New(2),
 		row.New(5).Add(
 			text.NewCol(8, "Wyzsza Szkola Ekonomii i Informatyki w Krakowie", props.Text{Top: 1, Size: 8.5, Style: fontstyle.Bold}),
 			text.NewCol(4, "2024 - obecnie", props.Text{Top: 1, Size: 8, Align: align.Right, Style: fontstyle.Italic}),
@@ -178,7 +179,7 @@ func GetSecCompile() core.Maroto {
 		row.New(4).Add(
 			text.NewCol(12, "Informatyka Stosowana (studia w toku)", props.Text{Size: 7.5, Style: fontstyle.Italic}),
 		),
-		row.New(4),
+		row.New(3),
 	)
 
 	// SKILLS
@@ -192,7 +193,7 @@ func GetSecCompile() core.Maroto {
 	).WithStyle(&props.Cell{BackgroundColor: getDarkBlueColor()})
 
 	m.AddRows(
-		row.New(3),
+		row.New(2),
 		row.New(10).Add(
 			col.New(4).Add(
 				text.New("Client Service & Ops:", props.Text{Style: fontstyle.Bold, Size: 7.5}),
@@ -207,9 +208,10 @@ func GetSecCompile() core.Maroto {
 				text.New("Angielski (B2), Empatia, Kryzysy", props.Text{Top: 4, Size: 7.5}),
 			),
 		),
-		row.New(4),
+		row.New(3),
 	)
 
+	// HOBBIES
 	m.AddRow(6,
 		text.NewCol(12, "HOBBIES", props.Text{
 			Top:   1,
@@ -220,13 +222,24 @@ func GetSecCompile() core.Maroto {
 	).WithStyle(&props.Cell{BackgroundColor: getDarkBlueColor()})
 
 	m.AddRows(
-		row.New(3),
-		row.New(8).Add(
+		row.New(2),
+		row.New(11).Add(
 			text.NewCol(12, "- Aktywny tryb życia (rower, bieganie, piłka nożna)\n- Nowoczesne technologie i automatyzacja procesów\n- Komunikacja międzyludzka, psychologia relacji i gry zespołowe", props.Text{
 				Top:  0.5,
 				Size: 7.5,
 			}),
 		),
+		row.New(4),
+	)
+
+	// RODO / KLAUZULA
+	m.AddRow(14,
+		text.NewCol(12, "Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO).", props.Text{
+			Top:   1,
+			Size:  7,
+			Style: fontstyle.Italic,
+			Color: getDarkGrayColor(),
+		}),
 	)
 
 	return m

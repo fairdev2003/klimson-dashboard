@@ -1,21 +1,11 @@
 <script lang="ts">
-	import SearchNavbarBox from './SearchNavbarBox.svelte';
-	import UserSettings from './UserSettings.svelte';
-	import ContextMenu from './HashMenu.svelte';
-	import SessionExpireCounter from './SessionExpireCounter.svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import Icon from '@iconify/svelte';
-	import QuickActionButton from './QuickActionButton.svelte';
-	import { userInfo } from '$lib/dashboard/stores/store';
 	import { isMobile, mobile_sidebar_open, sidebar_open } from '$lib/dashboard/stores/persist';
 	import PowerOffDashboard from './navbar/PowerOffDashboard.svelte';
 	import { Dashboard } from '$lib/dashboard/logic';
 	import { blur } from 'svelte/transition';
-	import Logo from '$lib/assets/klimson_logo.svg';
 	import Notification from './navbar/NotificationPanel.svelte';
-	import Pixeletedsraka from '$lib/assets/Pixeletedsraka.svelte';
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
+	import SearchNavbarBox from './SearchNavbarBox.svelte';
 
 	const SendHeightInfo: Attachment<HTMLDivElement> = (element) => {
 		return () => {
@@ -38,7 +28,7 @@
 </script>
 
 <div
-	class="absolute top-0 left-0 px-3 flex h-12 z-110 w-full items-center justify-between border-b border-border bg-background text-[14px] text-white"
+	class="absolute top-0 left-0 px-3 flex h-12 z-110 w-full items-center justify-between bg-background text-[14px] text-white"
 >
 	{#if Dashboard.state.dashboard_loader_on}
 		<div

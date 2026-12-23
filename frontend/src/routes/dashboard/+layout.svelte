@@ -22,6 +22,7 @@
 	import { api } from '$lib/api/api';
 	import { browser } from '$app/environment';
 	import UploadingToast from '$lib/components/dashboard/storage/UploadingToast.svelte';
+	import KDEDashboardSearch from '$lib/components/dashboard/search/KDEDashboardSearch.svelte';
 
 	onMount(() => {
 		const preventZoom = (e: any) => {
@@ -148,6 +149,8 @@
 		return cleanup;
 	});
 </script>
+
+<KDEDashboardSearch />
 
 <svelte:head>
 	<link

@@ -63,7 +63,7 @@
 					// goto('/dashboard/settings/appearence');
 					settings_page_open.set('customization');
 				}}
-				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md cursor-pointer"
+				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md"
 			>
 				<Icon icon="boxicons:edit-filled" />
 			</button>
@@ -77,7 +77,7 @@
 					// goto('/dashboard/settings/appearence');
 					settings_page_open.set('customization');
 				}}
-				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md cursor-pointer"
+				class="size-8 items-center flex justify-center border-neutral-900 border hover:border-blue-500 rounded-md"
 			>
 				<Icon icon="boxicons:cog" />
 			</button>
@@ -89,6 +89,31 @@
 
 		<WidgetContainer />
 
+		<!-- <div class="flex gap-5">
+			<div class="h-45 rounded-md bg-neutral-950 relative border border-neutral-800 w-1/2">
+				<div
+					class="w-0.5 h-4/5 absolute right-1/2 translate-x-1/2 translate-y-1/2 bottom-1/2 bg-neutral-800"
+				></div>
+			</div>
+			<div
+				class="h-45 rounded-md bg-neutral-950 border relative grid grid-cols-2 border-neutral-800 w-1/2"
+			>
+				<div class="col-span-1 h-full"></div>
+
+				<div class="col-span-1">
+					<SpotifyWidget />
+				</div>
+
+				<div
+					class="w-0.5 h-4/5 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-neutral-800"
+				></div>
+			</div>
+		</div>
+
+		<div class="flex gap-5">
+			<div class="h-45 rounded-md bg-neutral-950 relative border border-neutral-800 w-1/2"></div>
+			<div class="h-45 rounded-md bg-neutral-950 border relative border-neutral-800 w-1/2"></div>
+		</div> -->
 		<SecondHubContainer />
 	</div>
 </div>
