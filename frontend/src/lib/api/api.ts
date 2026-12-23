@@ -8,7 +8,7 @@ import { PG3D } from './requests/pg3d';
 import { Storage } from './requests/storage';
 import { base_url } from './api.store';
 import { get } from 'svelte/store';
-import { StorageV2 } from './requests/storagev2';
+import { StorageV2 } from './requests/storagev2.svelte';
 import { Redis } from './requests/redis';
 import { UserClass } from './requests/user';
 import { goto } from '$app/navigation';

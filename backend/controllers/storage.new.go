@@ -3,6 +3,8 @@ package controllers
 import (
 	"errors"
 	"fmt"
+	"io"
+	"mime/multipart"
 	"net/http"
 	"net/url"
 	"os"
@@ -70,39 +72,156 @@ func (gc GlobalController) RenameRecord(ctx *gin.Context) {
 	api.SuccessResponse(ctx, gin.H{"data": storage, "old_path": oldPath})
 }
 
-func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
-	file, err := ctx.FormFile("file")
-
-	if err != nil {
-		api.BadRequestResponse(ctx, nil, "No file in response")
-		return
-	}
-
-	folderPath := ctx.Param("folder")
-	dst := filepath.Join("./static/private", folderPath, file.Filename)
-
+func (gc GlobalController) saveSingleFile(ctx *gin.Context, file *multipart.FileHeader, folderPath string) {
+	dst := filepath.Join("./static/private", folderPath, filepath.Base(file.Filename))
 	if err := ctx.SaveUploadedFile(file, dst); err != nil {
 		api.InternalServerErrorResponse(ctx, nil, err.Error())
 		return
 	}
 
 	storageEntry := &models.Storage{
-		Name:        file.Filename,
+		Name:        filepath.Base(file.Filename),
 		Description: "",
-		Filename:    file.Filename,
+		Filename:    filepath.Base(file.Filename),
 		Path:        folderPath,
 		Filetype:    file.Header.Get("Content-Type"),
 		FileSize:    file.Size,
 	}
 
-	errDB := gc.fileDB.Debug().Create(storageEntry).Error
-	if errDB != nil {
+	if errDB := gc.fileDB.Debug().Create(storageEntry).Error; errDB != nil {
 		fmt.Printf("Database error: %v\n", errDB)
 		api.InternalServerErrorResponse(ctx, nil, errDB.Error())
 		return
 	}
 
-	api.SuccessResponse(ctx, nil, "File sent successfully")
+	api.SuccessResponse(ctx, gin.H{"completed": true}, "File sent successfully")
+}
+
+func (gc GlobalController) UploadNewFile(ctx *gin.Context) {
+	file, err := ctx.FormFile("file")
+	if err != nil {
+		api.BadRequestResponse(ctx, nil, "No file in response")
+		return
+	}
+
+	folderPath := strings.TrimPrefix(ctx.Param("folder"), "/")
+	uploadID := ctx.PostForm("uploadId")
+	totalChunksStr := ctx.PostForm("totalChunks")
+
+	// Tryb zwykły (bez chunków) - fallback
+	if uploadID == "" || totalChunksStr == "" {
+		gc.saveSingleFile(ctx, file, folderPath)
+		return
+	}
+
+	chunkIndex, err := strconv.Atoi(ctx.PostForm("chunkIndex"))
+	totalChunks, errTotal := strconv.Atoi(totalChunksStr)
+	if err != nil || errTotal != nil || totalChunks <= 0 || chunkIndex < 0 || chunkIndex >= totalChunks {
+		api.BadRequestResponse(ctx, nil, "Invalid chunk metadata")
+		return
+	}
+
+	fileName := filepath.Base(ctx.DefaultPostForm("fileName", file.Filename))
+	fileSize, errSize := strconv.ParseInt(ctx.PostForm("fileSize"), 10, 64)
+	if errSize != nil {
+		fileSize = file.Size
+	}
+	fileType := ctx.DefaultPostForm("fileType", file.Header.Get("Content-Type"))
+	if fileType == "" {
+		fileType = "application/octet-stream"
+	}
+
+	// Prosta walidacja uploadID (żeby uniknąć path traversal)
+	safeUploadID := filepath.Base(uploadID)
+	if safeUploadID == "." || safeUploadID == "/" || safeUploadID != uploadID {
+		api.BadRequestResponse(ctx, nil, "Invalid uploadId")
+		return
+	}
+
+	chunkDir := filepath.Join("./static/private/.chunks", safeUploadID)
+	if err := os.MkdirAll(chunkDir, 0o755); err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+
+	chunkPath := filepath.Join(chunkDir, fmt.Sprintf("chunk_%d", chunkIndex))
+	if err := ctx.SaveUploadedFile(file, chunkPath); err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+
+	// Sprawdź, czy mamy już wszystkie chunki
+	entries, err := os.ReadDir(chunkDir)
+	if err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+	if len(entries) < totalChunks {
+		api.SuccessResponse(ctx, gin.H{
+			"completed":      false,
+			"uploadedChunks": len(entries),
+			"totalChunks":    totalChunks,
+		}, "Chunk uploaded")
+		return
+	}
+
+	// Składanie pliku docelowego
+	targetDir := filepath.Join("./static/private", folderPath)
+	if err := os.MkdirAll(targetDir, 0o755); err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+
+	dst := filepath.Join(targetDir, fileName)
+	outFile, err := os.Create(dst)
+	if err != nil {
+		api.InternalServerErrorResponse(ctx, nil, err.Error())
+		return
+	}
+	defer outFile.Close()
+
+	var writtenBytes int64
+	for i := 0; i < totalChunks; i++ {
+		partPath := filepath.Join(chunkDir, fmt.Sprintf("chunk_%d", i))
+		inFile, err := os.Open(partPath)
+		if err != nil {
+			api.InternalServerErrorResponse(ctx, nil, err.Error())
+			return
+		}
+		n, copyErr := io.Copy(outFile, inFile)
+		_ = inFile.Close()
+		if copyErr != nil {
+			api.InternalServerErrorResponse(ctx, nil, copyErr.Error())
+			return
+		}
+		writtenBytes += n
+	}
+
+	// Sprzątanie katalogu tymczasowego
+	_ = os.RemoveAll(chunkDir)
+
+	if fileSize == 0 {
+		fileSize = writtenBytes
+	}
+
+	storageEntry := &models.Storage{
+		Name:        fileName,
+		Description: "",
+		Filename:    fileName,
+		Path:        folderPath,
+		Filetype:    fileType,
+		FileSize:    fileSize,
+	}
+
+	if errDB := gc.fileDB.Debug().Create(storageEntry).Error; errDB != nil {
+		fmt.Printf("Database error: %v\n", errDB)
+		api.InternalServerErrorResponse(ctx, nil, errDB.Error())
+		return
+	}
+
+	api.SuccessResponse(ctx, gin.H{
+		"completed": true,
+	}, "File sent successfully")
 }
 
 type DiskEntry struct {

@@ -181,6 +181,13 @@ class StorageService {
         }
         this.storage_state.cut_record = id
     }
+
+    public DownloadFile(storage_record: V2StorageRecord) {
+        const url = `${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}?download=1`;
+        debug.log(`Opening file: ${url}`);
+
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
 }
 
 

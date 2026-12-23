@@ -60,6 +60,19 @@
 			<Icon icon="akar-icons:copy" />
 			<p>Copy</p>
 		</button>
+		{#if menu.storage_record.file_type !== 'folder'}
+			<button
+				type="button"
+				class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
+				onclick={() => {
+					const record = menu.storage_record!;
+					storage_service.DownloadFile(record);
+				}}
+			>
+				<Icon icon="akar-icons:download" />
+				<p>Download</p>
+			</button>
+		{/if}
 
 		<button
 			type="button"
