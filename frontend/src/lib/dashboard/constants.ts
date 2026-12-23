@@ -39,6 +39,7 @@ const contents: SidebarItems = [
 		href: '/dashboard',
 		route: '/',
 		name: 'Hub',
+		description: 'Main dashboard overview with quick access and status summaries',
 		disabled: false,
 		slug: 'hub',
 		category: 'General'
@@ -48,6 +49,7 @@ const contents: SidebarItems = [
 		href: '/dashboard/database',
 		route: 'database',
 		name: 'Database Editor',
+		description: 'Browse, query, and edit database tables and records',
 		disabled: false,
 		slug: 'db-database',
 		category: 'General'
@@ -57,25 +59,27 @@ const contents: SidebarItems = [
 		href: '/dashboard/redis',
 		route: 'redis',
 		name: 'Redis',
+		description: 'Inspect and manage Redis keys, cache, and user configurations',
 		disabled: false,
 		slug: 'redis',
 		category: 'General'
 	},
-
 	{
 		icon: 'withicons-plush:app-window',
 		href: '/dashboard/cms',
 		route: 'cms',
 		name: 'Klimson.dev',
+		description: 'Manage website content, pages, and public CMS sections',
 		disabled: false,
 		slug: 'users-access',
-		category: 'General',
+		category: 'General'
 	},
 	{
 		icon: 'withicons-plush:file',
 		href: '/dashboard/storage',
 		route: 'storage',
 		name: 'File Storage',
+		description: 'Upload, organize, and manage stored files and buckets',
 		disabled: false,
 		slug: 'file-storage',
 		category: 'General'
@@ -85,6 +89,7 @@ const contents: SidebarItems = [
 		href: '/dashboard/v2/storage',
 		route: 'v2/storage',
 		name: 'V2 Storage',
+		description: 'Next-generation file storage manager with updated workflows',
 		disabled: false,
 		slug: 'file-storage-2',
 		category: 'General'
@@ -94,16 +99,17 @@ const contents: SidebarItems = [
 		href: '/dashboard/tools',
 		route: 'tools',
 		name: 'Tools',
+		description: 'Built-in developer utilities and helper tools',
 		disabled: false,
 		slug: 'tools',
 		category: 'General'
 	},
-
 	{
 		icon: 'withicons-plush:list-todo',
 		href: '/dashboard/todo',
 		route: 'todo',
 		name: 'Todo List',
+		description: 'Track tasks, notes, and upcoming work items',
 		disabled: false,
 		slug: 'todo',
 		category: 'General'
@@ -113,6 +119,7 @@ const contents: SidebarItems = [
 		href: '/dashboard/routes',
 		route: 'routes',
 		name: 'API Routes',
+		description: 'View and manage backend API endpoints and routing',
 		disabled: false,
 		slug: 'api-routes',
 		category: 'General'
@@ -122,16 +129,17 @@ const contents: SidebarItems = [
 		href: '/dashboard/users?label=acc',
 		route: 'users',
 		name: 'CMS Access',
+		description: 'Control user accounts, roles, and CMS permissions',
 		disabled: false,
 		slug: 'users-access',
 		category: 'General'
-	}
-	,
+	},
 	{
 		icon: 'withicons-plush:shield-check',
 		href: '/dashboard/security',
 		route: 'security',
 		name: 'Security',
+		description: 'Monitor security settings, access logs, and protection rules',
 		disabled: false,
 		slug: 'security',
 		category: 'General'
@@ -141,6 +149,7 @@ const contents: SidebarItems = [
 		href: '/dashboard/settings',
 		route: 'settings',
 		name: 'Settings',
+		description: 'Configure dashboard preferences, account, and server options',
 		disabled: false,
 		slug: 'security',
 		category: 'General',
@@ -150,6 +159,7 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings',
 				route: '/dashboard/settings',
 				name: 'General',
+				description: 'Core dashboard configuration and default behavior',
 				disabled: false,
 				slug: 'settings',
 				category: 'Settings'
@@ -159,6 +169,7 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings/appearence',
 				route: '/dashboard/settings/appearence',
 				name: 'Appearence',
+				description: 'Customize theme, colors, and visual interface options',
 				disabled: false,
 				slug: 'dashboard-info',
 				category: 'Settings'
@@ -168,6 +179,7 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings/session',
 				route: '/dashboard/settings/session',
 				name: 'Current Session',
+				description: 'View active login session details and device info',
 				disabled: false,
 				slug: 'dashboard-info',
 				category: 'Settings'
@@ -177,6 +189,7 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings/server',
 				route: '/dashboard/settings/server',
 				name: 'Server',
+				description: 'Manage server connection settings and runtime status',
 				disabled: false,
 				slug: 'dashboard-info',
 				category: 'Settings'
@@ -186,6 +199,7 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings/user',
 				route: '/dashboard/settings/user',
 				name: 'Account',
+				description: 'Update profile details, credentials, and account preferences',
 				disabled: false,
 				slug: 'dashboard-info',
 				category: 'Settings'
@@ -195,10 +209,11 @@ const contents: SidebarItems = [
 				href: '/dashboard/settings/info',
 				route: '/dashboard/settings/info',
 				name: 'About this dashboard',
+				description: 'Version details, system information, and documentation links',
 				disabled: false,
 				slug: 'dashboard-info',
 				category: 'Settings'
-			},
+			}
 		]
-	},
+	}
 ];
