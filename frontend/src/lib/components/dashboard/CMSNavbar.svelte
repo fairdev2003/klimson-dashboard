@@ -42,25 +42,31 @@
 	{/if}
 
 	<!-- Lewa strona -->
-	<div class="flex flex-1 items-center min-w-0">
+	<div class="flex flex-1 items-center h-full min-w-0">
 		<!-- Logo (tylko desktop) -->
-		{@render CMSLogotype()}
-		<div class="flex">
-			{#each window_manager.list as item (item.id)}
-				<button
-					type="button"
-					onclick={() => window_manager.restore(item.id)}
-					class={`rounded-md w-10 h-10 items-center flex border ${item.minimized ? 'bg-neutral-900 border-neutral-900' : 'bg-blue-500/30 border-blue-500'} justify-center hover:border-blue-500`}
-				>
-					<Icon icon={item.icon ?? ''} width="25" height="25" />
-				</button>
-			{/each}
-		</div>
 
+		<div class="w-66.25 border-r border-neutral-800">
+			{@render CMSLogotype()}
+		</div>
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
 		<!-- <div class="flex-1 max-w-sm min-w-0">
 			<SearchNavbarBox />
 		</div> -->
+
+		<div class="flex h-full ml-3 gap-0.5 items-center">
+			{#each window_manager.list as item (item.id)}
+				<button
+					type="button"
+					onclick={() => window_manager.toggleMinimize(item.id)}
+					class={`w-10 h-10 items-center group flex hover:bg-blue-500/30 border border-transparent relative ${item.minimized ? 'bg-neutral-800 border-neutral-800' : 'bg-blue-500/30 '} justify-center `}
+				>
+					<Icon icon={item.icon ?? ''} width="20" height="20" />
+					<div
+						class={`w-full absolute h-1 group-hover:bg-blue-500 top-0 ${item.minimized ? 'bg-neutral-700' : 'bg-blue-500'}`}
+					></div>
+				</button>
+			{/each}
+		</div>
 	</div>
 
 	<div class="flex items-center gap-1 shrink-0">
