@@ -1,5 +1,5 @@
 <script lang="ts">
-	import KDEModal from './KDEModal.svelte';
+	import KDEModal from '../../../../../lib/window/KDEModal.svelte';
 
 	type Props = {
 		cf_opened: boolean;

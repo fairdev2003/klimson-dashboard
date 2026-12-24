@@ -31,6 +31,40 @@
 							data-search-index={entry.globalIndex}
 							onmouseenter={() => (dash_search.index = entry.globalIndex)}
 							onclick={() => dash_search.executeItem(entry.item)}
+							onkeydown={(e) => {
+								e.preventDefault();
+								if (e.key === 'ArrowRight') {
+									dash_search.runItem(entry.item);
+								}
+							}}
+						>
+							<EndpointRecord
+								name={entry.item.name}
+								image={entry.item.icon}
+								description={entry.item.description}
+								category={entry.item.category}
+								selected={entry.globalIndex === dash_search.index}
+								index={i}
+							/>
+						</div>
+					{/each}
+					<div class="mx-auto my-1 h-0.5 w-full bg-neutral-800"></div>
+				</div>
+			{/if}
+
+			{#if dash_search.quickactionsEntries.length > 0}
+				<div class="flex flex-col justify-center">
+					{#each dash_search.quickactionsEntries as entry, i (`quick:${entry.item.name}:${entry.globalIndex}`)}
+						<div
+							data-search-index={entry.globalIndex}
+							onmouseenter={() => (dash_search.index = entry.globalIndex)}
+							onclick={() => dash_search.executeItem(entry.item)}
+							onkeydown={(e) => {
+								e.preventDefault();
+								if (e.key === 'ArrowRight') {
+									dash_search.runItem(entry.item);
+								}
+							}}
 						>
 							<EndpointRecord
 								name={entry.item.name}
@@ -53,6 +87,12 @@
 							data-search-index={entry.globalIndex}
 							onmouseenter={() => (dash_search.index = entry.globalIndex)}
 							onclick={() => dash_search.executeItem(entry.item)}
+							onkeydown={(e) => {
+								e.preventDefault();
+								if (e.key === 'ArrowRight') {
+									dash_search.runItem(entry.item);
+								}
+							}}
 						>
 							<EndpointRecord
 								name={entry.item.name}
@@ -75,6 +115,12 @@
 							data-search-index={entry.globalIndex}
 							onmouseenter={() => (dash_search.index = entry.globalIndex)}
 							onclick={() => dash_search.executeItem(entry.item)}
+							onkeydown={(e) => {
+								e.preventDefault();
+								if (e.key === 'ArrowRight') {
+									dash_search.runItem(entry.item);
+								}
+							}}
 						>
 							<EndpointRecord
 								name={entry.item.name}
@@ -141,6 +187,22 @@
 
 <svelte:document
 	onkeydown={async (e) => {
+		// ... Ctrl+P, Escape, ArrowUp/ArrowDown, Enter ...
+
+		if (e.key === 'ArrowRight' && dash_search.index >= 0) {
+			const item = dash_search.allResults[dash_search.index];
+			if (!item) return;
+
+			const input = dash_search.inputRef;
+			const cursorAtEnd =
+				!input || document.activeElement !== input || input.selectionStart === input.value.length;
+
+			if (cursorAtEnd) {
+				e.preventDefault();
+				dash_search.runItem(item);
+			}
+		}
+
 		if (e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'p') {
 			e.preventDefault();
 			dash_search.toggle();

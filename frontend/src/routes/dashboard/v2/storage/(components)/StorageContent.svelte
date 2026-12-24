@@ -4,7 +4,7 @@
 	import RecordContextMenu from './RecordContextMenu.svelte';
 	import StorageSearchBox from './StorageSearchBox.svelte';
 	import StorageContextMenu from './StorageContextMenu.svelte';
-	import KDEModal from './KDEModal.svelte';
+	import KDEModal from '../../../../../lib/window/KDEModal.svelte';
 	import StorageCounter from './StorageCounter.svelte';
 
 	let { storage_records, path } = $props();

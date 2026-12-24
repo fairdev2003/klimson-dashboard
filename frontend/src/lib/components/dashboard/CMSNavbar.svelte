@@ -6,6 +6,9 @@
 	import { blur } from 'svelte/transition';
 	import Notification from './navbar/NotificationPanel.svelte';
 	import SearchNavbarBox from './SearchNavbarBox.svelte';
+	import { window_manager } from '$lib/window/window_manager.svelte';
+	import WindowCount from './navbar/WindowCount.svelte';
+	import Icon from '@iconify/svelte';
 
 	const SendHeightInfo: Attachment<HTMLDivElement> = (element) => {
 		return () => {
@@ -42,6 +45,17 @@
 	<div class="flex flex-1 items-center min-w-0">
 		<!-- Logo (tylko desktop) -->
 		{@render CMSLogotype()}
+		<div class="flex">
+			{#each window_manager.list as item (item.id)}
+				<button
+					type="button"
+					onclick={() => window_manager.restore(item.id)}
+					class={`rounded-md w-10 h-10 items-center flex border ${item.minimized ? 'bg-neutral-900 border-neutral-900' : 'bg-blue-500/30 border-blue-500'} justify-center hover:border-blue-500`}
+				>
+					<Icon icon={item.icon ?? ''} width="25" height="25" />
+				</button>
+			{/each}
+		</div>
 
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
 		<!-- <div class="flex-1 max-w-sm min-w-0">
@@ -51,6 +65,12 @@
 
 	<div class="flex items-center gap-1 shrink-0">
 		<Notification />
+		<div
+			class="size-9 bg-neutral-900 border border-neutral-900 hover:border-blue-700 rounded-md flex justify-center items-center"
+		>
+			{window_manager.windows.values.length}
+		</div>
+		<WindowCount />
 		<PowerOffDashboard />
 	</div>
 </div>

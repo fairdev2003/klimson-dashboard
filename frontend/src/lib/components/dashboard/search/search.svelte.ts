@@ -5,6 +5,91 @@ import { routes } from '$lib/dashboard/stores/data.store';
 import { console_service } from '../dev/console/console_service.svelte';
 import type { V2StorageRecord } from '$lib/api/requests/storage';
 import type { RoutesResponse } from '../../../../routes/dashboard/routes/types';
+import { window_manager } from '$lib/window/window_manager.svelte';
+import { DeleteIcon } from '@lucide/svelte';
+import Fix from '../../../../routes/dashboard/v2/storage/(components)/fix.svelte';
+import TerminalContent from '../dev/TerminalContent.svelte';
+import Terminal from '../dev/Terminal.svelte';
+import TerminalConsole from '../dev/TerminalConsole.svelte';
+import UserTerminal from '../dev/UserTerminal.svelte';
+
+
+export type QuickAction = {
+    name: string
+    description: string
+    search_aliases: string
+    icon: string
+    action: () => void
+}
+
+const quickActions: QuickAction[] = [
+    {
+        name: "Reload",
+        description: "Reloading the page",
+        search_aliases: "reload refresh reset",
+        icon: "withicons-plush:refresh",
+        action: () => {
+            console_service.run("reload")
+        }
+    },
+    {
+        name: "Logout",
+        description: "Ends the session",
+        search_aliases: "logout exit end",
+        icon: "withicons-plush:log-out",
+        action: () => {
+            console_service.run("logout")
+        }
+    },
+    {
+        name: "Lockscreen",
+        description: "Logout to lockscreen",
+        search_aliases: "lockscreen lock logout",
+        icon: "withicons-plush:screen-share-off",
+        action: () => {
+            console_service.run("lockscreen")
+        }
+    },
+    {
+        name: "Smeggman",
+        description: "Easter Egg showing black cat",
+        search_aliases: "smegg smeg smeggman smegman",
+        icon: "withicons-plush:black-cat",
+        action: () => {
+
+        }
+    },
+
+
+    {
+        name: "Modal",
+        description: "Opening test modal",
+        search_aliases: "modal window popup",
+        icon: "withicons-plush:app-window",
+        action: () => {
+
+            const code =
+                typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID().slice(0, 6)
+                    : Math.random().toString(36).slice(2, 8);
+
+            window_manager
+                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
+                .setName(`Test Window - $window-${code}`)
+                .setComponent(TerminalContent)
+                .setCloseOnBackdrop(false)
+                .setIcon("withicons-plush:apple")
+                .setProps({ itemId: '2' })
+                .setWidth("auto")
+                .setHeight("auto")
+                .setModal(false)
+                .open();
+
+        }
+    }
+]
+
+
 
 export type SearchItem =
     | {
@@ -14,6 +99,14 @@ export type SearchItem =
         description?: string;
         category: 'Endpoints';
         raw: (typeof Dashboard.constants.SidebarContents)[number];
+    }
+    | {
+        kind: 'quick_actions';
+        name: string;
+        icon: string;
+        description?: string;
+        category: 'Quick Actions';
+        raw: QuickAction;
     }
     | {
         kind: 'command';
@@ -30,15 +123,7 @@ export type SearchItem =
         description?: string;
         category: 'API Calls';
         raw: RoutesResponse;
-    }
-    | {
-        kind: 'files';
-        name: string;
-        icon: string;
-        description?: string;
-        category: 'Files';
-        raw: V2StorageRecord;
-    };;
+    };
 
 export type SearchEntry = {
     item: SearchItem;
@@ -76,6 +161,20 @@ class DashboardSearch {
                 item.description?.toLowerCase().includes(q) ||
                 item.category?.toLowerCase().includes(q) ||
                 q === 'endpoints'
+        );
+    });
+
+    public readonly filteredQuickQctions = $derived.by(() => {
+        const q = this.query.trim().toLowerCase();
+        const items = quickActions ?? [];
+        if (!q) return items;
+        return items.filter(
+            (item) =>
+                item.name.toLowerCase().includes(q) ||
+                item.description?.toLowerCase().includes(q) ||
+                item.search_aliases?.toLowerCase().includes(q) ||
+                item.icon?.toLowerCase().includes(q) ||
+                "Quick Actions".toLowerCase().includes(q)
         );
     });
 
@@ -119,8 +218,23 @@ class DashboardSearch {
         }))
     );
 
-    public readonly commandEntries = $derived.by<SearchEntry[]>(() => {
+    public readonly quickactionsEntries = $derived.by<SearchEntry[]>(() => {
         const offset = this.filteredEndpoints.length;
+        return this.filteredQuickQctions.map((raw, i) => ({
+            globalIndex: offset + i,
+            item: {
+                kind: 'quick_actions',
+                name: raw.name,
+                icon: raw.icon,
+                description: raw.description,
+                category: 'Quick Actions',
+                raw
+            }
+        }));
+    });
+
+    public readonly commandEntries = $derived.by<SearchEntry[]>(() => {
+        const offset = this.filteredEndpoints.length + this.filteredQuickQctions.length;
         return this.filteredCommands.map((raw, i) => ({
             globalIndex: offset + i,
             item: {
@@ -135,7 +249,10 @@ class DashboardSearch {
     });
 
     public readonly apiroutesEntries = $derived.by<SearchEntry[]>(() => {
-        const offset = this.filteredEndpoints.length + this.filteredCommands.length;
+        const offset =
+            this.filteredEndpoints.length +
+            this.filteredQuickQctions.length +
+            this.filteredCommands.length;
         return this.filteredApiRoutes.map((raw, i) => ({
             globalIndex: offset + i,
             item: {
@@ -151,6 +268,7 @@ class DashboardSearch {
 
     public readonly allResults = $derived.by<SearchItem[]>(() => [
         ...this.endpointEntries.map((e) => e.item),
+        ...this.quickactionsEntries.map((e) => e.item),
         ...this.commandEntries.map((e) => e.item),
         ...this.apiroutesEntries.map((e) => e.item)
     ]);
@@ -188,15 +306,57 @@ class DashboardSearch {
     }
 
     public executeItem(entry: SearchItem) {
-        if (entry.kind === 'endpoint') {
-            goto(entry.raw.href);
-        } else if (entry.kind === 'command') {
-            console_service.runAndOpenTerminal(entry.raw.name);
-        } else {
-            goto('/dashboard/routes');
+        if (entry.kind === 'quick_actions') {
+            entry.raw.action();
+            this.close();
+            return;
         }
-        this.close();
+
+        if (entry.kind === 'command') {
+            console_service.runAndOpenTerminal(entry.raw.name);
+            this.close();
+            return
+        }
+
+        if (entry.kind === "endpoint") {
+            goto(entry.raw.href);
+            this.close();
+            return
+        }
     }
+
+    public runItem(entry: SearchItem) {
+        if (entry.kind === 'quick_actions') {
+            entry.raw.action();
+            return;
+        }
+
+        if (entry.kind === 'command') {
+            console_service.runAndOpenTerminal(entry.raw.name);
+            return
+        }
+
+        if (entry.kind === "endpoint") {
+            goto(entry.raw.href);
+            return
+        }
+    }
+
+
+
+    // if (entry.kind === 'command') {
+    //     console_service.runAndOpenTerminal(entry.raw.name);
+    //     this.close();
+    //     return
+    // }
+
+    // if (entry.kind === "endpoint") {
+    //     goto(entry.raw.href);
+    //     this.close();
+    //     return
+    // }
+
+
 
     public open() {
         if (this.inputRef) {
