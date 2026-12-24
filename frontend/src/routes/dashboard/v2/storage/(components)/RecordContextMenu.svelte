@@ -11,6 +11,7 @@
 	import { FileX } from '@lucide/svelte';
 	import DeleteContent from './(modal)/DeleteContent.svelte';
 	import Philadelhia from './(modal)/Philadelhia.svelte';
+	import RenameContent from './(modal)/RenameContent.svelte';
 
 	type Props = {
 		path: string;
@@ -97,8 +98,8 @@
 						.setComponent(Philadelhia)
 						.setIcon('withicons-soft3d:palm-tree')
 						.setCloseOnBackdrop(false)
-						.setHeight('25rem')
-						.setWidth('50rem')
+						.setHeight('50rem')
+						.setWidth('100rem')
 						.setModal(false)
 						.setProps({ record: menu.storage_record });
 
@@ -162,13 +163,23 @@
 			type="button"
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
 			onclick={async () => {
-				try {
-					const response = await api.storage_v2.RenameRecord('/' + path, {
-						old_name: menu.storage_record?.name,
-						new_name: 'siemson'
-					});
-					debug.log(response);
-				} catch (error) {}
+				const code =
+					typeof crypto !== 'undefined' && 'randomUUID' in crypto
+						? crypto.randomUUID().slice(0, 6)
+						: Math.random().toString(36).slice(2, 8);
+				const uniqueTerminalID = `rename_storage_record-${code}`;
+				const promise = await window_manager
+					.index_name(uniqueTerminalID)
+					.setName('Renaming: ' + menu.storage_record?.file_name)
+					.setComponent(RenameContent)
+					.setIcon('withicons-plush:trash-x')
+					.setCloseOnBackdrop(false)
+					.setHeight('auto')
+					.setWidth('25rem')
+					.setModal(false)
+					.setProps({ record: menu.storage_record, path, terminal_index: uniqueTerminalID });
+
+				promise.open();
 			}}
 		>
 			<Icon icon="ant-design:edit-filled" />
