@@ -62,10 +62,10 @@ const quickActions: QuickAction[] = [
 
 
     {
-        name: "Modal",
-        description: "Opening test modal",
+        name: "Terminal",
+        description: "Opening terminal",
         search_aliases: "modal window popup",
-        icon: "withicons-plush:app-window",
+        icon: "withicons-plush:square-terminal",
         action: () => {
 
             const code =
@@ -75,10 +75,10 @@ const quickActions: QuickAction[] = [
 
             window_manager
                 .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName(`Test Window - $window-${code}`)
+                .setName(`Terminal`)
                 .setComponent(TerminalContent)
                 .setCloseOnBackdrop(false)
-                .setIcon("withicons-plush:apple")
+                .setIcon("withicons-plush:square-terminal")
                 .setProps({ itemId: '2' })
                 .setWidth("auto")
                 .setHeight("auto")
