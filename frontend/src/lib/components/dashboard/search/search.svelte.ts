@@ -12,6 +12,8 @@ import TerminalContent from '../dev/TerminalContent.svelte';
 import Terminal from '../dev/Terminal.svelte';
 import TerminalConsole from '../dev/TerminalConsole.svelte';
 import UserTerminal from '../dev/UserTerminal.svelte';
+import SpotifyWidget from '../../../../routes/dashboard/widgets/SpotifyWidget.svelte';
+import SpotifyStatusV2 from '$lib/components/spotify/SpotifyStatusV2.svelte';
 
 
 export type QuickAction = {
@@ -82,6 +84,32 @@ const quickActions: QuickAction[] = [
                 .setProps({ itemId: '2' })
                 .setWidth("auto")
                 .setHeight("auto")
+                .setModal(false)
+                .open();
+
+        }
+    },
+    {
+        name: "Spotify",
+        description: "Opening spotify window",
+        search_aliases: "spotify music rustify",
+        icon: "selfhst:spotify",
+        action: () => {
+
+            const code =
+                typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID().slice(0, 6)
+                    : Math.random().toString(36).slice(2, 8);
+
+            window_manager
+                .index_name<{ itemId: string, class: string }, boolean>(`$window-${code}`)
+                .setName(`Spotify`)
+                .setComponent(SpotifyWidget)
+                .setCloseOnBackdrop(false)
+                .setIcon("selfhst:spotify")
+                .setProps({ itemId: '2', class: "text-white" })
+                .setWidth("calc(auto + 1px)")
+                .setHeight("calc(14rem - 12px)")
                 .setModal(false)
                 .open();
 

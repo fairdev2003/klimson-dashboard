@@ -16,7 +16,7 @@
 		onclick={() => {
 			goto('/dashboard/spotify');
 		}}
-		class="relative text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 bg-widget-background"
+		class="relative text-white text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 bg-widget-background"
 	>
 		<div class="p-5 w-full">
 			<div class="flex gap-3">

@@ -34,6 +34,7 @@
 		.index_name<{ itemId: string; itemName: string | undefined }, boolean>('delete_storage_record')
 		.setName('Deleting: ' + menu.storage_record?.file_name)
 		.setComponent(Fix)
+		.setIcon('withicons-plush:trash-x')
 		.setCloseOnBackdrop(false)
 		.setProps({ itemId: '1', itemName: menu.storage_record?.file_name })
 		.setWidth('45rem')
