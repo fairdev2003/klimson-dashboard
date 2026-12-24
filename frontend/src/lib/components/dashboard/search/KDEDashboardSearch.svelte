@@ -3,6 +3,7 @@
 	import { onDestroy, tick } from 'svelte';
 	import { dash_search } from './search.svelte';
 	import EndpointRecord from './EndpointRecord.svelte';
+	import { toast } from '$lib/dashboard/stores/toast';
 
 	onDestroy(() => {
 		dash_search.destroy();
@@ -16,7 +17,7 @@
 </script>
 
 {#if dash_search.search_opened}
-	<div class="fixed inset-0 z-[998] bg-black/65" onclick={() => dash_search.close()}></div>
+	<div class="fixed inset-0 z-[980] bg-black/65" onclick={() => dash_search.close()}></div>
 
 	<div
 		class="fixed top-2 left-1/2 z-[999] flex w-full max-w-xl -translate-x-1/2 flex-col gap-2 rounded-md border border-neutral-800 bg-neutral-900 p-1"
@@ -186,6 +187,9 @@
 {/snippet}
 
 <svelte:document
+	ongamepadconnected={() => {
+		toast.success('Gamepad connected');
+	}}
 	onkeydown={async (e) => {
 		// ... Ctrl+P, Escape, ArrowUp/ArrowDown, Enter ...
 

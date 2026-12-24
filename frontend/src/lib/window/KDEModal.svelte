@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 	import type { Snippet } from 'svelte';
+	import { scale, slide } from 'svelte/transition';
 
 	type Props = {
 		opened: boolean;
@@ -98,6 +99,7 @@
 
 		<div class="relative flex h-full w-full items-center justify-center p-4">
 			<div
+				transition:scale={{ duration: 300, start: 0.9 }}
 				class="pointer-events-auto flex h-90 flex-col overflow-hidden rounded-md border border-neutral-700 bg-neutral-900 shadow-2xl"
 				style={`width: ${width}; height: ${height}; transform: translate3d(${offset.x}px, ${offset.y}px, 0);`}
 				onmousedown={() => onFocus?.()}

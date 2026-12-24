@@ -5,7 +5,7 @@
 	import MovingTooltip from '../MovingTooltip.svelte';
 </script>
 
-<div class="text-white text-sm flex flex-col gap-4">
+<div class="text-white text-sm flex flex-col gap-4 p-2">
 	{#each Dashboard.http.httpRequests as request}
 		<div class:error={request.isError} class="flex justify-between items-center w-full">
 			<div class="gap-4 flex">

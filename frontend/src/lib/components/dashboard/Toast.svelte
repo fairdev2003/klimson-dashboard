@@ -41,19 +41,36 @@
 </script>
 
 <div
-	class="absolute z-201 h-auto flex flex-col gap-3 transition-all duration-300 w-full max-w-sm px-4"
+	class="absolute z-201 flex flex-col gap-3 transition-all duration-300 w-full max-w-sm px-4"
 	class:bottom-20={$debugOn}
 	class:bottom-5={!$debugOn}
 >
 	{#each $toast as t (t.id)}
 		<div
 			animate:flip={{ duration: 300 }}
-			transition:blur={{ duration: 400 }}
-			class="flex flex-col rounded-lg justify-between overflow-hidden text-white shadow-xl {colors[
-				t.type
-			]}"
+			transition:scale={{ duration: 400, start: 0.8 }}
+			class="flex flex-col rounded-md relative overflow-hidden text-white shadow-xl bg-neutral-950 border border-neutral-800"
 		>
-			<div class="flex items-center p-3 justify-between text-sm">
+			<div class="h-7 w-full relative items-center flex bg-neutral-900 border-b border-neutral-800">
+				<div class="h-0.5 w-full mr-1 absolute bottom-0">
+					<div class="h-full bg-blue-500" style="width: {getProgress(t)}%"></div>
+				</div>
+
+				<div class="px-2 items-center flex">
+					<p class="text-sm">
+						{String(t.type)}
+					</p>
+				</div>
+			</div>
+			<div class="px-4 flex justify-between py-2">
+				<div class="flex flex-col">
+					<p>Message sent from config centre</p>
+					<p class="text-sm">
+						{t.message}
+					</p>
+				</div>
+			</div>
+			<!-- <div class="flex items-center p-3 justify-between text-sm">
 				<div class="flex gap-1 items-center">
 					<div class="h-full w-2 bg-red-500"></div>
 					<span class="font-medium">{t.message}</span>
@@ -64,11 +81,7 @@
 				>
 					<X size={16} />
 				</button>
-			</div>
-
-			<div class="h-1 w-full">
-				<div class="h-full bg-white/60" style="width: {getProgress(t)}%"></div>
-			</div>
+			</div> -->
 		</div>
 	{/each}
 </div>

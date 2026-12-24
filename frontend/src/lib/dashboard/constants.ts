@@ -35,7 +35,7 @@ export default Constants;
 
 const contents: SidebarItems = [
 	{
-		icon: 'withicons-plush:home',
+		icon: 'withicons-soft3d:home',
 		href: '/dashboard',
 		route: '/',
 		name: 'Hub',
@@ -45,7 +45,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:database',
+		icon: 'withicons-soft3d:database',
 		href: '/dashboard/database',
 		route: 'database',
 		name: 'Database Editor',
@@ -65,7 +65,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:app-window',
+		icon: 'withicons-soft3d:house-plus',
 		href: '/dashboard/cms',
 		route: 'cms',
 		name: 'Klimson.dev',
@@ -75,7 +75,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:file',
+		icon: 'withicons-soft3d:file',
 		href: '/dashboard/storage',
 		route: 'storage',
 		name: 'File Storage',
@@ -85,7 +85,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:cloud',
+		icon: 'withicons-soft3d:folder-minus',
 		href: '/dashboard/v2/storage',
 		route: 'v2/storage',
 		name: 'V2 Storage',
@@ -95,7 +95,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:wrench',
+		icon: 'withicons-soft3d:toolbox',
 		href: '/dashboard/tools',
 		route: 'tools',
 		name: 'Tools',
@@ -105,7 +105,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:list-todo',
+		icon: 'withicons-soft3d:list-todo',
 		href: '/dashboard/todo',
 		route: 'todo',
 		name: 'Todo List',
@@ -115,7 +115,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:link',
+		icon: 'withicons-soft3d:api',
 		href: '/dashboard/routes',
 		route: 'routes',
 		name: 'API Routes',
@@ -125,7 +125,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:user-pen',
+		icon: 'withicons-soft3d:user-pen',
 		href: '/dashboard/users?label=acc',
 		route: 'users',
 		name: 'CMS Access',
@@ -135,7 +135,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-plush:shield-check',
+		icon: 'withicons-soft3d:shield-check',
 		href: '/dashboard/security',
 		route: 'security',
 		name: 'Security',
@@ -145,7 +145,7 @@ const contents: SidebarItems = [
 		category: 'General'
 	},
 	{
-		icon: 'withicons-skeuo:settings',
+		icon: 'withicons-soft3d:settings',
 		href: '/dashboard/settings',
 		route: 'settings',
 		name: 'Settings',
@@ -155,7 +155,7 @@ const contents: SidebarItems = [
 		category: 'General',
 		child: [
 			{
-				icon: 'withicons-skeuo:settings-2',
+				icon: 'withicons-soft3d:settings',
 				href: '/dashboard/settings',
 				route: '/dashboard/settings',
 				name: 'General',
@@ -165,7 +165,7 @@ const contents: SidebarItems = [
 				category: 'Settings'
 			},
 			{
-				icon: 'withicons-skeuo:palette',
+				icon: 'withicons-soft3d:palette',
 				href: '/dashboard/settings/appearence',
 				route: '/dashboard/settings/appearence',
 				name: 'Appearence',
@@ -175,7 +175,7 @@ const contents: SidebarItems = [
 				category: 'Settings'
 			},
 			{
-				icon: 'withicons-skeuo:monitor',
+				icon: 'withicons-soft3d:cookie',
 				href: '/dashboard/settings/session',
 				route: '/dashboard/settings/session',
 				name: 'Current Session',
@@ -185,7 +185,7 @@ const contents: SidebarItems = [
 				category: 'Settings'
 			},
 			{
-				icon: 'withicons-skeuo:server',
+				icon: 'withicons-soft3d:server',
 				href: '/dashboard/settings/server',
 				route: '/dashboard/settings/server',
 				name: 'Server',
@@ -195,7 +195,7 @@ const contents: SidebarItems = [
 				category: 'Settings'
 			},
 			{
-				icon: 'withicons-skeuo:user',
+				icon: 'withicons-soft3d:user',
 				href: '/dashboard/settings/user',
 				route: '/dashboard/settings/user',
 				name: 'Account',
@@ -205,7 +205,7 @@ const contents: SidebarItems = [
 				category: 'Settings'
 			},
 			{
-				icon: 'withicons-skeuo:help-circle',
+				icon: 'withicons-soft3d:landmark',
 				href: '/dashboard/settings/info',
 				route: '/dashboard/settings/info',
 				name: 'About this dashboard',

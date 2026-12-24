@@ -14,6 +14,9 @@ import TerminalConsole from '../dev/TerminalConsole.svelte';
 import UserTerminal from '../dev/UserTerminal.svelte';
 import SpotifyWidget from '../../../../routes/dashboard/widgets/SpotifyWidget.svelte';
 import SpotifyStatusV2 from '$lib/components/spotify/SpotifyStatusV2.svelte';
+import { toast } from '$lib/dashboard/stores/toast';
+import HttpTerminalLogger from '../dev/HttpTerminalLogger.svelte';
+import SmeggCatContent from './SmeggCatContent.svelte';
 
 
 export type QuickAction = {
@@ -23,6 +26,8 @@ export type QuickAction = {
     icon: string
     action: () => void
 }
+
+HttpTerminalLogger
 
 const quickActions: QuickAction[] = [
     {
@@ -59,15 +64,38 @@ const quickActions: QuickAction[] = [
         icon: "withicons-plush:black-cat",
         action: () => {
 
+            const code =
+                typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID().slice(0, 6)
+                    : Math.random().toString(36).slice(2, 8);
+
+            window_manager
+                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
+                .setName(`Smegg Cat`)
+                .setComponent(SmeggCatContent)
+                .setCloseOnBackdrop(false)
+                .setIcon("withicons-plush:black-cat")
+                .setWidth("auto")
+                .setHeight("auto")
+                .setModal(false)
+                .open();
+
         }
     },
-
-
+    {
+        name: "Toast",
+        description: "Run Toast!",
+        search_aliases: "toast notify notification",
+        icon: "withicons-plush:baguette",
+        action: () => {
+            toast.success("Hello, World!")
+        }
+    },
     {
         name: "Terminal",
         description: "Opening terminal",
         search_aliases: "modal window popup",
-        icon: "withicons-plush:square-terminal",
+        icon: "withicons-soft3d:terminal",
         action: () => {
 
             const code =
@@ -80,10 +108,34 @@ const quickActions: QuickAction[] = [
                 .setName(`Terminal`)
                 .setComponent(TerminalContent)
                 .setCloseOnBackdrop(false)
-                .setIcon("withicons-plush:square-terminal")
-                .setProps({ itemId: '2' })
+                .setIcon("withicons-soft3d:terminal")
                 .setWidth("auto")
                 .setHeight("auto")
+                .setModal(false)
+                .open();
+
+        }
+    },
+    {
+        name: "HttpLogger App",
+        description: "App that logs http request in/out",
+        search_aliases: "server golang http logger log gin",
+        icon: "withicons-soft3d:webhook",
+        action: () => {
+
+            const code =
+                typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID().slice(0, 6)
+                    : Math.random().toString(36).slice(2, 8);
+
+            window_manager
+                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
+                .setName(`HttpLogger App`)
+                .setComponent(HttpTerminalLogger)
+                .setCloseOnBackdrop(false)
+                .setIcon("withicons-soft3d:webhook")
+                .setWidth("40rem")
+                .setHeight("25rem")
                 .setModal(false)
                 .open();
 
@@ -102,13 +154,12 @@ const quickActions: QuickAction[] = [
                     : Math.random().toString(36).slice(2, 8);
 
             window_manager
-                .index_name<{ itemId: string, class: string }, boolean>(`$window-${code}`)
+                .index_name<{ itemId: string, class: string }, boolean>(`spotify-status`)
                 .setName(`Spotify`)
                 .setComponent(SpotifyWidget)
                 .setCloseOnBackdrop(false)
                 .setIcon("selfhst:spotify")
                 .setCloseOnBackdrop(false)
-                .setProps({ itemId: '2', class: "text-white" })
                 .setWidth("calc(auto + 1px)")
                 .setHeight("calc(14rem - 12px)")
                 .setModal(false)

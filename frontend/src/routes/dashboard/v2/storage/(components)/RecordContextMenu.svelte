@@ -10,6 +10,7 @@
 	import Fix from './fix.svelte';
 	import { FileX } from '@lucide/svelte';
 	import DeleteContent from './(modal)/DeleteContent.svelte';
+	import Philadelhia from './(modal)/Philadelhia.svelte';
 
 	type Props = {
 		path: string;
@@ -79,6 +80,35 @@
 				{menu.storage_record.file_type === 'folder' ? 'Open folder' : 'Open'}
 			</p>
 		</button>
+
+		{#if menu.storage_record.file_type !== 'folder'}
+			<button
+				type="button"
+				class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
+				onclick={async () => {
+					const code =
+						typeof crypto !== 'undefined' && 'randomUUID' in crypto
+							? crypto.randomUUID().slice(0, 6)
+							: Math.random().toString(36).slice(2, 8);
+					const uniqueTerminalID = `delete_storage_record-${code}`;
+					const promise = await window_manager
+						.index_name(uniqueTerminalID)
+						.setName(`Philadelhia - ${menu.storage_record?.file_name}`)
+						.setComponent(Philadelhia)
+						.setIcon('withicons-soft3d:palm-tree')
+						.setCloseOnBackdrop(false)
+						.setHeight('25rem')
+						.setWidth('50rem')
+						.setModal(false)
+						.setProps({ record: menu.storage_record });
+
+					promise.open();
+				}}
+			>
+				<Icon icon="at-icons:play" />
+				<p>Open in "Phildelfpia"</p>
+			</button>
+		{/if}
 
 		<button
 			type="button"
