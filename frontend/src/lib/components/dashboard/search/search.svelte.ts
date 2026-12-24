@@ -107,6 +107,7 @@ const quickActions: QuickAction[] = [
                 .setComponent(SpotifyWidget)
                 .setCloseOnBackdrop(false)
                 .setIcon("selfhst:spotify")
+                .setCloseOnBackdrop(false)
                 .setProps({ itemId: '2', class: "text-white" })
                 .setWidth("calc(auto + 1px)")
                 .setHeight("calc(14rem - 12px)")

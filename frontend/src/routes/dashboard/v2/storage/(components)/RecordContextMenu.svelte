@@ -9,6 +9,7 @@
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import Fix from './fix.svelte';
 	import { FileX } from '@lucide/svelte';
+	import DeleteContent from './(modal)/DeleteContent.svelte';
 
 	type Props = {
 		path: string;
@@ -30,42 +31,27 @@
 		}
 	}
 
-	const promise = window_manager
-		.index_name<{ itemId: string; itemName: string | undefined }, boolean>('delete_storage_record')
-		.setName('Deleting: ' + menu.storage_record?.file_name)
-		.setComponent(Fix)
-		.setIcon('withicons-plush:trash-x')
-		.setCloseOnBackdrop(false)
-		.setProps({ itemId: '1', itemName: menu.storage_record?.file_name })
-		.setWidth('45rem')
-		.setModal(false);
-
-	const promise2 = window_manager
-		.index_name<{ itemId: string; itemName: string | undefined }, boolean>('delete_storage_record2')
-		.setName('Deleting2: ' + menu.storage_record?.file_name)
-		.setComponent(Fix)
-		.setCloseOnBackdrop(false)
-		.setProps({ itemId: '2', itemName: menu.storage_record?.file_name })
-		.setWidth('45rem')
-		.setModal(false);
-
-	async function openDeleteModal(record: { id: string; name: string | undefined }) {
+	async function openDeleteModal(record: { id: number; name: string | undefined }) {
 		storage_service.CloseRecordContextMenu();
+		const code =
+			typeof crypto !== 'undefined' && 'randomUUID' in crypto
+				? crypto.randomUUID().slice(0, 6)
+				: Math.random().toString(36).slice(2, 8);
+		const uniqueTerminalID = `delete_storage_record-${code}`;
+
+		const promise = await window_manager
+			.index_name<{ id: number | undefined; terminal_index: string | undefined }, boolean>(
+				uniqueTerminalID
+			)
+			.setName('Deleting: ' + menu.storage_record?.file_name)
+			.setComponent(DeleteContent)
+			.setIcon('withicons-plush:trash-x')
+			.setCloseOnBackdrop(false)
+			.setHeight('auto')
+			.setWidth('auto')
+			.setProps({ id: record.id, terminal_index: uniqueTerminalID });
 
 		promise.open();
-
-		debug.system(window_manager.get('delete_storage_record')?.name);
-
-		try {
-			// Tu okno już jest w mapie (o ile singleton nie przechwycił starszego):
-			const activeWin = window_manager.getByIndexName('delete_storage_record');
-			debug.log(activeWin?.name ?? title);
-
-			const confirmed = await promise;
-			console.log('[WM] closed with:', confirmed);
-		} catch (err) {
-			console.error('[WM] open failed:', err);
-		}
 	}
 </script>
 
@@ -186,7 +172,7 @@
 		<button
 			onclick={(event) => {
 				event.stopPropagation();
-				openDeleteModal({ id: '1', name: menu.storage_record?.file_name });
+				openDeleteModal({ id: menu.storage_record?.id, name: menu.storage_record?.file_name });
 			}}
 			type="button"
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-red-800/40 cursor-pointer"

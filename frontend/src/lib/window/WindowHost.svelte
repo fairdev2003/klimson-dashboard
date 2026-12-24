@@ -3,10 +3,10 @@
 	import KDEModal from './KDEModal.svelte';
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape' && window_manager.list.length > 0) {
-			e.preventDefault();
-			window_manager.closeTop();
-		}
+		// if (e.key === 'Escape' && window_manager.list.length > 0) {
+		// 	e.preventDefault();
+		// 	window_manager.closeTop();
+		// }
 	}
 </script>
 
