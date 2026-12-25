@@ -55,6 +55,7 @@ export class WindowManager {
 		name: string;
 		icon?: string;
 		component: Component<any>;
+		info_component: Component<any>
 		props: TProps;
 		meta: WindowMeta;
 	}): Promise<TResult | undefined> {
@@ -87,6 +88,7 @@ export class WindowManager {
 				indexName: config.indexName,
 				name: config.name,
 				icon: config.icon,
+				info_component: config.info_component,
 				component: config.component,
 				props: config.props,
 				meta: config.meta,

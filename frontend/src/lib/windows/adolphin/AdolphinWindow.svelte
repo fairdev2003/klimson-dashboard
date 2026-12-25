@@ -2,7 +2,7 @@
 	import { toast } from '$lib/dashboard/stores/toast';
 	import type { WindowBuilder } from '$lib/window/window_builder.svelte';
 	import { window_manager } from '$lib/window/window_manager.svelte';
-	import StorageHeader from '../StorageHeader.svelte';
+	import StorageHeader from '../../../routes/dashboard/v2/storage/(components)/StorageHeader.svelte';
 
 	type Props = {
 		terminal_index: string;

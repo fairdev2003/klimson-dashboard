@@ -33,6 +33,9 @@ export class WindowBuilder<
     /** Svelte component mounted inside the window body. */
     private _component?: Component<any>;
 
+    /** Svelte component mounted inside mounted component binded to inforamtion icon (app info). */
+    private _info_component?: Component<any>;
+
     /** Initial props forwarded to the Svelte component. */
     private _props: TProps = {} as TProps;
 
@@ -103,6 +106,18 @@ export class WindowBuilder<
         this._component = component; // Store target Svelte component
         return this; // Continue fluent chain
     }
+
+    /**
+     * Sets the Svelte component to render inside the window.
+     *
+     * @example
+     * builder.setComponent(KDEModal);
+     */
+    public setInfoComponent<C extends Component<any>>(component: C): this {
+        this._info_component = component; // Store target Svelte component
+        return this; // Continue fluent chain
+    }
+
 
     /**
      * Sets the props object forwarded to the component when opened.
@@ -183,7 +198,8 @@ export class WindowBuilder<
             name: this._name || 'Window', // Fallback title if omitted
             icon: this._icon, // Optional header icon
             component: this._component, // Component to mount
-            props: this._props, // Component props
+            props: this._props,
+            info_component: this._info_component, // Component props
             meta: {
                 indexName: this._indexName, // Preserve original metadata key
                 name: this._name, // Preserve original title

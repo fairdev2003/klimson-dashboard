@@ -84,12 +84,12 @@ class DashboardClass {
 			goto('/login');
 		}
 
-		await this.sleep(3000);
+		// await this.sleep(3000);
 
 		dashboardLoadState.set('Loading Dashboard Components');
 		const routesResponse = await Promise.all([api.misc.GetRoutes()]);
 
-		await this.sleep(3000);
+		// await this.sleep(3000);
 
 		try {
 			const user_config_response = await api.api.get(`/admin/redis/user-config/get?user_id=root`);

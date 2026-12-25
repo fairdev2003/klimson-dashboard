@@ -23,6 +23,7 @@
 		width={win.meta.width}
 		height={win.meta.height}
 		modal={win.meta.modal}
+		info_component={win.info_component}
 		closeOnBackdrop={win.meta.closeOnBackdrop}
 		onFocus={() => window_manager.focus(win.id)}
 		onClose={() => window_manager.close(win.id)}

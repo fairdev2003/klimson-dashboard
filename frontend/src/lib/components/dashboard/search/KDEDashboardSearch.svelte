@@ -16,6 +16,7 @@
 	});
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 {#if dash_search.search_opened}
 	<div class="fixed inset-0 z-[980] bg-black/65" onclick={() => dash_search.close()}></div>
 
@@ -28,6 +29,34 @@
 			{#if dash_search.placesEntries.length > 0}
 				<div class="flex flex-col justify-center">
 					{#each dash_search.placesEntries as entry, i (entry.item.name)}
+						<div
+							data-search-index={entry.globalIndex}
+							onmouseenter={() => (dash_search.index = entry.globalIndex)}
+							onclick={() => dash_search.executeItem(entry.item)}
+							onkeydown={(e) => {
+								e.preventDefault();
+								if (e.key === 'ArrowRight') {
+									dash_search.runItem(entry.item);
+								}
+							}}
+						>
+							<EndpointRecord
+								name={entry.item.name}
+								image={entry.item.icon}
+								description={entry.item.description}
+								category={entry.item.category}
+								selected={entry.globalIndex === dash_search.index}
+								index={i}
+							/>
+						</div>
+					{/each}
+					<div class="mx-auto my-1 h-0.5 w-full bg-neutral-800"></div>
+				</div>
+			{/if}
+
+			{#if dash_search.appsEntries.length > 0}
+				<div class="flex flex-col justify-center">
+					{#each dash_search.appsEntries as entry, i (`apps:${entry.item.name}:${i}`)}
 						<div
 							data-search-index={entry.globalIndex}
 							onmouseenter={() => (dash_search.index = entry.globalIndex)}

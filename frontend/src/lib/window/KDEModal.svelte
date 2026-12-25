@@ -1,7 +1,10 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
+	import type { Component } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { scale, slide } from 'svelte/transition';
+	import { window_manager } from './window_manager.svelte';
+	import type { WindowBuilder } from './window_builder.svelte';
 
 	type Props = {
 		opened: boolean;
@@ -12,12 +15,15 @@
 		width?: string;
 		height?: string;
 		modal?: boolean;
+		info_component: Component<any>;
 		closeOnBackdrop?: boolean;
 		onClose?: () => void;
 		onMinimize?: () => void;
 		onFocus?: () => void;
 		children: Snippet;
 	};
+
+	let window_index: string = $state('');
 
 	let {
 		opened = $bindable(true),
@@ -28,6 +34,7 @@
 		width = '35rem', // ~w-140~
 		height = '60rem',
 		modal = true,
+		info_component,
 		closeOnBackdrop = true,
 		onClose,
 		onMinimize,
@@ -54,6 +61,29 @@
 	function handleMinimize() {
 		dragging = false;
 		onMinimize?.();
+	}
+
+	function handleInfoCentre() {
+		const code =
+			typeof crypto !== 'undefined' && 'randomUUID' in crypto
+				? crypto.randomUUID().slice(0, 6)
+				: Math.random().toString(36).slice(2, 8);
+
+		const window_index: string = `$info_centre-${code}`;
+
+		const info_centre = window_manager
+			.index_name<{ terminal_index: string; window: WindowBuilder }, boolean>(windowName ?? '')
+			.setName(`About App - ${windowName}`)
+			.setComponent(info_component)
+			.setCloseOnBackdrop(false)
+			.setIcon(windowIcon ?? '')
+			.setWidth('30rem')
+			.setHeight('auto')
+			.setModal(false);
+
+		info_centre.open();
+
+		window_manager.getByIndexName(window_index)?.close;
 	}
 
 	function startDrag(e: PointerEvent) {
@@ -85,10 +115,12 @@
 </script>
 
 <svelte:window onpointermove={handlePointerMove} onpointerup={stopDrag} />
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 
 {#if opened && !minimized}
 	<div class="fixed inset-0 pointer-events-none" style={`z-index: ${zIndex}`}>
 		{#if modal}
+			<!-- svelte-ignore a11y_click_events_have_key_events -->
 			<div
 				class="pointer-events-auto absolute inset-0 bg-black/50"
 				onclick={() => {
@@ -124,6 +156,17 @@
 					</div>
 
 					<div class="flex items-center gap-0.5">
+						{#if info_component !== undefined}
+							<button
+								type="button"
+								onclick={handleInfoCentre}
+								class="rounded-full p-0.5 text-neutral-300 hover:bg-neutral-700 hover:text-white"
+								title="About application"
+							>
+								<Icon icon="mdi:info" />
+							</button>
+						{/if}
+
 						<button
 							type="button"
 							onclick={handleMinimize}

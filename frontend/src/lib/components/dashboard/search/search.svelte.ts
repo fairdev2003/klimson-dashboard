@@ -3,70 +3,40 @@ import { goto } from '$app/navigation';
 import Dashboard from '$lib/dashboard/dashboard.svelte';
 import { routes } from '$lib/dashboard/stores/data.store';
 import { console_service } from '../dev/console/console_service.svelte';
-import type { V2StorageRecord } from '$lib/api/requests/storage';
 import type { RoutesResponse } from '../../../../routes/dashboard/routes/types';
 import { window_manager } from '$lib/window/window_manager.svelte';
-import { DeleteIcon } from '@lucide/svelte';
-import Fix from '../../../../routes/dashboard/v2/storage/(components)/fix.svelte';
 import TerminalContent from '../dev/TerminalContent.svelte';
-import Terminal from '../dev/Terminal.svelte';
-import TerminalConsole from '../dev/TerminalConsole.svelte';
-import UserTerminal from '../dev/UserTerminal.svelte';
 import SpotifyWidget from '../../../../routes/dashboard/widgets/SpotifyWidget.svelte';
-import SpotifyStatusV2 from '$lib/components/spotify/SpotifyStatusV2.svelte';
 import { toast } from '$lib/dashboard/stores/toast';
 import HttpTerminalLogger from '../dev/HttpTerminalLogger.svelte';
 import SmeggCatContent from './SmeggCatContent.svelte';
-import AdolphinContent from '../../../../routes/dashboard/v2/storage/(components)/(modal)/AdolphinContent.svelte';
 import type { WindowBuilder } from '$lib/window/window_builder.svelte';
-
-
+import AdolphinWindow from '../../../windows/adolphin/AdolphinWindow.svelte';
+import AdolphinInfoCenter from '$lib/windows/adolphin/AdolphinInfoCenter.svelte';
 
 export type QuickAction = {
-    name: string
-    description: string
-    search_aliases: string
-    icon: string
-    action: () => void
-}
+    name: string;
+    description: string;
+    search_aliases: string;
+    icon: string;
+    action: () => void;
+};
 
-HttpTerminalLogger
+export type App = {
+    name: string;
+    description: string;
+    search_aliases: string;
+    icon: string;
+    action: () => void;
+};
 
-const quickActions: QuickAction[] = [
+const apps: App[] = [
     {
-        name: "Reload",
-        description: "Reloading the page",
-        search_aliases: "reload refresh reset",
-        icon: "withicons-plush:refresh",
+        name: 'Smeggman',
+        description: 'Easter Egg showing black cat',
+        search_aliases: 'smegg smeg smeggman smegman',
+        icon: 'withicons-plush:black-cat',
         action: () => {
-            console_service.run("reload")
-        }
-    },
-    {
-        name: "Logout",
-        description: "Ends the session",
-        search_aliases: "logout exit end",
-        icon: "withicons-plush:log-out",
-        action: () => {
-            console_service.run("logout")
-        }
-    },
-    {
-        name: "Lockscreen",
-        description: "Logout to lockscreen",
-        search_aliases: "lockscreen lock logout",
-        icon: "withicons-plush:screen-share-off",
-        action: () => {
-            console_service.run("lockscreen")
-        }
-    },
-    {
-        name: "Smeggman",
-        description: "Easter Egg showing black cat",
-        search_aliases: "smegg smeg smeggman smegman",
-        icon: "withicons-plush:black-cat",
-        action: () => {
-
             const code =
                 typeof crypto !== 'undefined' && 'randomUUID' in crypto
                     ? crypto.randomUUID().slice(0, 6)
@@ -74,61 +44,57 @@ const quickActions: QuickAction[] = [
 
             window_manager
                 .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName(`Smegg Cat`)
+                .setName('Smegg Cat')
                 .setComponent(SmeggCatContent)
                 .setCloseOnBackdrop(false)
-                .setIcon("withicons-plush:black-cat")
-                .setWidth("auto")
-                .setHeight("auto")
+                .setIcon('withicons-plush:black-cat')
+                .setWidth('auto')
+                .setHeight('auto')
                 .setModal(false)
                 .open();
-
         }
     },
     {
-        name: "Toast",
-        description: "Run Toast!",
-        search_aliases: "toast notify notification",
-        icon: "withicons-plush:baguette",
+        name: 'Toast',
+        description: 'Run Toast!',
+        search_aliases: 'toast notify notification',
+        icon: 'withicons-plush:baguette',
         action: () => {
-            toast.success("Hello, World!")
+            toast.success('Hello, World!');
         }
     },
     {
-        name: "Adolphin",
-        description: "File Manager",
-        search_aliases: "file manager filemanager files",
-        icon: "https://api.klimson.dev/interface/bucket//adolfin.jpeg",
+        name: 'Adolphin',
+        description: 'File Manager',
+        search_aliases: 'file manager filemanager files',
+        icon: 'https://api.klimson.dev/interface/bucket//adolfin.jpeg',
         action: () => {
             const code =
                 typeof crypto !== 'undefined' && 'randomUUID' in crypto
                     ? crypto.randomUUID().slice(0, 6)
                     : Math.random().toString(36).slice(2, 8);
 
-            const terminal_index = `$adolphin-${code}`
+            const terminal_index = `$adolphin-${code}`;
             const adolphinWindow = window_manager
-                .index_name<{ terminal_index: string, window: WindowBuilder }, boolean>(terminal_index)
-                .setName(`Adolphin`)
-                .setComponent(AdolphinContent)
+                .index_name<{ terminal_index: string; window: WindowBuilder }, boolean>(terminal_index)
+                .setName('Adolphin')
+                .setComponent(AdolphinWindow)
+                .setInfoComponent(AdolphinInfoCenter)
                 .setCloseOnBackdrop(false)
-                .setIcon("https://api.klimson.dev/interface/bucket//adolfin.jpeg")
-                .setWidth("60rem")
-                .setHeight("40rem")
-                .setModal(false)
-
+                .setIcon('https://api.klimson.dev/interface/bucket//adolfin.jpeg')
+                .setWidth('60rem')
+                .setHeight('40rem')
+                .setModal(false);
 
             adolphinWindow.setProps({ terminal_index, window: adolphinWindow }).open();
         }
     },
-
-
     {
-        name: "Terminal",
-        description: "Opening terminal",
-        search_aliases: "modal window popup",
-        icon: "withicons-soft3d:terminal",
+        name: 'Terminal',
+        description: 'Opening terminal',
+        search_aliases: 'modal window popup',
+        icon: 'withicons-soft3d:terminal',
         action: () => {
-
             const code =
                 typeof crypto !== 'undefined' && 'randomUUID' in crypto
                     ? crypto.randomUUID().slice(0, 6)
@@ -136,24 +102,22 @@ const quickActions: QuickAction[] = [
 
             window_manager
                 .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName(`Terminal`)
+                .setName('Terminal')
                 .setComponent(TerminalContent)
                 .setCloseOnBackdrop(false)
-                .setIcon("withicons-soft3d:terminal")
-                .setWidth("auto")
-                .setHeight("auto")
+                .setIcon('withicons-soft3d:terminal')
+                .setWidth('auto')
+                .setHeight('auto')
                 .setModal(false)
                 .open();
-
         }
     },
     {
-        name: "HttpLogger App",
-        description: "App that logs http request in/out",
-        search_aliases: "server golang http logger log gin",
-        icon: "withicons-soft3d:webhook",
+        name: 'HttpLogger App',
+        description: 'App that logs http request in/out',
+        search_aliases: 'server golang http logger log gin',
+        icon: 'withicons-soft3d:webhook',
         action: () => {
-
             const code =
                 typeof crypto !== 'undefined' && 'randomUUID' in crypto
                     ? crypto.randomUUID().slice(0, 6)
@@ -161,46 +125,75 @@ const quickActions: QuickAction[] = [
 
             window_manager
                 .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName(`HttpLogger App`)
+                .setName('HttpLogger App')
                 .setComponent(HttpTerminalLogger)
                 .setCloseOnBackdrop(false)
-                .setIcon("withicons-soft3d:webhook")
-                .setWidth("40rem")
-                .setHeight("25rem")
+                .setIcon('withicons-soft3d:webhook')
+                .setWidth('40rem')
+                .setHeight('25rem')
                 .setModal(false)
                 .open();
-
         }
     },
     {
-        name: "Spotify",
-        description: "Opening spotify window",
-        search_aliases: "spotify music rustify",
-        icon: "selfhst:spotify",
+        name: 'Spotify',
+        description: 'Opening spotify window',
+        search_aliases: 'spotify music rustify',
+        icon: 'selfhst:spotify',
         action: () => {
-
-            const code =
-                typeof crypto !== 'undefined' && 'randomUUID' in crypto
-                    ? crypto.randomUUID().slice(0, 6)
-                    : Math.random().toString(36).slice(2, 8);
-
             window_manager
-                .index_name<{ itemId: string, class: string }, boolean>(`spotify-status`)
-                .setName(`Spotify`)
+                .index_name<{ itemId: string; class: string }, boolean>('spotify-status')
+                .setName('Spotify')
                 .setComponent(SpotifyWidget)
                 .setCloseOnBackdrop(false)
-                .setIcon("selfhst:spotify")
-                .setCloseOnBackdrop(false)
-                .setWidth("calc(auto + 1px)")
-                .setHeight("calc(14rem - 12px)")
+                .setIcon('selfhst:spotify')
+                .setWidth('calc(auto + 1px)')
+                .setHeight('calc(14rem - 12px)')
                 .setModal(false)
                 .open();
-
         }
     }
-]
+];
+
+const quickActions: QuickAction[] = [
+    {
+        name: 'Reload',
+        description: 'Reloading the page',
+        search_aliases: 'reload refresh reset',
+        icon: 'withicons-plush:refresh',
+        action: () => {
+            console_service.run('reload');
+        }
+    },
 
 
+    {
+        name: 'Logout',
+        description: 'Ends the session',
+        search_aliases: 'logout exit end',
+        icon: 'withicons-plush:log-out',
+        action: () => {
+            console_service.run('logout');
+        }
+    },
+    {
+        name: 'Lockscreen',
+        description: 'Logout to lockscreen',
+        search_aliases: 'lockscreen lock logout',
+        icon: 'withicons-plush:screen-share-off',
+        action: () => {
+            console_service.run('lockscreen');
+        }
+    }, {
+        name: 'Close All Windows',
+        description: 'Reloading the page',
+        search_aliases: 'reload refresh reset',
+        icon: 'withicons-soft3d:panel-left-close',
+        action: () => {
+            window_manager.closeAll()
+        }
+    },
+];
 
 export type SearchItem =
     | {
@@ -208,8 +201,16 @@ export type SearchItem =
         name: string;
         icon: string;
         description?: string;
-        category: 'Endpoints';
+        category: 'Places';
         raw: (typeof Dashboard.constants.SidebarContents)[number];
+    }
+    | {
+        kind: 'app';
+        name: string;
+        icon: string;
+        description?: string;
+        category: 'Applications';
+        raw: App;
     }
     | {
         kind: 'quick_actions';
@@ -275,7 +276,22 @@ class DashboardSearch {
         );
     });
 
-    public readonly filteredQuickQctions = $derived.by(() => {
+    public readonly filteredApps = $derived.by(() => {
+        const q = this.query.trim().toLowerCase();
+        const items = apps ?? [];
+        if (!q) return items;
+        return items.filter(
+            (item) =>
+                item.name.toLowerCase().includes(q) ||
+                item.description?.toLowerCase().includes(q) ||
+                item.search_aliases?.toLowerCase().includes(q) ||
+                item.icon?.toLowerCase().includes(q) ||
+                'apps'.includes(q) ||
+                'applications'.includes(q)
+        );
+    });
+
+    public readonly filteredQuickActions = $derived.by(() => {
         const q = this.query.trim().toLowerCase();
         const items = quickActions ?? [];
         if (!q) return items;
@@ -285,7 +301,7 @@ class DashboardSearch {
                 item.description?.toLowerCase().includes(q) ||
                 item.search_aliases?.toLowerCase().includes(q) ||
                 item.icon?.toLowerCase().includes(q) ||
-                "Quick Actions".toLowerCase().includes(q)
+                'quick actions'.includes(q)
         );
     });
 
@@ -300,7 +316,6 @@ class DashboardSearch {
                 q === 'commands'
         );
     });
-
 
     public readonly filteredApiRoutes = $derived.by(() => {
         const q = this.query.trim().toLowerCase();
@@ -329,9 +344,24 @@ class DashboardSearch {
         }))
     );
 
-    public readonly quickactionsEntries = $derived.by<SearchEntry[]>(() => {
+    public readonly appsEntries = $derived.by<SearchEntry[]>(() => {
         const offset = this.filteredEndpoints.length;
-        return this.filteredQuickQctions.map((raw, i) => ({
+        return this.filteredApps.map((raw, i) => ({
+            globalIndex: offset + i,
+            item: {
+                kind: 'app',
+                name: raw.name,
+                icon: raw.icon,
+                description: raw.description,
+                category: 'Applications',
+                raw
+            }
+        }));
+    });
+
+    public readonly quickactionsEntries = $derived.by<SearchEntry[]>(() => {
+        const offset = this.filteredEndpoints.length + this.filteredApps.length;
+        return this.filteredQuickActions.map((raw, i) => ({
             globalIndex: offset + i,
             item: {
                 kind: 'quick_actions',
@@ -345,7 +375,10 @@ class DashboardSearch {
     });
 
     public readonly commandEntries = $derived.by<SearchEntry[]>(() => {
-        const offset = this.filteredEndpoints.length + this.filteredQuickQctions.length;
+        const offset =
+            this.filteredEndpoints.length +
+            this.filteredApps.length +
+            this.filteredQuickActions.length;
         return this.filteredCommands.map((raw, i) => ({
             globalIndex: offset + i,
             item: {
@@ -362,7 +395,8 @@ class DashboardSearch {
     public readonly apiroutesEntries = $derived.by<SearchEntry[]>(() => {
         const offset =
             this.filteredEndpoints.length +
-            this.filteredQuickQctions.length +
+            this.filteredApps.length +
+            this.filteredQuickActions.length +
             this.filteredCommands.length;
         return this.filteredApiRoutes.map((raw, i) => ({
             globalIndex: offset + i,
@@ -379,6 +413,7 @@ class DashboardSearch {
 
     public readonly allResults = $derived.by<SearchItem[]>(() => [
         ...this.placesEntries.map((e) => e.item),
+        ...this.appsEntries.map((e) => e.item),
         ...this.quickactionsEntries.map((e) => e.item),
         ...this.commandEntries.map((e) => e.item),
         ...this.apiroutesEntries.map((e) => e.item)
@@ -417,70 +452,37 @@ class DashboardSearch {
     }
 
     public executeItem(entry: SearchItem) {
-        if (entry.kind === 'quick_actions') {
-            entry.raw.action();
-            this.close();
-            return;
-        }
-
-        if (entry.kind === 'command') {
-            console_service.runAndOpenTerminal(entry.raw.name);
-            this.close();
-            return
-        }
-
-        if (entry.kind === "endpoint") {
-            goto(entry.raw.href);
-            this.close();
-            return
-        }
+        this.runItem(entry);
+        this.close();
     }
 
     public runItem(entry: SearchItem) {
-        if (entry.kind === 'quick_actions') {
+        if (entry.kind === 'app' || entry.kind === 'quick_actions') {
             entry.raw.action();
             return;
         }
 
         if (entry.kind === 'command') {
             console_service.runAndOpenTerminal(entry.raw.name);
-            return
+            return;
         }
 
-        if (entry.kind === "endpoint") {
+        if (entry.kind === 'endpoint') {
             goto(entry.raw.href);
-            return
         }
     }
 
-
-
-    // if (entry.kind === 'command') {
-    //     console_service.runAndOpenTerminal(entry.raw.name);
-    //     this.close();
-    //     return
-    // }
-
-    // if (entry.kind === "endpoint") {
-    //     goto(entry.raw.href);
-    //     this.close();
-    //     return
-    // }
-
-
-
     public open() {
         if (this.inputRef) {
-            this.inputRef.value = ""
+            this.inputRef.value = '';
         }
         this.search_opened = true;
-
         this.index = this.allResults.length > 0 ? 0 : -1;
     }
 
     public close() {
         if (this.inputRef) {
-            this.inputRef.value = ""
+            this.inputRef.value = '';
         }
         this.search_opened = false;
         this.index = -1;
@@ -488,7 +490,7 @@ class DashboardSearch {
 
     public toggle() {
         if (this.inputRef) {
-            this.inputRef.value = ""
+            this.inputRef.value = '';
         }
         if (this.search_opened) {
             this.close();
