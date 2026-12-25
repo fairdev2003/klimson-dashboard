@@ -32,7 +32,7 @@
 			window.open(url, '_blank', 'noopener,noreferrer');
 		}}
 	>
-		{#if storage_service.storage_state.storage_record && ['image/png', 'image/jpeg', 'image/gif'].includes(storage_service.storage_state.storage_record.file_type)}
+		{#if storage_service.storage_state.storage_record && ['image/png', 'image/jpeg', 'image/gif', 'image/webp'].includes(storage_service.storage_state.storage_record.file_type)}
 			{@const storage_record = storage_service.storage_state.storage_record}
 			<img
 				src={`${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`}

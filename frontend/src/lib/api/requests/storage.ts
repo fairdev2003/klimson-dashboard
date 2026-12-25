@@ -9,7 +9,7 @@ export type StorageRecord = {
 	modified: string;
 };
 
-export type FileType = "image/png" | "application/pdf" | "folder" | "image/jpeg" | "image/gif" | "application/vnd.rar" | "application/x-7z-compressed" | "application/zip"
+export type FileType = "image/png" | "image/webp" | "application/pdf" | "folder" | "image/jpeg" | "image/gif" | "application/vnd.rar" | "application/x-7z-compressed" | "application/zip"
 
 export type V2StorageRecord = BaseModel & {
 	name: string;
