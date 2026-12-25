@@ -13,6 +13,8 @@
 	import RDBModal from '$lib/components/modal/RDBModal.svelte';
 	import type { Component, Snippet } from 'svelte';
 	import { blur } from 'svelte/transition';
+	import KDEDropdown from '$lib/kde/KDEDropdown.svelte';
+	import type { DropdownItem } from '$lib/kde/types';
 
 	const settings: Setting[] = [
 		{ component: MainSettings, description: '', name: 'Main Settings', slug: 'main' },
@@ -27,6 +29,27 @@
 	];
 
 	const current_page = $derived(settings.find((e) => e.slug === $settings_page_open)?.name);
+
+	const menuItems: DropdownItem[] = [
+		{ label: 'Refresh view', icon: 'akar-icons:arrow-cycle', cmd: 'reload' },
+		{
+			label: 'View options',
+			icon: 'akar-icons:eye',
+			children: [
+				{ label: 'Toggle hidden', cmd: 'toggle-hidden' },
+				{ label: 'Compact rows', action: () => console.log('compact') },
+				{
+					label: 'Sorting',
+					children: [
+						{ label: 'Name (A-Z)', action: () => console.log('sort name') },
+						{ label: 'Size', action: () => console.log('sort size') }
+					]
+				}
+			]
+		},
+		{ separator: true, label: '' },
+		{ label: 'Open terminal', icon: 'bi:terminal', shortcut: 'Ctrl+`', cmd: 'terminal' }
+	];
 </script>
 
 <div class="flex justify-center w-2xl h-full">
@@ -34,6 +57,7 @@
 		<p>Developer Console:</p>
 		<input id="c1-13" type="checkbox" bind:checked={$debugOn} class="size-5 rounded-sm" />
 	</div>
+	<KDEDropdown items={menuItems} align="right">Sigma</KDEDropdown>
 </div>
 
 <svelte:head>
