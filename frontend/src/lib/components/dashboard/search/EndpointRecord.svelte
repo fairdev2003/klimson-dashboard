@@ -35,7 +35,13 @@
 		{#if index === 0}
 			<p class="text-neutral-400 text-sm">{category}</p>
 		{/if}
-		<Icon icon={image} />
+		{#if image}
+			{#if image.includes('https')}
+				<img src={image} class="shrink-0 text-neutral-300 w-6 h-6 rounded-full" />
+			{:else}
+				<Icon icon={image} />
+			{/if}
+		{/if}
 	</div>
 	<div class="flex min-w-0 flex-1 items-center gap-2">
 		<p class="shrink-0 whitespace-nowrap text-sm text-neutral-300">{name}</p>

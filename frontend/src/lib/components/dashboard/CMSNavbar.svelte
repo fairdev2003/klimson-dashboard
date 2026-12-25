@@ -1,33 +1,12 @@
 <script lang="ts">
-	import type { Attachment } from 'svelte/attachments';
-	import { isMobile, mobile_sidebar_open, sidebar_open } from '$lib/dashboard/stores/persist';
 	import PowerOffDashboard from './navbar/PowerOffDashboard.svelte';
 	import { Dashboard } from '$lib/dashboard/logic';
 	import { blur } from 'svelte/transition';
 	import Notification from './navbar/NotificationPanel.svelte';
-	import SearchNavbarBox from './SearchNavbarBox.svelte';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import WindowCount from './navbar/WindowCount.svelte';
 	import Icon from '@iconify/svelte';
-
-	const SendHeightInfo: Attachment<HTMLDivElement> = (element) => {
-		return () => {
-			console.log('Detached element:', element.clientHeight);
-		};
-	};
-
-	function toggleSidebar() {
-		if ($isMobile) {
-			$mobile_sidebar_open = !$mobile_sidebar_open;
-			if (!$mobile_sidebar_open) {
-				document.body.style.overflow = 'hidden';
-				return;
-			}
-			document.body.style.overflow = 'auto';
-		} else {
-			$sidebar_open = !$sidebar_open;
-		}
-	}
+	import { dash_search } from './search/search.svelte';
 </script>
 
 <div
@@ -45,7 +24,7 @@
 	<div class="flex flex-1 items-center h-full min-w-0">
 		<!-- Logo (tylko desktop) -->
 
-		<div class="w-66.25 border-r border-neutral-800">
+		<div class="w-66.25">
 			{@render CMSLogotype()}
 		</div>
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
@@ -53,14 +32,30 @@
 			<SearchNavbarBox />
 		</div> -->
 
-		<div class="flex h-full ml-3 gap-0.5 items-center">
+		<div class="flex h-full gap-0.5 items-center">
+			<button
+				onclick={() => {
+					dash_search.search_opened = true;
+				}}
+				type="button"
+				class:bg-neutral-800={dash_search.search_opened}
+				class="w-9 h-9 flex justify-center mr-2 rounded-md items-center border border-neutral-900 hover:border-blue-500"
+			>
+				<Icon icon="ant-design:search-outlined" />
+			</button>
 			{#each window_manager.list as item (item.id)}
 				<button
 					type="button"
 					onclick={() => window_manager.toggleMinimize(item.id)}
 					class={`w-10 h-10 items-center group flex hover:bg-blue-500/30 border border-transparent relative ${item.minimized ? 'bg-neutral-800 border-neutral-800' : 'bg-blue-500/30 '} justify-center `}
 				>
-					<Icon icon={item.icon ?? ''} width="20" height="20" />
+					{#if item.icon}
+						{#if item.icon.includes('https')}
+							<img src={item.icon} class="shrink-0 text-neutral-300 w-5 h-5 rounded-full" />
+						{:else}
+							<Icon icon={item.icon} class="shrink-0 text-neutral-300 w-7 h-7" />
+						{/if}
+					{/if}
 					<div
 						class={`w-full absolute h-1 group-hover:bg-blue-500 top-0 ${item.minimized ? 'bg-neutral-700' : 'bg-blue-500'}`}
 					></div>

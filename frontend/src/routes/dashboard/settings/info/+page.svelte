@@ -107,6 +107,10 @@
 				<p class="text-sm w-1/4 text-right">Goroutines:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.goroutines}</p>
 			</div>
+			<div class="flex gap-3 justify-center">
+				<p class="text-sm w-1/4 text-right">Fairland version:</p>
+				<p class="text-sm w-1/2">1.1</p>
+			</div>
 		</div>
 	</div>
 	<div>

@@ -9,6 +9,7 @@
 html {
   touch-action: manipulation;
   overscroll-behavior-y: none;
+  @apply bg-neutral-950
 }
 
 body,

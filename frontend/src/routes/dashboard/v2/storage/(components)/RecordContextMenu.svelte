@@ -10,8 +10,9 @@
 	import Fix from './fix.svelte';
 	import { FileX } from '@lucide/svelte';
 	import DeleteContent from './(modal)/DeleteContent.svelte';
-	import Philadelhia from './(modal)/Philadelhia.svelte';
+
 	import RenameContent from './(modal)/RenameContent.svelte';
+	import Philadelphia from './(modal)/Philadelphia.svelte';
 
 	type Props = {
 		path: string;
@@ -92,10 +93,10 @@
 							? crypto.randomUUID().slice(0, 6)
 							: Math.random().toString(36).slice(2, 8);
 					const uniqueTerminalID = `delete_storage_record-${code}`;
-					const promise = await window_manager
+					const window = await window_manager
 						.index_name(uniqueTerminalID)
-						.setName(`Philadelhia - ${menu.storage_record?.file_name}`)
-						.setComponent(Philadelhia)
+						.setName(`Philadelphia - ${menu.storage_record?.file_name}`)
+						.setComponent(Philadelphia)
 						.setIcon('withicons-soft3d:palm-tree')
 						.setCloseOnBackdrop(false)
 						.setHeight('50rem')
@@ -103,11 +104,11 @@
 						.setModal(false)
 						.setProps({ record: menu.storage_record });
 
-					promise.open();
+					window.open();
 				}}
 			>
-				<Icon icon="at-icons:play" />
-				<p>Open in "Phildelfpia"</p>
+				<Icon icon="withicons-soft3d:palm-tree" />
+				<p>Open in "Philadelphia"</p>
 			</button>
 		{/if}
 

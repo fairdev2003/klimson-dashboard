@@ -17,6 +17,9 @@ import SpotifyStatusV2 from '$lib/components/spotify/SpotifyStatusV2.svelte';
 import { toast } from '$lib/dashboard/stores/toast';
 import HttpTerminalLogger from '../dev/HttpTerminalLogger.svelte';
 import SmeggCatContent from './SmeggCatContent.svelte';
+import AdolphinContent from '../../../../routes/dashboard/v2/storage/(components)/(modal)/AdolphinContent.svelte';
+import type { WindowBuilder } from '$lib/window/window_builder.svelte';
+
 
 
 export type QuickAction = {
@@ -91,6 +94,34 @@ const quickActions: QuickAction[] = [
             toast.success("Hello, World!")
         }
     },
+    {
+        name: "Adolphin",
+        description: "File Manager",
+        search_aliases: "file manager filemanager files",
+        icon: "https://api.klimson.dev/interface/bucket//adolfin.jpeg",
+        action: () => {
+            const code =
+                typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID().slice(0, 6)
+                    : Math.random().toString(36).slice(2, 8);
+
+            const terminal_index = `$adolphin-${code}`
+            const adolphinWindow = window_manager
+                .index_name<{ terminal_index: string, window: WindowBuilder }, boolean>(terminal_index)
+                .setName(`Adolphin`)
+                .setComponent(AdolphinContent)
+                .setCloseOnBackdrop(false)
+                .setIcon("https://api.klimson.dev/interface/bucket//adolfin.jpeg")
+                .setWidth("60rem")
+                .setHeight("40rem")
+                .setModal(false)
+
+
+            adolphinWindow.setProps({ terminal_index, window: adolphinWindow }).open();
+        }
+    },
+
+
     {
         name: "Terminal",
         description: "Opening terminal",
@@ -284,7 +315,7 @@ class DashboardSearch {
         );
     });
 
-    public readonly endpointEntries = $derived.by<SearchEntry[]>(() =>
+    public readonly placesEntries = $derived.by<SearchEntry[]>(() =>
         this.filteredEndpoints.map((raw, i) => ({
             globalIndex: i,
             item: {
@@ -292,7 +323,7 @@ class DashboardSearch {
                 name: raw.name,
                 icon: raw.icon,
                 description: raw.description,
-                category: 'Endpoints',
+                category: 'Places',
                 raw
             }
         }))
@@ -347,7 +378,7 @@ class DashboardSearch {
     });
 
     public readonly allResults = $derived.by<SearchItem[]>(() => [
-        ...this.endpointEntries.map((e) => e.item),
+        ...this.placesEntries.map((e) => e.item),
         ...this.quickactionsEntries.map((e) => e.item),
         ...this.commandEntries.map((e) => e.item),
         ...this.apiroutesEntries.map((e) => e.item)

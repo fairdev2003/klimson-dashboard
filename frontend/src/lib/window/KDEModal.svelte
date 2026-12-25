@@ -114,7 +114,11 @@
 				>
 					<div class="flex min-w-0 items-center gap-1.5">
 						{#if windowIcon}
-							<Icon icon={windowIcon} class="shrink-0 text-neutral-300" />
+							{#if windowIcon.includes('https')}
+								<img src={windowIcon} class="shrink-0 text-neutral-300 w-3 h-3 rounded-full" />
+							{:else}
+								<Icon icon={windowIcon} class="shrink-0 text-neutral-300" />
+							{/if}
 						{/if}
 						<p class="truncate text-sm text-neutral-300 select-none">{windowName}</p>
 					</div>

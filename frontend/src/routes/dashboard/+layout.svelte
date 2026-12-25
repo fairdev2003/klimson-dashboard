@@ -24,6 +24,7 @@
 	import UploadingToast from '$lib/components/dashboard/storage/UploadingToast.svelte';
 	import KDEDashboardSearch from '$lib/components/dashboard/search/KDEDashboardSearch.svelte';
 	import WindowHost from '$lib/window/WindowHost.svelte';
+	import SquareLoader from './redis/(components)/SquareLoader.svelte';
 
 	onMount(() => {
 		const preventZoom = (e: any) => {
@@ -168,8 +169,9 @@
 	<UploadingToast />
 	<div class="flex h-auto flex-col text-white">
 		{#await Dashboard.Load()}
-			<div class="mx-auto mt-10 flex items-center gap-3">
-				<FancyLoader color="blue" />
+			<div class="flex gap-4 h-screen flex-col w-screen items-center justify-center">
+				<SquareLoader />
+				<p class="text-neutral-400 text-sm">{$dashboardLoadState}</p>
 			</div>
 		{:then access}
 			{#if access}

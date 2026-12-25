@@ -25,9 +25,9 @@
 		{@render SearchToolbar()}
 
 		<div bind:this={dash_search.listRef} class="flex max-h-[70vh] flex-col overflow-y-auto">
-			{#if dash_search.endpointEntries.length > 0}
+			{#if dash_search.placesEntries.length > 0}
 				<div class="flex flex-col justify-center">
-					{#each dash_search.endpointEntries as entry, i (entry.item.name)}
+					{#each dash_search.placesEntries as entry, i (entry.item.name)}
 						<div
 							data-search-index={entry.globalIndex}
 							onmouseenter={() => (dash_search.index = entry.globalIndex)}

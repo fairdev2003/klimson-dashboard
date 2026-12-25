@@ -20,7 +20,7 @@ import type { Component } from 'svelte';
 import { DashboardHttpLogger } from './http.svelte';
 import { dashboard_config, persistedWritable, userLogin } from './stores/persist';
 import { use } from 'marked';
-import { useCycleList } from '@ariefsn/svelte-use';
+import { useCycleList, useTimeout } from '@ariefsn/svelte-use';
 import axios from 'axios';
 import type { Uploader } from './file_upload.svelte';
 
@@ -51,10 +51,12 @@ class DashboardClass {
 		return this._http;
 	}
 
+	public sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 	public async Load(): Promise<boolean> {
 		debug.image('https://api.klimson.dev/interface/bucket/random/nugget_cat.png');
 
-		dashboardLoadState.set('Autoryzacja');
+		dashboardLoadState.set('Autorization...');
 		dashboardLoaded.set(false);
 		try {
 			const verify: ServerResponse<{ access: boolean }> = await api.api.get('/admin/verify');
@@ -82,8 +84,12 @@ class DashboardClass {
 			goto('/login');
 		}
 
-		dashboardLoadState.set('Pobieranie danych panelu...');
+		await this.sleep(3000);
+
+		dashboardLoadState.set('Loading Dashboard Components');
 		const routesResponse = await Promise.all([api.misc.GetRoutes()]);
+
+		await this.sleep(3000);
 
 		try {
 			const user_config_response = await api.api.get(`/admin/redis/user-config/get?user_id=root`);
