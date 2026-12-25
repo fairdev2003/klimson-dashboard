@@ -138,6 +138,36 @@ export class WindowManager {
 		target.focused = false;
 	}
 
+	public minimizeAll() {
+		const target = this.windows
+		if (!target) return;
+
+		target.forEach((window) => {
+			window.minimized = true
+			window.focused = false;
+
+		})
+	}
+
+	public toggleMinimizeAll() {
+		const target = this.windows
+		if (!target) return;
+
+		target.forEach((window) => {
+			if (!window.minimized) {
+				window.minimized = true
+				return
+			}
+
+			window.minimized = false
+			window.focused = false;
+
+
+
+
+		})
+	}
+
 	/** Restores a minimized window (fades back in and focuses it). */
 	public restore(id: string) {
 		const target = this.windows.get(id);

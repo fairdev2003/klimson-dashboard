@@ -7,6 +7,7 @@
 	import WindowCount from './navbar/WindowCount.svelte';
 	import Icon from '@iconify/svelte';
 	import { dash_search } from './search/search.svelte';
+	import TaskbarItem from './search/TaskbarItem.svelte';
 </script>
 
 <div
@@ -44,22 +45,7 @@
 				<Icon icon="ant-design:search-outlined" />
 			</button>
 			{#each window_manager.list as item (item.id)}
-				<button
-					type="button"
-					onclick={() => window_manager.toggleMinimize(item.id)}
-					class={`w-10 h-10 items-center group flex hover:bg-blue-500/30 border border-transparent relative ${item.minimized ? 'bg-neutral-800 border-neutral-800' : 'bg-blue-500/30 '} justify-center `}
-				>
-					{#if item.icon}
-						{#if item.icon.includes('https')}
-							<img src={item.icon} class="shrink-0 text-neutral-300 w-5 h-5 rounded-full" />
-						{:else}
-							<Icon icon={item.icon} class="shrink-0 text-neutral-300 w-7 h-7" />
-						{/if}
-					{/if}
-					<div
-						class={`w-full absolute h-1 group-hover:bg-blue-500 top-0 ${item.minimized ? 'bg-neutral-700' : 'bg-blue-500'}`}
-					></div>
-				</button>
+				<TaskbarItem {item} />
 			{/each}
 		</div>
 	</div>

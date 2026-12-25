@@ -33,6 +33,6 @@
 />
 
 <svelte:head>
-	<title>[DEV] Private Storage</title>
+	<title>Private Storage</title>
 	<meta name="description" content="Storage Manager" />
 </svelte:head>
