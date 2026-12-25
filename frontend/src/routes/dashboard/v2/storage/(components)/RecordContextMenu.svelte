@@ -99,8 +99,8 @@
 						.setComponent(Philadelphia)
 						.setIcon('withicons-soft3d:palm-tree')
 						.setCloseOnBackdrop(false)
-						.setHeight('50rem')
-						.setWidth('100rem')
+						.setHeight('25rem')
+						.setWidth('50rem')
 						.setModal(false)
 						.setProps({ record: menu.storage_record });
 
