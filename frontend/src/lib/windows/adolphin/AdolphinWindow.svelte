@@ -15,5 +15,7 @@
 {#if window}
 	<div class="text-white">
 		<StorageHeader />
+
+		<button class="" onclick={() => {}}> Change </button>
 	</div>
 {/if}

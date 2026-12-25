@@ -73,7 +73,7 @@
 			class="absolute transition-discrete delay-75 top-full left-1/2 z-[1200] -translate-x-1/2 pt-2"
 		>
 			<div
-				class="flex w-56 flex-col gap-1.5 rounded-md border border-neutral-700 bg-neutral-900/95 p-1.5 shadow-xl backdrop-blur"
+				class="flex flex-col gap-1.5 rounded-md border w-70 border-neutral-700 bg-neutral-900/95 p-1.5 shadow-xl backdrop-blur"
 			>
 				<div
 					class="flex items-center justify-between gap-1.5 px-1 text-xs font-medium text-neutral-200"
@@ -99,13 +99,13 @@
 				<div
 					bind:clientWidth={boxW}
 					bind:clientHeight={boxH}
-					class="relative h-32 w-full overflow-hidden rounded border border-neutral-800 bg-neutral-950"
+					class="relative h-30 my-2 verflow-hidden rounded bg-neutral-900"
 				>
 					<div
-						class="pointer-events-none absolute top-1/2 left-1/2 w-max transform-gpu"
+						class="pointer-events-none absolute top-1/2 left-1/2 transform-gpu"
 						style={`transform: translate(-50%, -50%) scale(${previewScale});`}
 					>
-						<div bind:clientWidth={contentW} bind:clientHeight={contentH}>
+						<div bind:clientWidth={contentW} class="backdrop-blur-xl" bind:clientHeight={contentH}>
 							<item.component {...item.props} />
 						</div>
 					</div>

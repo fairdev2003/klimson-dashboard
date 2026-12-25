@@ -1,15 +1,18 @@
 <div class="loader"></div>
 
 <style>
+	@import 'tailwindcss';
 	.loader {
 		display: block;
 		--height-of-loader: 4px;
 		--loader-color: #0071e2;
-		width: 130px;
+		width: 150px;
 		height: var(--height-of-loader);
 		border-radius: 30px;
-		background-color: rgba(0, 0, 0, 0.2);
+
 		position: relative;
+
+		@apply bg-neutral-400;
 	}
 
 	.loader::before {

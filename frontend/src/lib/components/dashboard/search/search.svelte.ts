@@ -13,6 +13,7 @@ import SmeggCatContent from './SmeggCatContent.svelte';
 import type { WindowBuilder } from '$lib/window/window_builder.svelte';
 import AdolphinWindow from '../../../windows/adolphin/AdolphinWindow.svelte';
 import AdolphinInfoCenter from '$lib/windows/adolphin/AdolphinInfoCenter.svelte';
+import { AdolphinApp, HttpLoggerApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
 
 export type QuickAction = {
     name: string;
@@ -37,30 +38,7 @@ const apps: App[] = [
         search_aliases: 'smegg smeg smeggman smegman',
         icon: 'withicons-plush:black-cat',
         action: () => {
-            const code =
-                typeof crypto !== 'undefined' && 'randomUUID' in crypto
-                    ? crypto.randomUUID().slice(0, 6)
-                    : Math.random().toString(36).slice(2, 8);
-
-            window_manager
-                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName('Smegg Cat')
-                .setComponent(SmeggCatContent)
-                .setCloseOnBackdrop(false)
-                .setIcon('withicons-plush:black-cat')
-                .setWidth('auto')
-                .setHeight('auto')
-                .setModal(false)
-                .open();
-        }
-    },
-    {
-        name: 'Toast',
-        description: 'Run Toast!',
-        search_aliases: 'toast notify notification',
-        icon: 'withicons-plush:baguette',
-        action: () => {
-            toast.success('Hello, World!');
+            SmeggApp.open()
         }
     },
     {
@@ -69,24 +47,7 @@ const apps: App[] = [
         search_aliases: 'file manager filemanager files',
         icon: 'https://api.klimson.dev/interface/bucket//adolfin.jpeg',
         action: () => {
-            const code =
-                typeof crypto !== 'undefined' && 'randomUUID' in crypto
-                    ? crypto.randomUUID().slice(0, 6)
-                    : Math.random().toString(36).slice(2, 8);
-
-            const terminal_index = `$adolphin-${code}`;
-            const adolphinWindow = window_manager
-                .index_name<{ terminal_index: string; window: WindowBuilder }, boolean>(terminal_index)
-                .setName('Adolphin')
-                .setComponent(AdolphinWindow)
-                .setInfoComponent(AdolphinInfoCenter)
-                .setCloseOnBackdrop(false)
-                .setIcon('https://api.klimson.dev/interface/bucket//adolfin.jpeg')
-                .setWidth('60rem')
-                .setHeight('40rem')
-                .setModal(false);
-
-            adolphinWindow.setProps({ terminal_index, window: adolphinWindow }).open();
+            AdolphinApp.setProps({ window: AdolphinApp }).open()
         }
     },
     {
@@ -95,21 +56,7 @@ const apps: App[] = [
         search_aliases: 'modal window popup',
         icon: 'withicons-soft3d:terminal',
         action: () => {
-            const code =
-                typeof crypto !== 'undefined' && 'randomUUID' in crypto
-                    ? crypto.randomUUID().slice(0, 6)
-                    : Math.random().toString(36).slice(2, 8);
-
-            window_manager
-                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName('Terminal')
-                .setComponent(TerminalContent)
-                .setCloseOnBackdrop(false)
-                .setIcon('withicons-soft3d:terminal')
-                .setWidth('auto')
-                .setHeight('auto')
-                .setModal(false)
-                .open();
+            TerminalApp.open()
         }
     },
     {
@@ -118,21 +65,7 @@ const apps: App[] = [
         search_aliases: 'server golang http logger log gin',
         icon: 'withicons-soft3d:webhook',
         action: () => {
-            const code =
-                typeof crypto !== 'undefined' && 'randomUUID' in crypto
-                    ? crypto.randomUUID().slice(0, 6)
-                    : Math.random().toString(36).slice(2, 8);
-
-            window_manager
-                .index_name<{ itemId: string }, boolean>(`$window-${code}`)
-                .setName('HttpLogger App')
-                .setComponent(HttpTerminalLogger)
-                .setCloseOnBackdrop(false)
-                .setIcon('withicons-soft3d:webhook')
-                .setWidth('40rem')
-                .setHeight('25rem')
-                .setModal(false)
-                .open();
+            HttpLoggerApp.open()
         }
     },
     {
@@ -141,16 +74,7 @@ const apps: App[] = [
         search_aliases: 'spotify music rustify',
         icon: 'selfhst:spotify',
         action: () => {
-            window_manager
-                .index_name<{ itemId: string; class: string }, boolean>('spotify-status')
-                .setName('Spotify')
-                .setComponent(SpotifyWidget)
-                .setCloseOnBackdrop(false)
-                .setIcon('selfhst:spotify')
-                .setWidth('calc(auto + 1px)')
-                .setHeight('calc(14rem - 12px)')
-                .setModal(false)
-                .open();
+            SpotifyApp.open()
         }
     }
 ];
@@ -166,6 +90,15 @@ const quickActions: QuickAction[] = [
         }
     },
 
+    {
+        name: 'Toast',
+        description: 'Run Toast!',
+        search_aliases: 'toast notify notification',
+        icon: 'withicons-plush:baguette',
+        action: () => {
+            toast.success('Hello, World!');
+        }
+    },
 
     {
         name: 'Logout',
