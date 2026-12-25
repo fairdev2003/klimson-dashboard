@@ -6,6 +6,8 @@ import { window_manager } from "$lib/window/window_manager.svelte";
 import SpotifyWidget from "../../routes/dashboard/widgets/SpotifyWidget.svelte";
 import AdolphinInfoCenter from "./adolphin/AdolphinInfoCenter.svelte";
 import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
+import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
+import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
 
 export const AdolphinApp = window_manager
     .index_name<{ window: WindowBuilder }, boolean>(typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -66,3 +68,17 @@ export const SmeggApp = window_manager
     .setWidth('auto')
     .setHeight('auto')
     .setModal(false)
+
+export const PhiladelphiaApp = window_manager
+    .index_name(`$phil-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID().slice(0, 6)
+        : Math.random().toString(36).slice(2, 8)}`)
+    // .setName(`Philadelphia - ${menu.storage_record?.file_name}`)
+    .setComponent(PhiladelphiaWindow)
+    .setInfoComponent(PhiladelphiaInfoCentre)
+    .setIcon('withicons-soft3d:palm-tree')
+    .setCloseOnBackdrop(false)
+    .setHeight('25rem')
+    .setWidth('50rem')
+    .setModal(false)
+// .setProps({ record: menu.storage_record });

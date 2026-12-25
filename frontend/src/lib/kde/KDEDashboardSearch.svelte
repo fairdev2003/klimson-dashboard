@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 	import { onDestroy, tick } from 'svelte';
-	import { dash_search } from './search.svelte';
-	import EndpointRecord from './EndpointRecord.svelte';
+	import { dash_search } from '../components/dashboard/search/search.svelte';
+	import EndpointRecord from '../components/dashboard/search/EndpointRecord.svelte';
 	import { toast } from '$lib/dashboard/stores/toast';
 
 	onDestroy(() => {

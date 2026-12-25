@@ -13,7 +13,7 @@ import SmeggCatContent from './SmeggCatContent.svelte';
 import type { WindowBuilder } from '$lib/window/window_builder.svelte';
 import AdolphinWindow from '../../../windows/adolphin/AdolphinWindow.svelte';
 import AdolphinInfoCenter from '$lib/windows/adolphin/AdolphinInfoCenter.svelte';
-import { AdolphinApp, HttpLoggerApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
+import { AdolphinApp, HttpLoggerApp, PhiladelphiaApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
 
 export type QuickAction = {
     name: string;
@@ -48,6 +48,15 @@ const apps: App[] = [
         icon: 'https://api.klimson.dev/interface/bucket//adolfin.jpeg',
         action: () => {
             AdolphinApp.setProps({ window: AdolphinApp }).open()
+        }
+    },
+    {
+        name: 'Philadelphia',
+        description: 'Media Player',
+        search_aliases: 'media video png jpg jpeg mp4 mp3 player',
+        icon: 'withicons-soft3d:palm-tree',
+        action: () => {
+            PhiladelphiaApp.setProps({ image: "https://api.klimson.dev/interface/bucket/klimson.dev/mango.jpg" }).setName("Philadelphia - mango.jpg").open()
         }
     },
     {

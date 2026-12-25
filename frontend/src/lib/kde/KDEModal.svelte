@@ -3,8 +3,8 @@
 	import type { Component } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { scale, slide } from 'svelte/transition';
-	import { window_manager } from './window_manager.svelte';
-	import type { WindowBuilder } from './window_builder.svelte';
+	import { window_manager } from '../window/window_manager.svelte';
+	import type { WindowBuilder } from '../window/window_builder.svelte';
 
 	type Props = {
 		opened: boolean;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { window_manager } from './window_manager.svelte';
-	import KDEModal from './KDEModal.svelte';
+	import KDEModal from '../kde/KDEModal.svelte';
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'd') {

@@ -13,7 +13,7 @@
 	import { page } from '$app/state';
 	import { debug } from '$lib/terminal/logic';
 	import BlockyCMSNavbar from '../blocky/BlockyCMSNavbar.svelte';
-	import KDEDashboardSearch from './search/KDEDashboardSearch.svelte';
+	import KDEDashboardSearch from '../../kde/KDEDashboardSearch.svelte';
 
 	type Props = {
 		children: Snippet;

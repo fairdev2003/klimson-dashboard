@@ -22,7 +22,7 @@
 	import { api } from '$lib/api/api';
 	import { browser } from '$app/environment';
 	import UploadingToast from '$lib/components/dashboard/storage/UploadingToast.svelte';
-	import KDEDashboardSearch from '$lib/components/dashboard/search/KDEDashboardSearch.svelte';
+	import KDEDashboardSearch from '$lib/kde/KDEDashboardSearch.svelte';
 	import WindowHost from '$lib/window/WindowHost.svelte';
 	import SquareLoader from './redis/(components)/SquareLoader.svelte';
 

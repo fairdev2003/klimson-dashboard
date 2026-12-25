@@ -29,8 +29,8 @@
 	const current_page = $derived(settings.find((e) => e.slug === $settings_page_open)?.name);
 </script>
 
-<div class="flex justify-center items-center mt-10">
-	<div class="flex items-center gap-4">
+<div class="flex justify-center w-2xl h-full">
+	<div class="flex gap-4">
 		<p>Developer Console:</p>
 		<input id="c1-13" type="checkbox" bind:checked={$debugOn} class="size-5 rounded-sm" />
 	</div>
