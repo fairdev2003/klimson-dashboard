@@ -8,7 +8,7 @@
 	import CreateNewFolderModal from './CreateNewFolderModal.svelte';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import CreateNewFolderWindow from '$lib/windows/storage/CreateNewFolderWindow.svelte';
-	import { CreateNewFolderComponent } from '$lib/windows/app_components';
+	import { CreateNewFolderComponent } from '$lib/windows/adolphin_components';
 	import { randomIndex } from '$lib/windows/apps';
 
 	type Props = {

@@ -95,7 +95,7 @@
 				}
 
 				try {
-					const response = await api.storage_v2.SendFile(file, path);
+					const response = await api.storage_v2.SendFile(file, '/' + path);
 					await invalidateAll();
 					debug.log(response.data.message ?? `File sent: ${file.name}`);
 				} catch (error) {

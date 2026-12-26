@@ -12,7 +12,8 @@
 	import DeleteContent from './(modal)/DeleteContent.svelte';
 
 	import RenameContent from './(modal)/RenameContent.svelte';
-	import { PhiladelphiaApp } from '$lib/windows/apps';
+	import { PhiladelphiaApp, randomIndex } from '$lib/windows/apps';
+	import { DeleteRecordComponent } from '$lib/windows/adolphin_components';
 
 	type Props = {
 		path: string;
@@ -34,27 +35,15 @@
 		}
 	}
 
-	async function openDeleteModal(record: { id: number; name: string | undefined }) {
-		storage_service.CloseRecordContextMenu();
-		const code =
-			typeof crypto !== 'undefined' && 'randomUUID' in crypto
-				? crypto.randomUUID().slice(0, 6)
-				: Math.random().toString(36).slice(2, 8);
-		const uniqueTerminalID = `delete_storage_record-${code}`;
+	async function openDeleteModal() {
+		const index = randomIndex({ name: 'delete_record' });
+		const file_name = menu.storage_record?.file_name;
+		const id = menu.storage_record?.id;
 
-		const promise = await window_manager
-			.index_name<{ id: number | undefined; terminal_index: string | undefined }, boolean>(
-				uniqueTerminalID
-			)
-			.setName('Deleting: ' + menu.storage_record?.file_name)
-			.setComponent(DeleteContent)
-			.setIcon('withicons-plush:trash-x')
-			.setCloseOnBackdrop(false)
-			.setHeight('auto')
-			.setWidth('auto')
-			.setProps({ id: record.id, terminal_index: uniqueTerminalID });
-
-		promise.open();
+		DeleteRecordComponent.index_name(index)
+			.setName('Delete record - Adolphin')
+			.setProps({ path: menu.storage_record?.path, index, file_name, id })
+			.open();
 	}
 </script>
 
@@ -212,7 +201,7 @@
 		<button
 			onclick={(event) => {
 				event.stopPropagation();
-				openDeleteModal({ id: menu.storage_record?.id, name: menu.storage_record?.file_name });
+				openDeleteModal();
 			}}
 			type="button"
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-red-800/40 cursor-pointer"

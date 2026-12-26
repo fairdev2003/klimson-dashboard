@@ -5,25 +5,25 @@
 	import storage_service from '../../../routes/dashboard/v2/storage/storage/storage_service.svelte';
 	import { api } from '$lib/api/api';
 	import { window_manager } from '$lib/window/window_manager.svelte';
+	import KDEButton from '$lib/kde/KDEButton.svelte';
+	import Icon from '@iconify/svelte';
 
 	type Props = {
 		path: string;
 		index: string;
+		file_name: string;
+		id: string;
 	};
 
-	let { path, index }: Props = $props();
+	let { path, index, file_name, id }: Props = $props();
 
 	let folderName = $state('');
 
 	async function deleteFolder() {
 		try {
-			const response = await api.storage_v2.CreateFolder(
-				folderName,
-				storage_service.storage_state.storage_path
-			);
+			const response = await api.storage_v2.RemoveFile(id);
 
 			debug.system(response.data);
-
 			await invalidateAll();
 			window_manager.getByIndexName(index)?.close();
 		} catch (error) {
@@ -33,3 +33,35 @@
 		}
 	}
 </script>
+
+<div class="text-white flex-col p-2">
+	<!-- record deletion -->
+	<div class="px-5 flex gap-10 items-center">
+		<Icon icon="at-icons:danger" width="90" height="90" class="text-orange-400" />
+		<div class="flex flex-col gap-3 my-5">
+			<p class="text-sm">Do you really want to permanently delete this item?</p>
+			<code class="text-sm font-stretch-105%">{path}/{file_name}</code>
+			<p class="text-sm font-bold">This action cannot be undone.</p>
+		</div>
+	</div>
+	<div class="flex justify-end p-1 gap-2">
+		<KDEButton
+			size="small"
+			icon="icon-park-solid:correct"
+			theme="transparent"
+			onclick={async () => await deleteFolder()}
+		>
+			Delete Permanently
+		</KDEButton>
+		<KDEButton
+			size="small"
+			icon="clarity:cancel-line"
+			theme="transparent"
+			onclick={() => {
+				window_manager.getByIndexName(index)?.close();
+			}}
+		>
+			Cancel
+		</KDEButton>
+	</div>
+</div>
