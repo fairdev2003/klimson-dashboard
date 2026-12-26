@@ -170,6 +170,11 @@
 	<div class="flex h-auto flex-col text-white">
 		{#await Dashboard.Load()}
 			<div class="flex gap-4 h-screen flex-col w-screen items-center justify-center">
+				<img
+					src="https://api.klimson.dev/interface/bucket//klimson-icon.png"
+					class="size-25"
+					alt="dashboard-loader-icon"
+				/>
 				<SquareLoader />
 				<p class="text-neutral-400 text-sm">{$dashboardLoadState}</p>
 			</div>

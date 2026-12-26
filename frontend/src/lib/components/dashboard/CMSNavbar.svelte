@@ -64,8 +64,11 @@
 
 {#snippet CMSLogotype()}
 	<a class="pr-5 ml-5 flex items-center" href="/dashboard">
-		<div class="font-black text-lg items-center flex text-blue-400 p-1 px-2">
-			<h3>KD_</h3>
-		</div>
+		<img
+			src="https://api.klimson.dev/interface/bucket//klimson-icon.png"
+			alt="dashboard-icon"
+			width="40"
+			height="40"
+		/>
 	</a>
 {/snippet}

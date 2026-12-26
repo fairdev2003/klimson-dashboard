@@ -61,7 +61,7 @@
 	<div class="flex w-xl justify-center gap-5">
 		<img
 			aria-hidden="true"
-			src="https://api.klimson.dev/interface/bucket/random/banana.webp"
+			src="https://api.klimson.dev/interface/bucket/klimson-icon.png"
 			alt="fastfetch-image"
 			class="size-30 rounded-lg"
 		/>
