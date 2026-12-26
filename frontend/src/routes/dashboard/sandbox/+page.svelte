@@ -1,15 +1,18 @@
 <script>
 	import KDEButton from '$lib/kde/KDEButton.svelte';
-	import { FairlandInfo } from '$lib/windows/apps';
+	import { FairlandInfo, SmeggApp } from '$lib/windows/apps';
+	import SandboxWindow from './components/SandboxWindow.svelte';
 </script>
 
 <div class="p-5 w-full h-full bg-neutral-900">
-	<KDEButton
-		icon="ant-design:upload-outlined"
-		onclick={() => {
-			FairlandInfo.open();
-		}}
-		theme="icon"
-		size="small"
-	></KDEButton>
+	<SandboxWindow>
+		<KDEButton
+			icon="ant-design:upload-outlined"
+			onclick={() => {
+				SmeggApp.open();
+			}}
+			theme="icon"
+			size="small"
+		></KDEButton>
+	</SandboxWindow>
 </div>

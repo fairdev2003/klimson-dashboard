@@ -160,7 +160,7 @@ const contents: SidebarItems = [
 		route: 'settings',
 		name: 'Settings',
 		description: 'Configure dashboard preferences, account, and server options',
-		disabled: false,
+		disabled: true,
 		slug: 'security',
 		category: 'General',
 		child: [
