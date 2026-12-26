@@ -45,7 +45,7 @@ const apps: App[] = [
         name: 'Adolphin',
         description: 'File Manager',
         search_aliases: 'file manager filemanager files',
-        icon: 'https://api.klimson.dev/interface/bucket//adolfin.jpeg',
+        icon: 'https://api.klimson.dev/interface/bucket/adolfin.jpeg',
         action: () => {
             AdolphinApp.setProps({ window: AdolphinApp }).open()
         }
@@ -56,7 +56,7 @@ const apps: App[] = [
         search_aliases: 'media video png jpg jpeg mp4 mp3 player',
         icon: 'withicons-soft3d:palm-tree',
         action: () => {
-            PhiladelphiaApp.setProps({ image: "https://api.klimson.dev/interface/bucket/klimson.dev/mango.jpg" }).setName("Philadelphia - mango.jpg").open()
+            PhiladelphiaApp.setProps({ image: "https://api.klimson.dev/interface/bucket/grzybuch.jpg" }).setName("Philadelphia - mango.jpg").open()
         }
     },
     {
