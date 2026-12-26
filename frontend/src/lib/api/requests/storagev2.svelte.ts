@@ -96,4 +96,13 @@ export class StorageV2 {
 
 		return response.data;
 	}
+
+	public async ChangeVisibility(body: { id: number, public: boolean }) {
+		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.put(
+			`/admin/v2/storage/update-visibility`,
+			body
+		);
+
+		return response.data;
+	}
 }

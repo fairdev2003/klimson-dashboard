@@ -129,6 +129,7 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.adminPath.DELETE("/v2/storage/remove/:id", helpers.RequirePermission(permission.V2_CREATE_FOLDER), controller.RemoveFile)
 	controller.adminPath.GET("/v2/storage/get-file/*filepath", controller.GetV2File)
 	controller.adminPath.PATCH("/v2/storage/update-description", controller.UpdateStorageV2Description)
+	controller.adminPath.PUT("/v2/storage/update-visibility", controller.UpdateStorageV2Visibility)
 
 	controller.adminPath.PATCH("/v2/storage/rename/*path", controller.RenameRecord)
 

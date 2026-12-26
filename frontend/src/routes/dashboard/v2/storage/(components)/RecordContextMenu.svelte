@@ -13,7 +13,12 @@
 
 	import RenameContent from './(modal)/RenameContent.svelte';
 	import { PhiladelphiaApp, randomIndex } from '$lib/windows/apps';
-	import { DeleteRecordComponent, UpdateDescComponent } from '$lib/windows/adolphin_components';
+	import {
+		DeleteRecordComponent,
+		PublicToggleComponent,
+		UpdateDescComponent
+	} from '$lib/windows/adolphin_components';
+	import ToggleResourceWindow from '$lib/windows/storage/ToggleResourceWindow.svelte';
 
 	type Props = {
 		path: string;
@@ -190,6 +195,25 @@
 		>
 			<Icon icon="ant-design:edit-filled" />
 			<p>Change Description</p>
+		</button>
+
+		<button
+			type="button"
+			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
+			onclick={async () => {
+				const id = menu.storage_record?.id;
+				const file_name = menu.storage_record?.file_name;
+				const index = randomIndex({ name: 'change-desc' });
+				const public_resource = menu.storage_record?.public;
+
+				PublicToggleComponent.index_name(index)
+					.setName("Update resource's visibility - Adolphin")
+					.setProps({ id, file_name, index, path, public_resource })
+					.open();
+			}}
+		>
+			<Icon icon="ant-design:edit-filled" />
+			<p>{menu.storage_record.public ? 'Make private' : 'Make public'}</p>
 		</button>
 
 		<button

@@ -522,3 +522,43 @@ func (gc GlobalController) UpdateStorageV2Description(ctx *gin.Context) {
 	storage.Description = description
 	api.SuccessResponse(ctx, gin.H{"data": storage}, "Description updated")
 }
+
+type UpdateVisibilityRequest struct {
+	ID     uint `json:"id" binding:"required"`
+	Public bool `json:"public"`
+}
+
+func (gc GlobalController) UpdateStorageV2Visibility(ctx *gin.Context) {
+	var req UpdateVisibilityRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		api.BadRequestResponse(ctx, nil, "Invalid request payload")
+		return
+	}
+
+	if rawID := strings.TrimSpace(ctx.Param("id")); rawID != "" && req.ID == 0 {
+		parsedID, err := strconv.ParseUint(rawID, 10, 64)
+		if err != nil || parsedID == 0 {
+			api.BadRequestResponse(ctx, nil, "Invalid item ID")
+			return
+		}
+		req.ID = uint(parsedID)
+	}
+
+	var storage models.Storage
+	if err := gc.fileDB.Debug().Where("id = ?", req.ID).First(&storage).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			api.NotFoundResponse(ctx)
+			return
+		}
+		api.InternalServerErrorResponse(ctx, nil, "Failed to fetch record")
+		return
+	}
+
+	if err := gc.fileDB.Debug().Model(&storage).UpdateColumn("public", req.Public).Error; err != nil {
+		api.InternalServerErrorResponse(ctx, nil, "Failed to update visibility")
+		return
+	}
+
+	storage.Public = req.Public
+	api.SuccessResponse(ctx, gin.H{"data": storage}, "Visibility updated")
+}

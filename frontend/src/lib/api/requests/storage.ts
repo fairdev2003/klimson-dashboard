@@ -18,6 +18,7 @@ export type V2StorageRecord = BaseModel & {
 	path: string;
 	description: string;
 	file_size: number
+	public: boolean
 };
 
 type FolderCreationBody = {

@@ -2,6 +2,7 @@ import { window_manager } from "$lib/window/window_manager.svelte";
 import { randomIndex } from "./apps";
 import CreateNewFolderWindow from "./storage/CreateNewFolderWindow.svelte";
 import DeleteRecordWindow from "./storage/DeleteRecordWindow.svelte";
+import ToggleResourceWindow from "./storage/ToggleResourceWindow.svelte";
 import UpdateDescriptionWindow from "./storage/UpdateDescriptionWindow.svelte";
 
 export const adolphin_icon = 'https://api.klimson.dev/interface/bucket/adolfin.jpeg'
@@ -16,7 +17,7 @@ export const CreateNewFolderComponent = window_manager
     .setModal(false)
 
 export const UpdateDescComponent = window_manager
-    .index_name(randomIndex({ name: "update_desc" }))
+    .index_name(randomIndex({ name: "update-desc" }))
     .setComponent(UpdateDescriptionWindow)
     .setIcon(adolphin_icon)
     .setCloseOnBackdrop(false)
@@ -25,8 +26,17 @@ export const UpdateDescComponent = window_manager
     .setModal(false)
 
 export const DeleteRecordComponent = window_manager
-    .index_name(randomIndex({ name: "delete_record" }))
+    .index_name(randomIndex({ name: "delete-record" }))
     .setComponent(DeleteRecordWindow)
+    .setIcon(adolphin_icon)
+    .setCloseOnBackdrop(false)
+    .setWidth('35rem')
+    .setHeight('auto')
+    .setModal(false)
+
+export const PublicToggleComponent = window_manager
+    .index_name(randomIndex({ name: "public-toggle" }))
+    .setComponent(ToggleResourceWindow)
     .setIcon(adolphin_icon)
     .setCloseOnBackdrop(false)
     .setWidth('35rem')

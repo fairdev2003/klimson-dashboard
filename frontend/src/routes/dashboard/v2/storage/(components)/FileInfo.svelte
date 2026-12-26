@@ -61,11 +61,24 @@
 		</div>
 	</div>
 
+	{#if storage_service.storage_state.storage_record.public !== undefined}
+		<div class="flex text-xs gap-2">
+			<p class="w-1/2 text-right">Public resource:</p>
+			<p class=" w-1/2">
+				{#if storage_service.storage_state.storage_record.public}
+					<Icon icon="charm:tick" class="text-green-500" />
+				{:else}
+					<Icon icon="akar-icons:cross" class="text-red-500" />
+				{/if}
+			</p>
+		</div>
+	{/if}
+
 	{#if storage_service.storage_state.storage_record.description}
 		<div class="flex text-xs gap-2">
 			<p class="w-1/2 text-right">Description:</p>
 			<p class=" w-1/2">
-				{storage_service.formatFileDate(storage_service.storage_state.storage_record.description)}
+				{storage_service.storage_state.storage_record.description}
 			</p>
 		</div>
 	{/if}
