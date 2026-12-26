@@ -40,7 +40,9 @@
 		<Icon icon="at-icons:danger" width="90" height="90" class="text-orange-400" />
 		<div class="flex flex-col gap-3 my-5">
 			<p class="text-sm">Do you really want to permanently delete this item?</p>
-			<code class="text-sm font-stretch-105%">{path}/{file_name}</code>
+			<code class="text-sm font-stretch-105%">
+				{path === '/' ? '' : path.replace(/\/+$/, '')}/{file_name.replace(/^\/+/, '')}
+			</code>
 			<p class="text-sm font-bold">This action cannot be undone.</p>
 		</div>
 	</div>
