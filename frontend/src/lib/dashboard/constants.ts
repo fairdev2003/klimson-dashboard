@@ -140,8 +140,18 @@ const contents: SidebarItems = [
 		route: 'security',
 		name: 'Security',
 		description: 'Monitor security settings, access logs, and protection rules',
-		disabled: false,
+		disabled: true,
 		slug: 'security',
+		category: 'General'
+	},
+	{
+		icon: 'withicons-soft3d:playground',
+		href: '/dashboard/sandbox',
+		route: 'sandbox',
+		name: 'Sandbox',
+		description: 'You can do everything here!',
+		disabled: false,
+		slug: 'sandbox',
 		category: 'General'
 	},
 	{
