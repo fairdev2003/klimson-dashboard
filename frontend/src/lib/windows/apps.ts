@@ -9,12 +9,17 @@ import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
 import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
 import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
 import FairLandInfoCentre from "./fairland/FairLandInfoCentre.svelte";
+import { terminal } from "$lib/terminal/logic";
 
+
+export function randomIndex(meta: { name?: string, uuid?: number } = { name: "window", uuid: 6 }) {
+    return `${meta.name}-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID().slice(0, 6)
+        : Math.random().toString(36).slice(2, 8)}`
+}
 
 export const AdolphinApp = window_manager
-    .index_name<{ window: WindowBuilder }, boolean>(typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID().slice(0, 6)
-        : Math.random().toString(36).slice(2, 8))
+    .index_name<{ window: WindowBuilder }, boolean>(randomIndex())
     .setName('Adolphin')
     .setComponent(AdolphinWindow)
     .setInfoComponent(AdolphinInfoCenter)
@@ -26,9 +31,7 @@ export const AdolphinApp = window_manager
 
 
 export const TerminalApp = window_manager
-    .index_name<{ itemId: string }, boolean>(`$window-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID().slice(0, 6)
-        : Math.random().toString(36).slice(2, 8)}`)
+    .index_name<{ itemId: string }, boolean>(randomIndex({ name: "terminal" }))
     .setName('Terminal')
     .setComponent(TerminalContent)
     .setCloseOnBackdrop(false)
@@ -38,9 +41,7 @@ export const TerminalApp = window_manager
     .setModal(false)
 
 export const HttpLoggerApp = window_manager
-    .index_name<{ itemId: string }, boolean>(`$window-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID().slice(0, 6)
-        : Math.random().toString(36).slice(2, 8)}`)
+    .index_name<{ itemId: string }, boolean>(randomIndex())
     .setName('HttpLogger App')
     .setComponent(HttpTerminalLogger)
     .setCloseOnBackdrop(false)
@@ -60,9 +61,7 @@ export const SpotifyApp = window_manager
     .setModal(false)
 
 export const SmeggApp = window_manager
-    .index_name<{ itemId: string }, boolean>(`$smeg-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID().slice(0, 6)
-        : Math.random().toString(36).slice(2, 8)}`)
+    .index_name<{ itemId: string }, boolean>(randomIndex({ name: "smegg" }))
     .setName('Smegg Cat')
     .setComponent(SmeggCatContent)
     .setCloseOnBackdrop(false)
@@ -72,9 +71,7 @@ export const SmeggApp = window_manager
     .setModal(false)
 
 export const PhiladelphiaApp = window_manager
-    .index_name(`$phil-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID().slice(0, 6)
-        : Math.random().toString(36).slice(2, 8)}`)
+    .index_name(randomIndex({ name: "phil" }))
     .setComponent(PhiladelphiaWindow)
     .setInfoComponent(PhiladelphiaInfoCentre)
     .setIcon('withicons-soft3d:palm-tree')

@@ -20,9 +20,9 @@
 		base: 'flex gap-1 justify-center rounded-md items-center border hover:border-blue-500',
 		variants: {
 			theme: {
-				base: 'bg-neutral-800 border-1 hover:border-blue-500 border-neutral-700 border-neutral-900',
+				base: 'bg-neutral-800 border-1 p-1.5 px-2 hover:border-blue-500 border-neutral-700 border-neutral-900',
 				transparent:
-					'bg-transparent border-1 hover:border-blue-500 border-neutral-700 border-neutral-900',
+					'bg-transparent p-1 px-2 border-1 hover:border-blue-500 border-neutral-700 border-neutral-900',
 				icon: 'p-2 bg-transparent border-1 hover:border-blue-500 border-neutral-700 border-neutral-900'
 			},
 			loading: {
@@ -34,7 +34,7 @@
 				false: 'cursor-normal'
 			},
 			size: {
-				small: 'px-2 text-sm rounded-md',
+				small: 'p-1.5 px-3 text-sm rounded-md',
 				medium: 'text-base px-4 py-2 rounded-lg',
 				large: 'text-lg px-6 py-3'
 			}

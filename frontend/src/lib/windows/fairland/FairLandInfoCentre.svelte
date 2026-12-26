@@ -3,6 +3,7 @@
 	import { FairlandInfo } from '../apps';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import { Versions } from '$lib/dashboard/versions';
+	import KDEButton from '$lib/kde/KDEButton.svelte';
 
 	type Props = {
 		index_name: string;
@@ -48,7 +49,7 @@
 		</div>
 
 		<div class="flex justify-end px-2">
-			<button
+			<KDEButton
 				onclick={() => {
 					const window = window_manager.getByIndexName(index_name);
 					const new_name = 'About Wayland :3';
@@ -62,12 +63,11 @@
 						window.icon = `https://api.klimson.dev/interface/bucket/fairland.webp`;
 					}
 				}}
-				type="button"
-				class="h-9 w-1/3 flex gap-1 justify-center rounded-md items-center border bg-neutral-800 border-neutral-700 hover:border-blue-500"
+				icon="withicons-soft3d:edit"
+				theme="base"
 			>
-				<Icon icon="withicons-soft3d:edit" />
-				<p class="text-sm">Change name</p>
-			</button>
+				Change Name
+			</KDEButton>
 		</div>
 	</div>
 </div>

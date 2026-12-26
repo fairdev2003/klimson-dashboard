@@ -6,6 +6,10 @@
 	import { api } from '$lib/api/api';
 	import { debug } from '$lib/terminal/logic';
 	import CreateNewFolderModal from './CreateNewFolderModal.svelte';
+	import { window_manager } from '$lib/window/window_manager.svelte';
+	import CreateNewFolderWindow from '$lib/windows/storage/CreateNewFolderWindow.svelte';
+	import { CreateNewFolderComponent } from '$lib/windows/app_components';
+	import { randomIndex } from '$lib/windows/apps';
 
 	type Props = {
 		path: string;
@@ -56,10 +60,12 @@
 	}
 
 	function handleCreateFolder() {
-		createNewOpen = false;
-		storage_service.CloseStorageContextMenu();
-		cf_opened = true;
-		debug.log('Create folder in:', '/' + path);
+		const index = randomIndex({ name: 'create-folder' });
+
+		CreateNewFolderComponent.index_name(index)
+			.setProps({ path, index })
+			.setName('Create New Folder - Adolphin')
+			.open();
 	}
 
 	function handleCreateFile() {
