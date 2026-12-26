@@ -57,8 +57,10 @@
 	}
 </script>
 
-<div class="flex flex-col gap-5 mt-10">
-	<div class="flex w-xl justify-center gap-5">
+<div
+	class="flex flex-col w-3xl mx-auto gap-5 my-5 py-10 border border-neutral-800 rounded-md h-full"
+>
+	<div class="flex w-xl mx-auto justify-center gap-5">
 		<img
 			aria-hidden="true"
 			src="https://api.klimson.dev/interface/bucket/klimson-icon.png"

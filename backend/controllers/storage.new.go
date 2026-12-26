@@ -481,3 +481,44 @@ func (gc GlobalController) GetV2File(ctx *gin.Context) {
 
 	ctx.File(fullPath)
 }
+
+type UpdateDescriptionRequest struct {
+	ID          uint   `json:"id" binding:"required"`
+	Description string `json:"description"`
+}
+
+func (gc GlobalController) UpdateStorageV2Description(ctx *gin.Context) {
+	var req UpdateDescriptionRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		api.BadRequestResponse(ctx, nil, "Błędne dane")
+		return
+	}
+
+	if rawID := strings.TrimSpace(ctx.Param("id")); rawID != "" && req.ID == 0 {
+		parsedID, err := strconv.ParseUint(rawID, 10, 64)
+		if err != nil || parsedID == 0 {
+			api.BadRequestResponse(ctx, nil, "Nieprawidłowe ID")
+			return
+		}
+		req.ID = uint(parsedID)
+	}
+
+	var storage models.Storage
+	if err := gc.fileDB.Debug().Where("id = ?", req.ID).First(&storage).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			api.NotFoundResponse(ctx)
+			return
+		}
+		api.InternalServerErrorResponse(ctx, nil, "Failed to fetch record")
+		return
+	}
+
+	description := strings.TrimSpace(req.Description)
+	if err := gc.fileDB.Debug().Model(&storage).Update("description", description).Error; err != nil {
+		api.InternalServerErrorResponse(ctx, nil, "Updating description failed")
+		return
+	}
+
+	storage.Description = description
+	api.SuccessResponse(ctx, gin.H{"data": storage}, "Description updated")
+}

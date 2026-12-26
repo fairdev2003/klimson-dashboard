@@ -24,7 +24,9 @@
 	}
 </script>
 
-<div class="flex flex-col gap-5 h-full">
+<div
+	class="flex flex-col w-3xl mx-auto gap-5 my-5 py-10 border border-neutral-800 rounded-md h-full"
+>
 	<div class="pt-5">
 		<h1 class="text-md text-center font-black">Session Info</h1>
 		<div class="mt-2">

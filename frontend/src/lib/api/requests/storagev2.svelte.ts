@@ -85,6 +85,15 @@ export class StorageV2 {
 			data
 		);
 
-		return response.data.data;
+		return response.data;
+	}
+
+	public async ChangeDescription(body: { id: number, description: string }) {
+		const response: ServerResponse<{ success: boolean; message: string }> = await this.api.patch(
+			`/admin/v2/storage/update-description`,
+			body
+		);
+
+		return response.data;
 	}
 }
