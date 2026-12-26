@@ -2,6 +2,7 @@
 	import Icon from '@iconify/svelte';
 	import { FairlandInfo } from '../apps';
 	import { window_manager } from '$lib/window/window_manager.svelte';
+	import { Versions } from '$lib/dashboard/versions';
 
 	type Props = {
 		index_name: string;
@@ -39,7 +40,7 @@
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Version:</p>
-			<p class="text-sm w-1/2">1.2</p>
+			<p class="text-sm w-1/2">{Versions.FAIRLAND_VERSION}</p>
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Last Updated:</p>

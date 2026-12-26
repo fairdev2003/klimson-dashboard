@@ -1,3 +1,7 @@
+<script>
+	import { Versions } from '$lib/dashboard/versions';
+</script>
+
 <div class="text-white w-full mb-10">
 	<div class="flex items-center gap-4 border-b border-neutral-800 px-5 py-4 text-neutral-100">
 		<div
@@ -27,7 +31,7 @@
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Version:</p>
-			<p class="text-sm w-1/2">Alpha 1.0</p>
+			<p class="text-sm w-1/2">{Versions.ADOLPHIN_VERSION}</p>
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Last Updated:</p>

@@ -79,8 +79,8 @@ export const PhiladelphiaApp = window_manager
     .setInfoComponent(PhiladelphiaInfoCentre)
     .setIcon('withicons-soft3d:palm-tree')
     .setCloseOnBackdrop(false)
-    .setHeight('25rem')
-    .setWidth('50rem')
+    .setWidth('30rem')
+    .setHeight('auto')
     .setModal(false)
 
 export const FairlandInfo = window_manager

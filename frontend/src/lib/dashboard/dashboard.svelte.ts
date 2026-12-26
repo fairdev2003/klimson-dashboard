@@ -23,6 +23,7 @@ import { use } from 'marked';
 import { useCycleList, useTimeout } from '@ariefsn/svelte-use';
 import axios from 'axios';
 import type { Uploader } from './file_upload.svelte';
+import { Versions } from './versions';
 
 export let locale = persistedWritable<string>('locale', 'pl-PL');
 
@@ -37,6 +38,10 @@ class DashboardClass {
 
 	public get state() {
 		return DashboardState;
+	}
+
+	public get versions() {
+		return Versions
 	}
 
 	public get miscellaneous() {

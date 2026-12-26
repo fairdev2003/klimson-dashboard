@@ -1,4 +1,6 @@
 <script>
+	import Dashboard from '$lib/dashboard/dashboard.svelte';
+	import { Versions } from '$lib/dashboard/versions';
 	import Icon from '@iconify/svelte';
 </script>
 
@@ -27,7 +29,7 @@
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Version:</p>
-			<p class="text-sm w-1/2">Alpha 1.0</p>
+			<p class="text-sm w-1/2">{Versions.PHILADELPHIA}</p>
 		</div>
 		<div class="flex gap-3 justify-center">
 			<p class="text-sm w-1/3 text-right">Last Updated:</p>

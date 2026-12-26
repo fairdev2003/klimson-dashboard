@@ -56,7 +56,13 @@ const apps: App[] = [
         search_aliases: 'media video png jpg jpeg mp4 mp3 player',
         icon: 'withicons-soft3d:palm-tree',
         action: () => {
-            PhiladelphiaApp.setProps({ image: "https://api.klimson.dev/interface/bucket/grzybuch.jpg" }).setName("Philadelphia - mango.jpg").open()
+            PhiladelphiaApp.index_name(`$phil-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                ? crypto.randomUUID().slice(0, 6)
+                : Math.random().toString(36).slice(2, 8)}`).setName("Philadelphia - Hello!")
+                .setProps({ image: "" })
+                .setWidth('50rem')
+                .setHeight('40rem')
+                .open()
         }
     },
     {

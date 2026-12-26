@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Dashboard from '$lib/dashboard/dashboard.svelte.js';
 	import { debug, type FastfetchMetadata } from '$lib/dashboard/stores/debug';
+	import { Versions } from '$lib/dashboard/versions.js';
 	import type { KlimsonFetchType } from '$lib/types/stats';
 	import { FairlandInfo } from '$lib/windows/apps';
 	import FairLandInfoCentre from '$lib/windows/fairland/FairLandInfoCentre.svelte';
@@ -109,6 +110,10 @@
 			<div class="flex gap-3 justify-center">
 				<p class="text-sm w-1/4 text-right">Goroutines:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.goroutines}</p>
+			</div>
+			<div class="flex gap-3 justify-center">
+				<p class="text-sm w-1/4 text-right">Dashboard version:</p>
+				<p class="text-sm w-1/2">{Versions.DASHBOARD_VERSION}</p>
 			</div>
 			<div class="flex gap-3 justify-center items-center">
 				<p class="text-sm w-1/4 text-right">Fairland version:</p>
