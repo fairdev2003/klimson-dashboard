@@ -1,4 +1,4 @@
-import { goto, preloadCode } from '$app/navigation';
+import { goto, invalidate, invalidateAll, preloadCode } from '$app/navigation';
 import { api } from '$lib/api/api';
 import type { BackendResponse, ServerResponse } from '$lib/api/types';
 import { terminal } from '$lib/components/dashboard/dev/console/terminal.svelte';
@@ -89,12 +89,13 @@ class DashboardClass {
 			goto('/login');
 		}
 
-		// await this.sleep(3000);
 
 		dashboardLoadState.set('Loading Dashboard Components');
 		const routesResponse = await Promise.all([api.misc.GetRoutes()]);
 
-		// await this.sleep(3000);
+
+		dashboardLoadState.set('Loading User Config');
+
 
 		try {
 			const user_config_response = await api.api.get(`/admin/redis/user-config/get?user_id=root`);
@@ -108,6 +109,14 @@ class DashboardClass {
 				debug.error(error.message);
 			}
 		}
+
+		dashboardLoadState.set('Loading places');
+		await invalidate("/settings/info")
+		await invalidate("/settings/session")
+		await invalidate("/dashboard/v2/storage")
+		await invalidate("/dashboard/storage")
+
+
 
 		routes.set(routesResponse[0].data);
 		console.log(routesResponse[0].data);
