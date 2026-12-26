@@ -2,6 +2,9 @@
 	import Dashboard from '$lib/dashboard/dashboard.svelte.js';
 	import { debug, type FastfetchMetadata } from '$lib/dashboard/stores/debug';
 	import type { KlimsonFetchType } from '$lib/types/stats';
+	import { FairlandInfo } from '$lib/windows/apps';
+	import FairLandInfoCentre from '$lib/windows/fairland/FairLandInfoCentre.svelte';
+	import Icon from '@iconify/svelte';
 	import { onMount } from 'svelte';
 
 	let { data } = $props();
@@ -107,9 +110,20 @@
 				<p class="text-sm w-1/4 text-right">Goroutines:</p>
 				<p class="text-sm w-1/2">{data.fastfetch.goroutines}</p>
 			</div>
-			<div class="flex gap-3 justify-center">
+			<div class="flex gap-3 justify-center items-center">
 				<p class="text-sm w-1/4 text-right">Fairland version:</p>
-				<p class="text-sm w-1/2">1.1</p>
+				<div class="flex gap-1 justify-start items-center w-1/2">
+					<p class="text-sm items-center">1.2</p>
+					<button
+						onclick={() => {
+							FairlandInfo.open();
+						}}
+						type="button"
+						class="flex h-6 w-6 items-center justify-center rounded-md border border-neutral-900 hover:border-blue-500"
+					>
+						<Icon icon="ant-design:question-outlined" class="text-white" />
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>

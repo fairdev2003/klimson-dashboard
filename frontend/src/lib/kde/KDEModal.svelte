@@ -23,12 +23,10 @@
 		children: Snippet;
 	};
 
-	let window_index: string = $state('');
-
 	let {
 		opened = $bindable(true),
 		minimized = false,
-		windowName,
+		windowName = $bindable(),
 		windowIcon,
 		zIndex = 990,
 		width = '35rem', // ~w-140~

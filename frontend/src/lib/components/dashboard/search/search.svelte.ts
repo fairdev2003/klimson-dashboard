@@ -13,7 +13,7 @@ import SmeggCatContent from './SmeggCatContent.svelte';
 import type { WindowBuilder } from '$lib/window/window_builder.svelte';
 import AdolphinWindow from '../../../windows/adolphin/AdolphinWindow.svelte';
 import AdolphinInfoCenter from '$lib/windows/adolphin/AdolphinInfoCenter.svelte';
-import { AdolphinApp, HttpLoggerApp, PhiladelphiaApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
+import { AdolphinApp, FairlandInfo, HttpLoggerApp, PhiladelphiaApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
 
 export type QuickAction = {
     name: string;
@@ -84,6 +84,15 @@ const apps: App[] = [
         icon: 'selfhst:spotify',
         action: () => {
             SpotifyApp.open()
+        }
+    },
+    {
+        name: 'Fairland',
+        description: 'Information about fairland compositor.',
+        search_aliases: 'window manager wayland fairshooter',
+        icon: 'https://api.klimson.dev/interface/bucket/fairland.webp',
+        action: () => {
+            FairlandInfo.open()
         }
     }
 ];

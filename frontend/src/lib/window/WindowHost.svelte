@@ -17,7 +17,7 @@
 	<KDEModal
 		opened={true}
 		minimized={Boolean(win.minimized)}
-		windowName={win.name}
+		bind:windowName={win.name}
 		windowIcon={win.icon}
 		zIndex={win.zIndex}
 		width={win.meta.width}

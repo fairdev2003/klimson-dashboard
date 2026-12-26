@@ -19,9 +19,18 @@ export class WindowHandle<TResult = unknown> {
         return this.instance.name;
     }
 
+    public get icon(): string | undefined {
+        return this.instance.icon
+    }
+
     public set name(value: string) {
         this.instance.name = value;
         this.instance.meta.name = value;
+    }
+
+    public set icon(value: string) {
+        this.instance.icon = value
+        this.instance.meta.icon = value
     }
 
     public get description(): string | undefined {

@@ -8,6 +8,8 @@ import AdolphinInfoCenter from "./adolphin/AdolphinInfoCenter.svelte";
 import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
 import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
 import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
+import FairLandInfoCentre from "./fairland/FairLandInfoCentre.svelte";
+
 
 export const AdolphinApp = window_manager
     .index_name<{ window: WindowBuilder }, boolean>(typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -80,3 +82,14 @@ export const PhiladelphiaApp = window_manager
     .setHeight('25rem')
     .setWidth('50rem')
     .setModal(false)
+
+export const FairlandInfo = window_manager
+    .index_name<{ index_name: string }, boolean>("fairlandinfocentre")
+    .setName(`About Fairland`)
+    .setComponent(FairLandInfoCentre)
+    .setCloseOnBackdrop(false)
+    .setIcon("https://api.klimson.dev/interface/bucket/fairland.webp")
+    .setWidth('30rem')
+    .setHeight('auto')
+    .setProps({ index_name: "fairlandinfocentre" })
+    .setModal(false);
