@@ -15,8 +15,6 @@
 
 {#if window}
 	<div class="text-white h-full flex flex-col">
-		<StorageHeader />
-
 		<div class="w-full h-full flex justify-center items-center">
 			<Icon icon="lucide-lab:mustache" width="350" height="350" class="text-neutral-400/50" />
 		</div>

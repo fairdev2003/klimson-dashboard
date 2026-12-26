@@ -29,5 +29,8 @@
         "other": "on",
         "comments": "off",
         "strings": "on"
-    }
+    },
+    "editor.indentSize": "tabSize",
+    "workbench.tree.indent": 25,
+    "workbench.tree.renderIndentGuides": "always"
 }

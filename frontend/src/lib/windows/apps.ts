@@ -73,7 +73,6 @@ export const PhiladelphiaApp = window_manager
     .index_name(`$phil-${typeof crypto !== 'undefined' && 'randomUUID' in crypto
         ? crypto.randomUUID().slice(0, 6)
         : Math.random().toString(36).slice(2, 8)}`)
-    // .setName(`Philadelphia - ${menu.storage_record?.file_name}`)
     .setComponent(PhiladelphiaWindow)
     .setInfoComponent(PhiladelphiaInfoCentre)
     .setIcon('withicons-soft3d:palm-tree')
@@ -81,4 +80,3 @@ export const PhiladelphiaApp = window_manager
     .setHeight('25rem')
     .setWidth('50rem')
     .setModal(false)
-// .setProps({ record: menu.storage_record });
