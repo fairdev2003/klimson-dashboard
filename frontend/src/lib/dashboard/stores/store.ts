@@ -1,5 +1,4 @@
 import { get, writable } from 'svelte/store';
-import { emptyQuestion, preloaded_quiz_form } from '$lib/static/quiz';
 import { browser } from '$app/environment';
 import { toast } from './toast';
 import { persistedWritable } from './persist';
@@ -73,7 +72,7 @@ export const contextMenuOptions = writable<ContextMenu[]>([
 				icon: '',
 				color: ''
 			},
-			{ label: 'Usuń', action: () => {}, icon: '', color: '' }
+			{ label: 'Usuń', action: () => { }, icon: '', color: '' }
 		]
 	}
 ]);

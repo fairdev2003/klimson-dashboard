@@ -27,7 +27,7 @@ export type App = {
     action: () => void;
 };
 
-const apps: App[] = [
+export const apps: App[] = [
     {
         name: 'Smeggman',
         description: 'Easter Egg showing black cat',
