@@ -48,9 +48,14 @@ widget_service
     .setComponent(CPUWidget)
     .setDescription("This is cpu usage widget")
 
+widget_service
+    .registerWidget("spotify")
+    .setComponent(SpotifyWidget)
+    .setDescription("This is spotify widget")
 
-
-
-
+widget_service
+    .registerWidget("clock")
+    .setComponent(ClockWidget)
+    .setDescription("This is clock widget")
 
 export default widget_service 

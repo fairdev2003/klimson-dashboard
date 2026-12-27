@@ -86,6 +86,13 @@
 
 	<div in:blur={{ duration: 300 }} class="  text-text bg-neutral-900 flex flex-col gap-5">
 		<WidgetContainer />
+		<!-- <div class="flex flex-col gap-1">
+			{#if Dashboard.state.fastfetch}
+				{#each Object.keys(Dashboard.state.fastfetch) as key}
+					<p>{key}: {JSON.stringify(Dashboard.state.fastfetch[key])}</p>
+				{/each}
+			{/if}
+		</div> -->
 
 		<!-- <div class="flex gap-5">
 			<div class="h-45 rounded-md bg-neutral-950 relative border border-neutral-800 w-1/2">

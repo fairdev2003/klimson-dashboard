@@ -1,6 +1,8 @@
 import BaseDockComponent from '$lib/components/dashboard/dock/boxes/BaseDockComponent.svelte';
 import type { SidebarItemType } from '$lib/components/dashboard/sidebar/sidebar.types';
 import type { Component } from 'svelte';
+import type { FastfetchMetadata } from './stores/debug';
+import type { KlimsonFetchType } from '$lib/types/stats';
 
 class State {
 	public loaded_percent: number = $state(0);
@@ -12,6 +14,8 @@ class State {
 
 
 	public latestRoutes: SidebarItemType[] = $state([])
+	public fastfetch: KlimsonFetchType | undefined = $state()
+
 
 	public async setLoaderPercent(percent: number, hideLoader?: { delay?: number }) {
 		this.loaded_percent = 10;

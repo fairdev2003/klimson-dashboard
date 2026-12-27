@@ -3,13 +3,13 @@ import TerminalContent from "$lib/components/dashboard/dev/TerminalContent.svelt
 import SmeggCatContent from "$lib/components/dashboard/search/SmeggCatContent.svelte";
 import type { WindowBuilder } from "$lib/window/window_builder.svelte";
 import { window_manager } from "$lib/window/window_manager.svelte";
-import SpotifyWidget from "../../routes/dashboard/widgets/SpotifyWidget.svelte";
 import AdolphinInfoCenter from "./adolphin/AdolphinInfoCenter.svelte";
 import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
 import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
 import FairLandInfoCentre from "./fairland/FairLandInfoCentre.svelte";
 import { terminal } from "$lib/terminal/logic";
 import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
+import SpotifyWindow from "./spotify/SpotifyWindow.svelte";
 
 
 export function randomIndex(meta: { name?: string, uuid?: number } = { name: "window", uuid: 6 }) {
@@ -53,7 +53,7 @@ export const HttpLoggerApp = window_manager
 export const SpotifyApp = window_manager
     .index_name<{ itemId: string; class: string }, boolean>('spotify-status')
     .setName('Spotify')
-    .setComponent(SpotifyWidget)
+    .setComponent(SpotifyWindow)
     .setCloseOnBackdrop(false)
     .setIcon('selfhst:spotify')
     .setWidth('calc(auto + 1px)')

@@ -1,82 +1,72 @@
 <script lang="ts">
-	import Heading from '$lib/components/dashboard/typography/Heading.svelte';
 	import { locale } from '$lib/dashboard/dashboard.svelte';
-	import { persistedWritable } from '$lib/dashboard/stores/persist';
 	import Icon from '@iconify/svelte';
-	import { blur } from 'svelte/transition';
 
-	type Locale = 'pl-Pl' | 'us-US';
+	type Locale = 'pl-PL' | 'en-US';
 	let currentTime = $state('');
 	let currentDate = $state('');
 	let currentWeek = $state('');
 
+	const activeLocale = $derived<Locale>(
+		$locale?.toLowerCase().startsWith('en') ? 'en-US' : 'pl-PL'
+	);
+
 	const updateDateTime = () => {
 		const now = new Date();
-		currentTime = now.toLocaleTimeString($locale, {
+		currentTime = now.toLocaleTimeString(activeLocale, {
 			hour: '2-digit',
 			minute: '2-digit',
 			second: '2-digit'
 		});
-		currentDate = now.toLocaleDateString($locale, {
+		currentDate = now.toLocaleDateString(activeLocale, {
 			day: 'numeric',
-			month: 'long',
-			year: 'numeric'
+			month: 'short'
 		});
-		currentWeek = now.toLocaleDateString($locale, {
-			weekday: 'long'
+		currentWeek = now.toLocaleDateString(activeLocale, {
+			weekday: 'short'
 		});
 	};
 
-	// 3. Efekt startujący zegar
 	$effect(() => {
-		updateDateTime(); // Ustaw od razu przy starcie
+		updateDateTime();
 		const interval = setInterval(updateDateTime, 1000);
 		return () => clearInterval(interval);
 	});
+
+	function cycleLocale(e: MouseEvent) {
+		e.stopPropagation();
+		$locale = activeLocale === 'pl-PL' ? 'en-US' : 'pl-PL';
+	}
 </script>
 
 <button
-	class="relative text-text overflow-hidden text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border gap-3 border-widget-border bg-widget-background"
+	type="button"
+	onclick={cycleLocale}
+	title="Switch locale (PL / US)"
+	class="border-r border-b gap-1 px-2 border-neutral-800 items-start justify-center w-80 h-20 flex flex-col text-left hover:bg-neutral-900/40 transition-colors"
 >
-	<div class="flex flex-col gap-3 p-5">
-		<div class="flex gap-4 items-center text-secondary-text">
-			<Icon icon="material-symbols:database" width="40" height="40" />
-			<Heading>Time</Heading>
+	<div class="flex justify-between items-center w-full pr-1">
+		<div class="flex gap-1 px-2 items-center min-w-0">
+			<Icon icon="material-symbols:schedule" class="shrink-0" />
+			<p class="truncate text-sm">Time</p>
 		</div>
-		<div class="flex flex-col gap-1">
-			<div class="flex text-start justify-between gap-1 items-center">
-				<h2 in:blur={{ duration: 300 }} class="text-3xl text-primary font-bold">
-					{currentTime}
-				</h2>
-			</div>
+		<p class="text-xs text-neutral-400 truncate shrink-0">
+			{currentWeek}, {currentDate}
+		</p>
+	</div>
 
-			<div>
-				<h3 class="text-sm text-secondary-text font-semibold">{currentDate}, {currentWeek}</h3>
-			</div>
-			<div class="hidden gap-2 group-hover:flex">
-				{@render LocalePill('pl-Pl', 'Polish')}
-				{@render LocalePill('us-US', 'US')}
-			</div>
+	<div class="w-full flex items-center gap-2 px-2">
+		<p class="text-sm text-neutral-400 tabular-nums shrink-0">{currentTime}</p>
+
+		<div class="w-full h-1 bg-neutral-700 flex overflow-hidden rounded-full">
+			<div
+				class="h-1 bg-green-500 transition-all duration-300"
+				class:w-full={activeLocale === 'en-US'}
+			></div>
 		</div>
+
+		<p class="text-xs text-neutral-400 shrink-0">
+			{activeLocale === 'pl-PL' ? 'PL' : 'US'}
+		</p>
 	</div>
 </button>
-
-{#snippet LocalePill(change: Locale, name: string)}
-	<button
-		onclick={() => {
-			$locale = change;
-		}}
-		class:locale-selected={$locale === change}
-		class="bg-neutral-800 border border-neutral-700 hover:bg-neutral-700 transition-colors cursor-pointer p-0.5 px-2 mt-1 rounded-full"
-	>
-		<p class="text-xs text-neutral-200">{name}</p>
-	</button>
-{/snippet}
-
-<style>
-	@import 'tailwindcss';
-
-	.locale-selected {
-		@apply bg-green-500 border-green-700;
-	}
-</style>

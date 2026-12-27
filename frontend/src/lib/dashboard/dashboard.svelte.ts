@@ -92,7 +92,7 @@ class DashboardClass {
 
 		dashboardLoadState.set('Loading Dashboard Components');
 		const routesResponse = await Promise.all([api.misc.GetRoutes()]);
-
+		const fastfetch = await Promise.all([api.misc.Fastfetch()]);
 
 		dashboardLoadState.set('Loading User Config');
 
@@ -119,6 +119,8 @@ class DashboardClass {
 
 
 		routes.set(routesResponse[0].data);
+		this.state.fastfetch = fastfetch[0].data;
+
 		console.log(routesResponse[0].data);
 
 		updateResponseTime('routesResponseTime', routesResponse[0].duration);

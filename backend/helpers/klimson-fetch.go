@@ -9,8 +9,18 @@ import (
 	"time"
 )
 
+type HostMemoryStats struct {
+	Total       string  `json:"total"`
+	Available   string  `json:"available"`
+	Used        string  `json:"used"`
+	UsedPercent float64 `json:"used_percent"`
+}
+
 type SystemStats struct {
-	SystemOS  string `json:"system_os"`
+	SystemOS string `json:"system_os"`
+	Hostname string `json:"hostname"`
+	CPUModel string `json:"cpu_model"`
+
 	GoVersion string `json:"go_version"`
 	Arch      string `json:"arch"`
 	NumCPU    int    `json:"num_cpu"`
@@ -23,6 +33,9 @@ type SystemStats struct {
 	MemorySys   string `json:"memory_sys"`
 	HeapObjects uint64 `json:"heap_objects"`
 	NumGC       uint32 `json:"num_gc"`
+
+	HostMemory HostMemoryStats `json:"host_memory"`
+	LoadAvg    string          `json:"load_avg"`
 
 	Uptime     string    `json:"uptime"`
 	ServerTime time.Time `json:"server_time"`

@@ -3,10 +3,13 @@ package controllers
 import (
 	"bytes"
 	"fmt"
+	"math"
 	"net/http"
 	"os"
 	"os/exec"
 	"runtime"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -183,12 +186,49 @@ func (controller GlobalController) GetStorageLeftPercentage(ctx *gin.Context) {
 	})
 }
 
+type HostMemoryStats struct {
+	Total       string  `json:"total"`
+	Available   string  `json:"available"`
+	Used        string  `json:"used"`
+	UsedPercent float64 `json:"used_percent"`
+}
+
+type SystemStats struct {
+	SystemOS string `json:"system_os"`
+	Hostname string `json:"hostname"`
+	CPUModel string `json:"cpu_model"`
+
+	GoVersion string `json:"go_version"`
+	Arch      string `json:"arch"`
+	NumCPU    int    `json:"num_cpu"`
+
+	Goroutines  int `json:"goroutines"`
+	ThreadCount int `json:"thread_count"`
+
+	MemoryAlloc string `json:"memory_alloc"`
+	MemoryTotal string `json:"memory_total"`
+	MemorySys   string `json:"memory_sys"`
+	HeapObjects uint64 `json:"heap_objects"`
+	NumGC       uint32 `json:"num_gc"`
+
+	HostMemory HostMemoryStats `json:"host_memory"`
+	LoadAvg    string          `json:"load_avg"`
+
+	Uptime     string    `json:"uptime"`
+	ServerTime time.Time `json:"server_time"`
+	Timestamp  time.Time `json:"timestamp"`
+}
+
 func (controller GlobalController) KlimsonFetch(ctx *gin.Context) {
 	var m runtime.MemStats
 	runtime.ReadMemStats(&m)
 
+	hostname, _ := os.Hostname()
+
 	stats := helpers.SystemStats{
 		SystemOS:    helpers.GetUbuntuVersion(),
+		Hostname:    hostname,
+		CPUModel:    getCPUModel(),
 		GoVersion:   runtime.Version(),
 		Arch:        runtime.GOARCH,
 		NumCPU:      runtime.NumCPU(),
@@ -201,12 +241,82 @@ func (controller GlobalController) KlimsonFetch(ctx *gin.Context) {
 		HeapObjects: m.HeapObjects,
 		NumGC:       m.NumGC,
 
+		HostMemory: getHostMemoryStats(),
+		LoadAvg:    getLoadAvg(),
+
 		Uptime:     helpers.GetSystemUptime(),
 		ServerTime: time.Now(),
 		Timestamp:  time.Now(),
 	}
 
 	ctx.JSON(http.StatusOK, stats)
+}
+
+func getCPUModel() string {
+	data, err := os.ReadFile("/proc/cpuinfo")
+	if err != nil {
+		return "unknown"
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		if strings.HasPrefix(line, "model name") {
+			parts := strings.SplitN(line, ":", 2)
+			if len(parts) == 2 {
+				return strings.TrimSpace(parts[1])
+			}
+		}
+	}
+	return "unknown"
+}
+
+func getLoadAvg() string {
+	data, err := os.ReadFile("/proc/loadavg")
+	if err != nil {
+		return ""
+	}
+	fields := strings.Fields(string(data))
+	if len(fields) >= 3 {
+		return strings.Join(fields[:3], " ")
+	}
+	return strings.TrimSpace(string(data))
+}
+
+func getHostMemoryStats() helpers.HostMemoryStats {
+	data, err := os.ReadFile("/proc/meminfo")
+	if err != nil {
+		return helpers.HostMemoryStats{}
+	}
+
+	var totalKB, availKB uint64
+	for _, line := range strings.Split(string(data), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) < 2 {
+			continue
+		}
+		val, err := strconv.ParseUint(fields[1], 10, 64)
+		if err != nil {
+			continue
+		}
+		switch fields[0] {
+		case "MemTotal:":
+			totalKB = val
+		case "MemAvailable:":
+			availKB = val
+		}
+	}
+
+	if totalKB == 0 {
+		return helpers.HostMemoryStats{}
+	}
+
+	usedKB := totalKB - min(availKB, totalKB)
+	usedPct := (float64(usedKB) / float64(totalKB)) * 100
+
+	return helpers.HostMemoryStats{
+		Total:       helpers.FormatBytes(totalKB * 1024),
+		Available:   helpers.FormatBytes(availKB * 1024),
+		Used:        helpers.FormatBytes(usedKB * 1024),
+		UsedPercent: math.Round(usedPct*10) / 10,
+	}
 }
 
 func getThreadCountSafe() int {
