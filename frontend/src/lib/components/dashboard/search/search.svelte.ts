@@ -116,9 +116,16 @@ const quickActions: QuickAction[] = [
         name: 'Toast',
         description: 'Run Toast!',
         search_aliases: 'toast notify notification',
-        icon: 'withicons-plush:baguette',
+        icon: 'withicons-soft3d:breade',
         action: () => {
-            toast.success('Hello, World!');
+            toast.show({
+                title: 'Klimson',
+                header: 'Action',
+                message: 'Hello, World!',
+                type: 'success',
+                duration: 3000,
+                icon: 'withicons-plush:baguette'
+            });
         }
     },
 

@@ -68,6 +68,9 @@
 					<p class="text-sm">
 						{t.message}
 					</p>
+					<p class="text-xs text-neutral-400">
+						{t.place}
+					</p>
 				</div>
 			</div>
 			<!-- <div class="flex items-center p-3 justify-between text-sm">

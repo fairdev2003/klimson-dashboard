@@ -5,18 +5,56 @@ export type ToastType = 'success' | 'error' | 'info' | 'warning';
 export type Toast = {
 	id: string;
 	message: string;
+	header?: string
+	icon?: string
+	title?: string
 	type: ToastType;
 	duration: number;
 	createdAt: number;
+	place?: string
 };
+
+function getCallSite(skipFrames = 3): string {
+	const stack = new Error().stack;
+	if (!stack) return 'unknown';
+
+	const lines = stack
+		.split('\n')
+		.map((l) => l.trim())
+		.filter((l) => l.startsWith('at ') || l.includes('@'));
+
+	// Pomijamy: [0] Error/getCallSite, [1] show, oraz ewentualne wrappery
+	const frame = lines[skipFrames] ?? lines[lines.length - 1];
+	if (!frame) return 'unknown';
+
+	// Upraszczamy ścieżkę (np. wycinamy origin i query string z Vite/SvelteKit)
+	return frame
+		.replace(/^at\s+/, '')
+		.replace(/https?:\/\/[^/]+/, '')
+		.replace(/\?.*(?=\)|$)/, '');
+}
 
 function createToastStore() {
 	const { subscribe, update } = writable<Toast[]>([]);
 
-	function show(message: any, type: ToastType = 'info', duration = 3000) {
-		const id = 'toast-' + crypto.randomUUID();
-		update((toasts) => [...toasts, { id, message, type, duration, createdAt: Date.now() }]);
+	type ToastInput = Omit<Toast, 'id' | 'createdAt' | 'place'> &
+		Partial<Pick<Toast, 'id' | 'createdAt' | 'place'>>;
+
+	function show(toast: ToastInput) {
+		const id = toast.id ?? 'toast-' + crypto.randomUUID();
+		const place = toast.place ?? getCallSite(2);
+
+		update((toasts) => [
+			...toasts,
+			{
+				...toast,
+				id,
+				place,
+				createdAt: toast.createdAt ?? Date.now()
+			}
+		]);
 	}
+
 
 	function info(message: any, duration = 3000) {
 		const id = 'toast-' + crypto.randomUUID();
