@@ -73,52 +73,27 @@
 	}
 </script>
 
-<button
-	onclick={async () => {
-		const route = '/dashboard/storage';
-		loadingRoute = true;
-		await preloadData(route);
-
-		setTimeout(() => {
-			loadingRoute = false;
-
-			goto(route);
-		}, 100);
-	}}
-	class="relative overflow-hidden cursor-pointer text-start group rounded-md flex flex-col h-45 max-w-100 w-full md:w-70 lg:w-70 border gap-3 hover:ring-green-400 hover:ring-2 border-widget-border bg-widget-background"
+<div
+	class="border-r border-b gap-1 px-2 border-neutral-800 items-start justify-center w-80 h-20 flex flex-col"
 >
-	<div class="absolute group-hover:flex hidden w-full h-full bg-green-500/20"></div>
-	<div class="flex flex-col gap-3 p-5">
-		<div class:justify-between={loadingRoute} class="flex gap-4 items-center">
-			<div class="flex gap-4 items-center">
-				<Icon icon="entypo:drive" width="40" height="40" />
-				<Heading>Disk</Heading>
-			</div>
-			{#if loadingRoute}
-				<Loader theme="regular" />
-			{:else}
-				<p class="text-xs mt-1 font-semibold text-primary">
-					{os}
-				</p>
-			{/if}
+	<div class="flex justify-between items-center w-full pr-1">
+		<div class="flex gap-1 px-2 items-center">
+			<Icon icon="entypo:drive" />
+			<p>Disk space</p>
 		</div>
+		<p class="text-xs text-neutral-400">{usedGb}/{totalGb}</p>
+	</div>
+	<div class="w-full flex items-center gap-2 px-2">
+		<p class="text-sm text-neutral-400">{(Math.floor(percent * 1000) / 10).toFixed(1)}%</p>
 
-		<div class="flex justify-between gap-1 items-center">
-			<div class="grid grid-cols-10 h-10 gap-1 w-50 lg:w-3/5">
-				{#each Array(10) as _, i}
-					<div class="blob-item bg-neutral-600 rounded-full col-span-1 h-10"></div>
-				{/each}
-			</div>
-		</div>
-		<div>
-			{#key usedGb}
-				<p in:blur={{ duration: 450 }} class="text-secondary-text text-md font-semibold">
-					{usedGb} / {totalGb}
-				</p>
-			{/key}
+		<div class="w-full h-1 bg-neutral-700 flex overflow-hidden rounded-full">
+			<div
+				class="h-1 bg-green-500 transition-all delay-100 duration-300"
+				style="width: {String(percent * 100).split('.')[0]}%;"
+			></div>
 		</div>
 	</div>
-</button>
+</div>
 
 <style>
 	@import 'tailwindcss';

@@ -48,20 +48,7 @@ widget_service
     .setComponent(CPUWidget)
     .setDescription("This is cpu usage widget")
 
-widget_service
-    .registerWidget("database")
-    .setComponent(DatabaseWidget)
-    .setDescription("This is database widget")
 
-widget_service
-    .registerWidget("spotify")
-    .setComponent(SpotifyWidget)
-    .setDescription("Spotify widget shows current music playback")
-
-widget_service
-    .registerWidget("clock")
-    .setComponent(ClockWidget)
-    .setDescription("This is clock widget")
 
 
 

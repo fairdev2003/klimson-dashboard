@@ -54,15 +54,18 @@ export class WindowManager {
 		indexName: string;
 		name: string;
 		icon?: string;
-		component: Component<any>;
+		descripion: string;
+		id: string
+		data: unknown
+		minimized: boolean,
 		info_component: Component<any>
+		component: Component<any>;
 		props: TProps;
 		meta: WindowMeta;
 	}): Promise<TResult | undefined> {
 		if (config.meta.singleton) {
 			for (const win of this.windows.values()) {
 				if (win.indexName === config.indexName) {
-					// If it was minimized, restore it with a fade-in and bring it to front.
 					if (win.minimized) {
 						this.restore(win.id);
 					} else {

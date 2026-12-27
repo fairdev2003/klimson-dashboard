@@ -84,9 +84,7 @@
 		</div>
 	</div>
 
-	<div in:blur={{ duration: 300 }} class=" p-8 py-4 text-text bg-neutral-900 flex flex-col gap-5">
-		<div class="flex justify-between"></div>
-
+	<div in:blur={{ duration: 300 }} class="  text-text bg-neutral-900 flex flex-col gap-5">
 		<WidgetContainer />
 
 		<!-- <div class="flex gap-5">
@@ -114,7 +112,6 @@
 			<div class="h-45 rounded-md bg-neutral-950 relative border border-neutral-800 w-1/2"></div>
 			<div class="h-45 rounded-md bg-neutral-950 border relative border-neutral-800 w-1/2"></div>
 		</div> -->
-		<SecondHubContainer />
 	</div>
 </div>
 

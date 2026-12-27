@@ -9,6 +9,7 @@ import { window_manager } from '$lib/window/window_manager.svelte';
 import { toast } from '$lib/dashboard/stores/toast';
 
 import { AdolphinApp, FairlandInfo, HttpLoggerApp, PhiladelphiaApp, randomIndex, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
+import { PickFileComponent } from '$lib/windows/adolphin_components';
 
 export type QuickAction = {
     name: string;
@@ -155,8 +156,7 @@ const quickActions: QuickAction[] = [
         action: async () => {
 
             const index = randomIndex({ name: "pick-file" })
-
-
+            const pick_file_comp = await PickFileComponent.index_name(index).setName("Pick File - Adolphin").setProps({ index }).open()
         }
     },
 ];
