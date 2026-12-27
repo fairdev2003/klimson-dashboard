@@ -16,6 +16,7 @@
 	import {
 		DeleteRecordComponent,
 		PublicToggleComponent,
+		RecordInformationComponent,
 		UpdateDescComponent
 	} from '$lib/windows/adolphin_components';
 	import ToggleResourceWindow from '$lib/windows/storage/ToggleResourceWindow.svelte';
@@ -125,6 +126,23 @@
 				<p>Open in "Philadelphia"</p>
 			</button>
 		{/if}
+		<button
+			type="button"
+			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
+			onclick={async () => {
+				const record = menu.storage_record!;
+				const index = randomIndex({ name: 'record-info' });
+				closeMenu();
+
+				RecordInformationComponent.index_name(index)
+					.setName('Record Information - Adolphin')
+					.setProps({ record, index })
+					.open();
+			}}
+		>
+			<Icon icon="mdi:information-outline" />
+			<p>Open in "Information"</p>
+		</button>
 
 		<div class="my-1 border-t border-neutral-800/80" role="separator"></div>
 
