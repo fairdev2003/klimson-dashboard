@@ -78,7 +78,7 @@
 	{/if}
 </div>
 
-<svelte:document
+<!-- <svelte:document
 	onkeydown={async (keyboard_event) => {
 		if (keyboard_event.key === 'Tab') {
 			keyboard_event.preventDefault();
@@ -86,7 +86,7 @@
 			return;
 		}
 	}}
-/>
+/> -->
 
 <style>
 	@import 'tailwindcss';

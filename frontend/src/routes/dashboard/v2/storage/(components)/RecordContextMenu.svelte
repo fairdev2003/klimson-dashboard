@@ -48,7 +48,7 @@
 
 		DeleteRecordComponent.index_name(index)
 			.setName('Delete record - Adolphin')
-			.setProps({ path: menu.storage_record?.path, index, file_name, id })
+			.setProps({ path, index, file_name, id })
 			.open();
 	}
 
@@ -264,7 +264,6 @@
 		<button
 			onclick={(event) => {
 				event.stopPropagation();
-				closeMenu();
 				openDeleteModal();
 			}}
 			type="button"

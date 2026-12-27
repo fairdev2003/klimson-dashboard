@@ -7,6 +7,7 @@
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import KDEButton from '$lib/kde/KDEButton.svelte';
 	import Icon from '@iconify/svelte';
+	import { onMount } from 'svelte';
 
 	type Props = {
 		path: string;
@@ -15,9 +16,13 @@
 		id: string;
 	};
 
-	let { path, index, file_name, id }: Props = $props();
+	let focused: boolean = $state(false);
 
-	let folderName = $state('');
+	onMount(() => {
+		focused = true;
+	});
+
+	let { path, index, file_name, id }: Props = $props();
 
 	async function deleteFolder() {
 		try {
@@ -41,7 +46,10 @@
 		<div class="flex flex-col gap-3 my-5">
 			<p class="text-sm">Do you really want to permanently delete this item?</p>
 			<code class="text-sm font-stretch-105%">
-				{path === '/' ? '' : path.replace(/\/+$/, '')}/{file_name.replace(/^\/+/, '')}
+				{(path ?? '') === '/' ? '' : (path ?? '').replace(/\/+$/, '')}/{(file_name ?? '').replace(
+					/^\/+/,
+					''
+				)}
 			</code>
 			<p class="text-sm font-bold">This action cannot be undone.</p>
 		</div>
@@ -50,7 +58,6 @@
 		<KDEButton
 			size="small"
 			icon="icon-park-solid:correct"
-			theme="transparent"
 			onclick={async () => await deleteFolder()}
 		>
 			Delete Permanently
@@ -58,7 +65,6 @@
 		<KDEButton
 			size="small"
 			icon="clarity:cancel-line"
-			theme="transparent"
 			onclick={() => {
 				window_manager.getByIndexName(index)?.close();
 			}}

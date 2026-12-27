@@ -5,6 +5,7 @@
 	import { tv } from 'tailwind-variants';
 
 	type Props = {
+		buttonEl?: HTMLButtonElement | undefined;
 		theme?: 'base' | 'transparent' | 'icon';
 		icon?: string;
 		children?: Snippet;
@@ -12,26 +13,32 @@
 		onclick?: () => void;
 		loading?: boolean;
 		disabled?: boolean;
+		selected?: boolean;
+		focused?: boolean;
 		loadingText?: string;
 		size?: 'small' | 'medium' | 'large';
 	};
 
 	const kde_button_styles = tv({
-		base: 'flex gap-1 justify-center rounded-md items-center border hover:border-blue-500',
+		base: 'flex gap-1 justify-center rounded-md items-center border hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3daee9]/60',
 		variants: {
 			theme: {
 				base: 'bg-neutral-800 border p-1.5 px-2 hover:border-blue-500 border-neutral-700',
 				transparent:
-					'bg-transparent p-1 px-2 border-1 hover:border-blue-500 border-neutral-700 border-neutral-900',
-				icon: 'p-2 bg-transparent border-1 hover:border-blue-500 border-neutral-700 border-neutral-900'
+					'bg-transparent p-1 px-2 border hover:border-blue-500 border-neutral-700 border-neutral-900',
+				icon: 'p-2 bg-transparent border hover:border-blue-500 border-neutral-700 border-neutral-900'
 			},
 			loading: {
 				true: 'opacity-50',
-				false: 'opacity-100 hover:bg'
+				false: 'opacity-100'
+			},
+			focused: {
+				true: 'border-[#3daee9] ring-2 ring-[#3daee9]/60 bg-blue-500/10',
+				false: ''
 			},
 			disabled: {
 				true: 'bg-neutral-600 hover:bg-neutral-600 border-neutral-700 text-neutral-400 cursor-not-allowed grayscale-[0.5] opacity-60',
-				false: 'cursor-normal'
+				false: 'cursor-pointer'
 			},
 			size: {
 				small: 'p-1.5 px-3 text-sm rounded-md',
@@ -39,12 +46,20 @@
 				large: 'text-lg px-6 py-3'
 			}
 		},
+		compoundVariants: [
+			{
+				focused: true,
+				disabled: true,
+				class: 'ring-0 border-neutral-700 bg-neutral-600'
+			}
+		],
 		defaultVariants: {
-			size: 'small'
+			size: 'small',
+			focused: false
 		}
 	});
 
-	const {
+	let {
 		theme = 'base',
 		icon,
 		children,
@@ -52,20 +67,26 @@
 		onclick,
 		loading,
 		disabled = false,
+		selected = false,
+		focused = false,
 		loadingText,
-		size
+		size,
+		buttonEl
 	}: Props = $props();
 </script>
 
 <button
-	class={kde_button_styles({ theme, className, loading, size, disabled })}
+	bind:this={buttonEl}
+	type="button"
+	aria-pressed={selected}
+	data-focused={focused || undefined}
+	{disabled}
+	class={kde_button_styles({ theme, className, loading, size, disabled, focused })}
 	onclick={() => {
 		if (disabled) return;
 
 		if (!loading) {
-			if (onclick) {
-				onclick();
-			}
+			onclick?.();
 		}
 	}}
 >
@@ -74,7 +95,9 @@
 	{/if}
 
 	<div class="flex gap-1.5 items-center">
-		<Icon icon={icon ?? ''} />
+		{#if icon}
+			<Icon {icon} />
+		{/if}
 
 		{#if loadingText && loading}
 			{loadingText}
