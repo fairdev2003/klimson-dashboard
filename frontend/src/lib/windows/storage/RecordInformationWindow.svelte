@@ -5,11 +5,11 @@
 	import type { V2StorageRecord } from '$lib/api/requests/storage';
 
 	type Props = {
-		index_name: string;
+		index: string;
 		record: V2StorageRecord;
 	};
 
-	let { index_name, record }: Props = $props();
+	let { index, record }: Props = $props();
 
 	function formatBytes(bytes?: number): string {
 		if (bytes === undefined || bytes === null || Number.isNaN(bytes)) return '—';
@@ -151,7 +151,7 @@
 				size="small"
 				theme="base"
 				icon="clarity:close-line"
-				onclick={() => window_manager.getByIndexName(index_name)?.close()}
+				onclick={() => window_manager.getByIndexName(index)?.close}
 			>
 				Close
 			</KDEButton>

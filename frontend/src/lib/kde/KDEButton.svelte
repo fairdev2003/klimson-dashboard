@@ -8,6 +8,7 @@
 		buttonEl?: HTMLButtonElement | undefined;
 		theme?: 'base' | 'transparent' | 'icon';
 		icon?: string;
+		icon_theme?: 'base' | 'warning' | 'danger';
 		children?: Snippet;
 		className?: string;
 		onclick?: () => void;
@@ -59,9 +60,24 @@
 		}
 	});
 
+	const kde_icon_styles = tv({
+		base: 'shrink-0 transition-colors',
+		variants: {
+			icon_theme: {
+				base: 'text-white',
+				warning: 'text-amber-400',
+				danger: 'text-red-400'
+			}
+		},
+		defaultVariants: {
+			icon_theme: 'base'
+		}
+	});
+
 	let {
 		theme = 'base',
 		icon,
+		icon_theme = 'base',
 		children,
 		className = '',
 		onclick,
@@ -96,7 +112,7 @@
 
 	<div class="flex gap-1.5 items-center">
 		{#if icon}
-			<Icon {icon} />
+			<Icon {icon} class={kde_icon_styles({ icon_theme: disabled ? 'base' : icon_theme })} />
 		{/if}
 
 		{#if loadingText && loading}

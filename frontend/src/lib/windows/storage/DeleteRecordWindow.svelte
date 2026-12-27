@@ -56,8 +56,9 @@
 	</div>
 	<div class="flex justify-end p-1 gap-2">
 		<KDEButton
+			icon_theme="danger"
 			size="small"
-			icon="icon-park-solid:correct"
+			icon="akar-icons:trash-can"
 			onclick={async () => await deleteFolder()}
 		>
 			Delete Permanently

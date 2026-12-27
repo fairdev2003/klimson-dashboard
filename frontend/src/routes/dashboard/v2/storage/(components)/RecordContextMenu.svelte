@@ -131,7 +131,7 @@
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
 			onclick={async () => {
 				const record = menu.storage_record!;
-				const index = randomIndex({ name: 'record-info' });
+				const index = randomIndex();
 				closeMenu();
 
 				RecordInformationComponent.index_name(index)
@@ -282,6 +282,7 @@
 		<button
 			onclick={(event) => {
 				event.stopPropagation();
+				closeMenu();
 				openDeleteModal();
 			}}
 			type="button"
