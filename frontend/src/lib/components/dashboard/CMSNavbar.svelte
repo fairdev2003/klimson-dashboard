@@ -8,6 +8,7 @@
 	import Icon from '@iconify/svelte';
 	import { dash_search } from './search/search.svelte';
 	import TaskbarItem from './search/TaskbarItem.svelte';
+	import RunspectComponent from '../runspect/RunspectComponent.svelte';
 </script>
 
 <div
@@ -25,8 +26,9 @@
 	<div class="flex flex-1 items-center h-full min-w-0">
 		<!-- Logo (tylko desktop) -->
 
-		<div class="w-66.25">
+		<div class="mr-66.25 flex">
 			{@render CMSLogotype()}
+			<RunspectComponent />
 		</div>
 		<!-- Wyszukiwarka (min-w-0 pozwala jej się kurczyć) -->
 		<!-- <div class="flex-1 max-w-sm min-w-0">

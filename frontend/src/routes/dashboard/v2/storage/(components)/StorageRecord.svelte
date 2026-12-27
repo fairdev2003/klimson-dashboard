@@ -4,14 +4,13 @@
 	import Icon from '@iconify/svelte';
 	import { get } from 'svelte/store';
 	import storage_service from '../storage/storage_service.svelte';
+	import { IMAGE_TYPES } from '$lib/dev/file';
 
 	type Props = {
 		storage_record: V2StorageRecord;
 	};
 
 	let { storage_record }: Props = $props();
-
-	const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
 
 	const formula: Record<string, string> = {
 		'application/pdf': 'bxs:file-pdf',

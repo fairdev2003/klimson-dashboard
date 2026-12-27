@@ -1,12 +1,12 @@
 <script>
-	import KDEButton from '$lib/kde/KDEButton.svelte';
-	import KDEInput from '$lib/kde/KDEInput.svelte';
-	import { FairlandInfo, SmeggApp } from '$lib/windows/apps';
-	import SandboxWindow from './components/SandboxWindow.svelte';
-
-	let value = $state('');
+	import KDECheckbox from '$lib/kde/KDECheckbox.svelte';
 </script>
 
-<div class="p-5 w-full h-full bg-neutral-900">
-	<SandboxWindow></SandboxWindow>
+<div class="mx-auto flex justify-center w-full">
+	<KDECheckbox>Auto-signIn</KDECheckbox>
 </div>
+
+<svelte:head>
+	<title>Dashboard Sandbox</title>
+	<meta name="description" content="General Settings" />
+</svelte:head>

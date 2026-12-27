@@ -1,21 +1,11 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import gsap from 'gsap';
-	import SidebarToggler from './SidebarToggler.svelte';
-	import SidebarPill from './SidebarPill.svelte';
-	import PagesSelector from './PagesSelector.svelte';
-	import SidebarItem from './SidebarItem.svelte';
-	import { Dashboard } from '$lib/dashboard/logic';
+
 	import { sidebar_open } from '$lib/dashboard/stores/store';
-	import { goto } from '$app/navigation';
-	import Icon from '@iconify/svelte';
 	import { dashboard_config, route } from '$lib/dashboard/stores/persist';
 	import { page } from '$app/state';
-	import LatestRoutes from './LatestRoutes.svelte';
 	import DashboardContents from './DashboardContents.svelte';
-	import StarredContents from './StarredContents.svelte';
-	import LatestUserContents from './LatestUserContents.svelte';
-	import { toast } from '$lib/dashboard/stores/toast';
+
 	import StorageSettingsButton from '../../../../routes/dashboard/v2/storage/(components)/StorageSettingsButton.svelte';
 
 	let contentRef: HTMLElement | null = $state(null);
@@ -55,7 +45,6 @@
 			$sidebar_open = true;
 		}}
 	>
-		<!-- Aktywny margines o szerokości 16px, który reaguje na mysz -->
 		<div class="w-4 h-full pointer-events-auto"></div>
 	</div>
 {/if}

@@ -5,6 +5,13 @@ import { runespectPreprocess } from '@runespect/vite-plugin';
 const config = {
 	preprocess: [vitePreprocess(), runespectPreprocess()],
 	kit: { adapter: adapter() },
+	vitePlugin: {
+		inspector: {
+			toggleKeyCombo: 'alt-x',
+			showToggleButton: 'active',
+			toggleButtonPos: 'bottom-right'
+		}
+	},
 	extensions: ['.svelte']
 };
 
