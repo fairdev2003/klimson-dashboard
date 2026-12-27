@@ -26,7 +26,7 @@
 	<div class="flex flex-1 items-center h-full min-w-0">
 		<!-- Logo (tylko desktop) -->
 
-		<div class="mr-66.25 flex">
+		<div class="mr-66.25 flex items-center">
 			{@render CMSLogotype()}
 			<RunspectComponent />
 		</div>

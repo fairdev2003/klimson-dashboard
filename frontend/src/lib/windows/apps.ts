@@ -5,11 +5,11 @@ import type { WindowBuilder } from "$lib/window/window_builder.svelte";
 import { window_manager } from "$lib/window/window_manager.svelte";
 import SpotifyWidget from "../../routes/dashboard/widgets/SpotifyWidget.svelte";
 import AdolphinInfoCenter from "./adolphin/AdolphinInfoCenter.svelte";
-import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
 import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
 import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
 import FairLandInfoCentre from "./fairland/FairLandInfoCentre.svelte";
 import { terminal } from "$lib/terminal/logic";
+import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
 
 
 export function randomIndex(meta: { name?: string, uuid?: number } = { name: "window", uuid: 6 }) {

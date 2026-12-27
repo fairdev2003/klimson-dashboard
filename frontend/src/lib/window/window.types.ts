@@ -9,6 +9,7 @@ export interface WindowMeta {
     height: string;
     minimized: boolean
     description?: string
+    data: unknown
     closeOnBackdrop: boolean;
     singleton: boolean;
 }
@@ -25,6 +26,7 @@ export interface WindowInstance<
     minimized: boolean
     description: string
     component: Component<any>;
+    data: unknown
     info_component: Component<any>;
     props: TProps;
     meta: WindowMeta;

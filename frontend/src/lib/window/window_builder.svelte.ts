@@ -55,6 +55,45 @@ export class WindowBuilder<
     /** Whether only one window with the same `_indexName` can stay open at a time. */
     private _singleton = true;
 
+    /** Optional callback invoked when the window resolves with a result or closes without one. */
+    private _onResult?: (result: TResult | undefined) => void;
+
+    /** Optional callback invoked when the window finishes closing. */
+    private _onClose?: () => void;
+
+    /**
+     * Registers a callback called with the window's return value on close (or `undefined` when dismissed).
+     *
+     * @param cb Handler receiving the resolved `TResult` or `undefined`.
+     * @returns The builder instance for method chaining.
+     *
+     * @example
+     * builder.onResult((record) => {
+     *   if (record) selectedFile = record;
+     * });
+     */
+    public onResult(cb: (result: TResult | undefined) => void): this {
+        this._onResult = cb;
+        return this;
+    }
+
+    /**
+     * Registers a callback invoked when the window is closed by the manager.
+     *
+     * @param cb Handler run after the window teardown begins.
+     * @returns The builder instance for method chaining.
+     *
+     * @example
+     * builder.onClose(() => {
+     *   pickerOpen = false;
+     * });
+     */
+    public onClose(cb: () => void): this {
+        this._onClose = cb;
+        return this;
+    }
+
+
     /**
      * Creates a builder bound to a specific `WindowManager` instance.
      *
@@ -212,4 +251,6 @@ export class WindowBuilder<
             }
         });
     }
+
+
 }

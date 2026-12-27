@@ -5,15 +5,10 @@ import { routes } from '$lib/dashboard/stores/data.store';
 import { console_service } from '../dev/console/console_service.svelte';
 import type { RoutesResponse } from '../../../../routes/dashboard/routes/types';
 import { window_manager } from '$lib/window/window_manager.svelte';
-import TerminalContent from '../dev/TerminalContent.svelte';
-import SpotifyWidget from '../../../../routes/dashboard/widgets/SpotifyWidget.svelte';
+
 import { toast } from '$lib/dashboard/stores/toast';
-import HttpTerminalLogger from '../dev/HttpTerminalLogger.svelte';
-import SmeggCatContent from './SmeggCatContent.svelte';
-import type { WindowBuilder } from '$lib/window/window_builder.svelte';
-import AdolphinWindow from '../../../windows/adolphin/AdolphinWindow.svelte';
-import AdolphinInfoCenter from '$lib/windows/adolphin/AdolphinInfoCenter.svelte';
-import { AdolphinApp, FairlandInfo, HttpLoggerApp, PhiladelphiaApp, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
+
+import { AdolphinApp, FairlandInfo, HttpLoggerApp, PhiladelphiaApp, randomIndex, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
 
 export type QuickAction = {
     name: string;
@@ -114,6 +109,8 @@ const quickActions: QuickAction[] = [
         }
     },
 
+
+
     {
         name: 'Toast',
         description: 'Run Toast!',
@@ -148,6 +145,18 @@ const quickActions: QuickAction[] = [
         icon: 'withicons-soft3d:panel-left-close',
         action: () => {
             window_manager.closeAll()
+        }
+    },
+    {
+        name: 'Pick File Test',
+        description: 'Pick File Test',
+        search_aliases: 'pick file manager explorer folder',
+        icon: 'withicons-soft3d:file-output',
+        action: async () => {
+
+            const index = randomIndex({ name: "pick-file" })
+
+
         }
     },
 ];

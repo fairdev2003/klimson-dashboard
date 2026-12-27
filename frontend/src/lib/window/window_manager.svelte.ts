@@ -87,6 +87,7 @@ export class WindowManager {
 				id,
 				indexName: config.indexName,
 				name: config.name,
+				data: config.data,
 				icon: config.icon,
 				info_component: config.info_component,
 				component: config.component,
