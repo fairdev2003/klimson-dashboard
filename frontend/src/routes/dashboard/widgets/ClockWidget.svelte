@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { locale } from '$lib/dashboard/dashboard.svelte';
 	import Icon from '@iconify/svelte';
+	import { blur } from 'svelte/transition';
 
 	type Locale = 'pl-PL' | 'en-US';
 	let currentTime = $state('');
@@ -54,19 +55,13 @@
 			{currentWeek}, {currentDate}
 		</p>
 	</div>
+	{#key activeLocale}
+		<div in:blur={{ duration: 300 }} class="w-full flex items-center gap-2 px-2 justify-between">
+			<p class="text-sm text-neutral-400 tabular-nums shrink-0">{currentTime}</p>
 
-	<div class="w-full flex items-center gap-2 px-2">
-		<p class="text-sm text-neutral-400 tabular-nums shrink-0">{currentTime}</p>
-
-		<div class="w-full h-1 bg-neutral-700 flex overflow-hidden rounded-full">
-			<div
-				class="h-1 bg-green-500 transition-all duration-300"
-				class:w-full={activeLocale === 'en-US'}
-			></div>
+			<p class="text-xs text-neutral-400 shrink-0">
+				{activeLocale === 'pl-PL' ? 'PL' : 'US'}
+			</p>
 		</div>
-
-		<p class="text-xs text-neutral-400 shrink-0">
-			{activeLocale === 'pl-PL' ? 'PL' : 'US'}
-		</p>
-	</div>
+	{/key}
 </button>

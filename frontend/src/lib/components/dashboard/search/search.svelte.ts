@@ -116,7 +116,7 @@ const quickActions: QuickAction[] = [
         name: 'Toast',
         description: 'Run Toast!',
         search_aliases: 'toast notify notification',
-        icon: 'withicons-soft3d:breade',
+        icon: 'withicons-soft3d:bread',
         action: () => {
             toast.show({
                 title: 'Klimson',

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { spotifyApp } from '$lib/components/spotify/spotify.svelte';
+	import { SpotifyApp } from '$lib/windows/apps';
 	import Icon from '@iconify/svelte';
 	import { onMount } from 'svelte';
 
@@ -22,6 +23,9 @@
 
 {#if spotifyApp.spotify?.item?.name}
 	<button
+		onclick={() => {
+			SpotifyApp.index_name('spotify').open();
+		}}
 		type="button"
 		class="border-r border-b gap-1 px-2 border-neutral-800 items-start justify-center w-80 h-20 flex flex-col text-left hover:bg-neutral-900/40 transition-colors"
 	>
