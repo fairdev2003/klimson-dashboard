@@ -78,7 +78,7 @@
 				<div
 					class="flex items-center justify-between gap-1.5 px-1 text-xs font-medium text-neutral-200"
 				>
-					<div class="flex justify-between min-w-0 items-center gap-1.5">
+					<div class="flex justify-between min-w-0 w-full items-center gap-1.5">
 						<div class="flex gap-1.5">
 							{#if item.icon}
 								{#if item.icon.includes('https')}
@@ -93,6 +93,14 @@
 							{/if}
 							<span class="truncate">{item.name}</span>
 						</div>
+						<button
+							onclick={async () => {
+								window_manager.get(item.id)?.close();
+							}}
+							class="text-neutral-400 p-1 rounded-md hover:text-white justify-center hover:bg-white/20 items-center"
+						>
+							<Icon icon="biskit:close" class="" />
+						</button>
 					</div>
 				</div>
 
