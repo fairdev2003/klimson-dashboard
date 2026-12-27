@@ -137,8 +137,6 @@ func (controller GlobalController) RegisterRoutes() {
 		ctx.JSON(200, gin.H{"test": "test"})
 	})
 
-	controller.adminPath.GET("/v2/storage/wipe", controller.DeleteAllRecords)
-
 	// spotify
 	controller.publicPath.GET("/spotify/currently_playing", controller.GetPlaybackState)
 	controller.publicPath.GET("/spotify/websocket", controller.GetPlaybackWebsocketState)
