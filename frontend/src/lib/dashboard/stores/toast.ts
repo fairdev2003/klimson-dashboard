@@ -40,7 +40,7 @@ function createToastStore() {
 	type ToastInput = Omit<Toast, 'id' | 'createdAt' | 'place'> &
 		Partial<Pick<Toast, 'id' | 'createdAt' | 'place'>>;
 
-	function show(toast: ToastInput) {
+	function show(toast: ToastInput, placeShown: boolean = false) {
 		const id = toast.id ?? 'toast-' + crypto.randomUUID();
 		const place = toast.place ?? getCallSite(2);
 
@@ -49,7 +49,7 @@ function createToastStore() {
 			{
 				...toast,
 				id,
-				place,
+				place: placeShown ? place : undefined,
 				createdAt: toast.createdAt ?? Date.now()
 			}
 		]);

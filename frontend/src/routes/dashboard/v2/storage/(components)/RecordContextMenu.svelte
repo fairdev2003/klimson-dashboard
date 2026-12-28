@@ -115,9 +115,7 @@
 						.setName(`Philadelphia - ${record.file_name}`)
 						.setProps({
 							src: `${get(base_url)}/admin/v2/storage/get-file${record.path}/${record.file_name}`
-						})
-						.setWidth('40rem')
-						.setHeight('auto');
+						});
 
 					PhiladelphiaApp.open();
 				}}

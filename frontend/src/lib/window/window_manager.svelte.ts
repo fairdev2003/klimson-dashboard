@@ -58,6 +58,8 @@ export class WindowManager {
 		id: string
 		data: unknown
 		minimized: boolean,
+		onResult: (result: TResult | undefined) => void,
+		onClose: () => void,
 		info_component: Component<any>
 		component: Component<any>;
 		props: TProps;
@@ -92,6 +94,7 @@ export class WindowManager {
 				name: config.name,
 				data: config.data,
 				icon: config.icon,
+
 				info_component: config.info_component,
 				component: config.component,
 				props: config.props,

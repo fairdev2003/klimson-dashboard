@@ -19,7 +19,7 @@ export function randomIndex(meta: { name?: string, uuid?: number } = { name: "wi
 }
 
 export const AdolphinApp = window_manager
-    .index_name<{ window: WindowBuilder }, boolean>(randomIndex())
+    .index_name<{ index: string, view_mode: "select" | "normal" }, boolean>(randomIndex())
     .setName('Adolphin')
     .setComponent(AdolphinWindow)
     .setInfoComponent(AdolphinInfoCenter)
@@ -76,8 +76,6 @@ export const PhiladelphiaApp = window_manager
     .setInfoComponent(PhiladelphiaInfoCentre)
     .setIcon('withicons-soft3d:palm-tree')
     .setCloseOnBackdrop(false)
-    .setWidth('30rem')
-    .setHeight('auto')
     .setModal(false)
 
 export const FairlandInfo = window_manager

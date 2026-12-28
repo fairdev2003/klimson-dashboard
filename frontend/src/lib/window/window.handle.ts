@@ -50,6 +50,8 @@ export class WindowHandle<TResult = unknown> {
         this.instance.meta.description = value;
     }
 
+
+
     public get minimized(): boolean {
         return Boolean(this.instance.minimized);
     }
@@ -88,6 +90,8 @@ export class WindowHandle<TResult = unknown> {
     }
 
     public close(result?: TResult): void {
+        this.instance.onResult?.(result as any);
+        this.instance.onClose?.();
         this.manager.close(this.instance.id, result);
     }
 }

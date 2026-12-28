@@ -26,7 +26,9 @@
 		info_component={win.info_component}
 		closeOnBackdrop={win.meta.closeOnBackdrop}
 		onFocus={() => window_manager.focus(win.id)}
-		onClose={() => window_manager.close(win.id)}
+		onClose={() => {
+			window_manager.close(win.id);
+		}}
 		onMinimize={() => window_manager.minimize(win.id)}
 	>
 		<Content

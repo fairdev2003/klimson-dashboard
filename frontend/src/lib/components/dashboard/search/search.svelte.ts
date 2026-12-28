@@ -56,8 +56,6 @@ export const apps: App[] = [
                 ? crypto.randomUUID().slice(0, 6)
                 : Math.random().toString(36).slice(2, 8)}`).setName("Philadelphia - Hello!")
                 .setProps({ image: "" })
-                .setWidth('50rem')
-                .setHeight('40rem')
                 .open()
         }
     },
@@ -109,9 +107,6 @@ const quickActions: QuickAction[] = [
             console_service.run('reload');
         }
     },
-
-
-
     {
         name: 'Toast',
         description: 'Run Toast!',
@@ -120,12 +115,11 @@ const quickActions: QuickAction[] = [
         action: () => {
             toast.show({
                 title: 'Klimson',
-                header: 'Action',
                 message: 'Hello, World!',
                 type: 'success',
                 duration: 3000,
                 icon: 'withicons-plush:baguette'
-            });
+            }, true);
         }
     },
 

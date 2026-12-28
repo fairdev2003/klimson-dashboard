@@ -43,10 +43,10 @@ export class WindowBuilder<
     private _modal = true;
 
     /** CSS width expression applied to the window container. */
-    private _width = 'min(92vw, 36rem)';
+    private _width = 'auto';
 
     /** CSS width expression applied to the window container. */
-    private _height = 'min(92vw, 36rem)';
+    private _height = 'auto';
 
 
     /** Whether clicking the backdrop closes the window. */
@@ -225,19 +225,21 @@ export class WindowBuilder<
      * @example
      * const result = await builder.open();
      */
-    public open(): Promise<TResult | undefined> {
+    public open<T = TResult>(): Promise<T | undefined> {
         // Guard against missing component before delegating to the manager.
         if (!this._component) {
             throw new Error(`WindowBuilder "${this._indexName || 'unnamed'}" requires setComponent().`);
         }
 
         // Delegate creation, z-index assignment, and Promise lifecycle to WindowManager.
-        return this.manager.openInstance<TProps, TResult>({
+        return this.manager.openInstance<TProps, T>({
             indexName: this._indexName || crypto.randomUUID(), // Fallback to UUID if no logical key was set
             name: this._name || 'Window', // Fallback title if omitted
             icon: this._icon, // Optional header icon
             component: this._component, // Component to mount
             props: this._props,
+            onResult: this._onResult, // <--- tutaj
+            onClose: this._onClose,   // <--- i tutaj
             info_component: this._info_component, // Component props
             meta: {
                 indexName: this._indexName, // Preserve original metadata key

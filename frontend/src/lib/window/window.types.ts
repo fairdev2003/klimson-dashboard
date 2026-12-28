@@ -25,6 +25,8 @@ export interface WindowInstance<
     icon?: string;
     minimized: boolean
     description: string
+    onResult?: (result: TResult | undefined) => void,
+    onClose?: () => void,
     component: Component<any>;
     data: unknown
     info_component: Component<any>;

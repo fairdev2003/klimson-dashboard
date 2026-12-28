@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { debugOn } from '$lib/dashboard/stores/persist';
 	import { toast, type Toast } from '$lib/dashboard/stores/toast';
+	import Icon from '@iconify/svelte';
 	import { X } from '@lucide/svelte';
 	import { flip } from 'svelte/animate';
 	import { blur, fly, scale } from 'svelte/transition';
@@ -56,35 +57,42 @@
 					<div class="h-full bg-blue-500" style="width: {getProgress(t)}%"></div>
 				</div>
 
-				<div class="px-2 items-center flex">
-					<p class="text-sm">
-						{String(t.type)}
-					</p>
+				<div class="px-2 items-center gap-1 flex w-full">
+					{#if t.icon}
+						{#if t.icon.includes('http')}
+							<img
+								src={t.icon}
+								alt="window-icon"
+								class="shrink-0 text-neutral-300 w-5 h-5 rounded-full"
+							/>
+						{:else}
+							<Icon icon={t.icon} class="shrink-0 text-neutral-300" />
+						{/if}
+					{/if}
+					<div class="flex justify-between w-full">
+						<p class="text-sm">{t.title}</p>
+						<button
+							onclick={async () => {
+								toast.remove(t.id);
+							}}
+							class="text-neutral-400 p-0.5 rounded-md hover:text-white justify-center hover:bg-white/20 items-center"
+						>
+							<Icon icon="biskit:close" class="" />
+						</button>
+					</div>
 				</div>
 			</div>
 			<div class="px-4 flex justify-between py-2">
 				<div class="flex flex-col">
-					<p>Message sent from config centre</p>
+					<p>{t.header}</p>
 					<p class="text-sm">
 						{t.message}
 					</p>
-					<p class="text-xs text-neutral-400">
+					<p class="text-xs text-neutral-400 w-3/4">
 						{t.place}
 					</p>
 				</div>
 			</div>
-			<!-- <div class="flex items-center p-3 justify-between text-sm">
-				<div class="flex gap-1 items-center">
-					<div class="h-full w-2 bg-red-500"></div>
-					<span class="font-medium">{t.message}</span>
-				</div>
-				<button
-					class="ml-3 flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20"
-					onclick={() => toast.remove(t.id)}
-				>
-					<X size={16} />
-				</button>
-			</div> -->
 		</div>
 	{/each}
 </div>

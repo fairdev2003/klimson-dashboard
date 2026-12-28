@@ -1,8 +1,15 @@
-<script>
+<script lang="ts">
 	import Icon from '@iconify/svelte';
+
+	type Props = {
+		onclick: () => void;
+	};
+
+	let { onclick }: Props = $props();
 </script>
 
 <button
+	{onclick}
 	class="flex cursor-pointer w-40 h-25 items-center text-white justify-center flex-col gap-2 group"
 >
 	<Icon

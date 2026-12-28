@@ -23,10 +23,10 @@
 	{/if}
 
 	<!-- Lewa strona -->
-	<div class="flex flex-1 items-center h-full min-w-0">
+	<div class="flex items-center h-full gap-1 min-w-0">
 		<!-- Logo (tylko desktop) -->
 
-		<div class="mr-66.25 flex items-center">
+		<div class="flex items-center">
 			{@render CMSLogotype()}
 			<RunspectComponent />
 		</div>
