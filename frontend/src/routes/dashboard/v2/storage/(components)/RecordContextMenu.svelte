@@ -14,6 +14,7 @@
 	import RenameContent from './(modal)/RenameContent.svelte';
 	import { PhiladelphiaApp, randomIndex } from '$lib/windows/apps';
 	import {
+		adolphin_icon,
 		DeleteRecordComponent,
 		PublicToggleComponent,
 		RecordInformationComponent,
@@ -21,6 +22,8 @@
 	} from '$lib/windows/adolphin_components';
 	import ToggleResourceWindow from '$lib/windows/storage/ToggleResourceWindow.svelte';
 	import { IMAGE_TYPES } from '$lib/dev/file';
+	import type { V2StorageRecord } from '$lib/api/requests/storage';
+	import { toast } from '$lib/dashboard/stores/toast';
 
 	type Props = {
 		path: string;
@@ -42,14 +45,18 @@
 		}
 	}
 
-	async function openDeleteModal() {
+	async function openDeleteModal(record: V2StorageRecord) {
 		const index = randomIndex({ name: 'delete_record' });
-		const file_name = menu.storage_record?.file_name;
-		const id = menu.storage_record?.id;
+		debug.log('Delete record:', record);
 
 		DeleteRecordComponent.index_name(index)
 			.setName('Delete record - Adolphin')
-			.setProps({ path, index, file_name, id })
+			.setProps({
+				path,
+				index,
+				file_name: record.file_name,
+				id: record.id
+			})
 			.open();
 	}
 
@@ -128,7 +135,7 @@
 			type="button"
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-blue-700/20 border border-neutral-900 hover:border-blue-700 cursor-pointer"
 			onclick={async () => {
-				const record = menu.storage_record!;
+				const record = menu.storage_record;
 				const index = randomIndex();
 				closeMenu();
 
@@ -279,9 +286,24 @@
 
 		<button
 			onclick={(event) => {
+				const record = menu.storage_record;
 				event.stopPropagation();
 				closeMenu();
-				openDeleteModal();
+				if (record) {
+					openDeleteModal(record);
+				} else {
+					toast.show(
+						{
+							message: 'Record is null',
+							type: 'warning',
+							duration: 3000,
+							icon: adolphin_icon,
+							title: 'Error spotted',
+							header: 'Adolphin - Error'
+						},
+						true
+					);
+				}
 			}}
 			type="button"
 			class="w-full flex gap-2 items-center text-left px-3 py-1.5 rounded hover:bg-red-800/40 cursor-pointer"

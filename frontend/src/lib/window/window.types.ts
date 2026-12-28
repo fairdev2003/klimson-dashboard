@@ -1,5 +1,10 @@
 import type { Component } from "svelte";
 
+export interface WindowCoords {
+    x: number;
+    y: number;
+}
+
 export interface WindowMeta {
     indexName: string;
     name: string;
@@ -7,13 +12,13 @@ export interface WindowMeta {
     modal: boolean;
     width: string;
     height: string;
-    minimized: boolean
-    description?: string
-    data: unknown
+    minimized: boolean;
+    description?: string;
+    data: unknown;
+    cords?: WindowCoords;
     closeOnBackdrop: boolean;
     singleton: boolean;
 }
-
 
 export interface WindowInstance<
     TProps extends Record<string, unknown> = Record<string, unknown>,
@@ -23,13 +28,14 @@ export interface WindowInstance<
     indexName: string;
     name: string;
     icon?: string;
-    minimized: boolean
-    description: string
-    onResult?: (result: TResult | undefined) => void,
-    onClose?: () => void,
+    minimized: boolean;
+    description: string;
+    onResult?: (result: TResult | undefined) => void;
+    onClose?: () => void;
     component: Component<any>;
-    data: unknown
-    info_component: Component<any>;
+    data: unknown;
+    info_component?: Component<any>;
+    cords?: WindowCoords;
     props: TProps;
     meta: WindowMeta;
     zIndex: number;

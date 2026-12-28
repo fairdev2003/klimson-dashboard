@@ -1,22 +1,16 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <script lang="ts">
-	import CMSNavbar from '$lib/components/dashboard/CMSNavbar.svelte';
 	import DashboardLayout from '$lib/components/dashboard/DashboardLayout.svelte';
-	import Loader from '$lib/components/dashboard/Loader.svelte';
-	import type { AxiosError } from 'axios';
 	import { dashboardLoadState } from '$lib/dashboard/stores/data.store';
 	import Toast from '$lib/components/dashboard/Toast.svelte';
 	import { goto } from '$app/navigation';
-	import { dashboard_config, route } from '$lib/dashboard/stores/persist';
+	import { dashboard_config } from '$lib/dashboard/stores/persist';
 
-	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { toast } from '$lib/dashboard/stores/toast';
-	import FancyLoader from './redis/(components)/FancyLoader.svelte';
 	import Console from '$lib/components/dashboard/dev/Terminal.svelte';
 	import Dashboard from '$lib/dashboard/dashboard.svelte';
-	import { useDebounce } from '@ariefsn/svelte-use';
 	import { debug } from '$lib/terminal/logic';
 	import axios from 'axios';
 	import { api } from '$lib/api/api';
@@ -26,7 +20,7 @@
 	import WindowHost from '$lib/window/WindowHost.svelte';
 	import SquareLoader from './redis/(components)/SquareLoader.svelte';
 
-	onMount(() => {
+	onMount(async () => {
 		const preventZoom = (e: any) => {
 			if (e.touches.length > 1) {
 				e.preventDefault();

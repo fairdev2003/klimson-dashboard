@@ -1,9 +1,10 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 	import type { Component, Snippet } from 'svelte';
-	import { scale, slide } from 'svelte/transition';
+	import { scale } from 'svelte/transition';
 	import { window_manager } from '../window/window_manager.svelte';
 	import type { WindowBuilder } from '../window/window_builder.svelte';
+	import type { WindowCoords } from '$lib/window/window.types';
 
 	type Props = {
 		opened: boolean;
@@ -13,8 +14,9 @@
 		zIndex?: number;
 		width?: string;
 		height?: string;
+		cords?: WindowCoords;
 		modal?: boolean;
-		info_component: Component<any>;
+		info_component?: Component<any>;
 		closeOnBackdrop?: boolean;
 		onClose?: () => void;
 		onMinimize?: () => void;
@@ -30,6 +32,7 @@
 		zIndex = 990,
 		width = '35rem', // ~w-140~
 		height = '60rem',
+		cords,
 		modal = true,
 		info_component,
 		closeOnBackdrop = true,

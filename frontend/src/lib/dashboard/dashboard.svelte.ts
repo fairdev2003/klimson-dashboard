@@ -24,8 +24,37 @@ import { useCycleList, useTimeout } from '@ariefsn/svelte-use';
 import axios from 'axios';
 import type { Uploader } from './file_upload.svelte';
 import { Versions } from './versions';
+import { AdolphinApp, TerminalApp } from '$lib/windows/apps';
+import { window_manager } from '$lib/window/window_manager.svelte';
 
 export let locale = persistedWritable<string>('locale', 'pl-PL');
+
+type WindowAppBuilder = {
+	index_name: (name: string) => { open: () => Promise<unknown> | unknown };
+	open: () => Promise<unknown> | unknown;
+};
+
+type AutoStartApp = {
+	name: string;
+	app: WindowAppBuilder;
+	indexName?: string;
+	enabled?: boolean;
+	delayMs?: number;
+	minimized?: boolean;
+};
+
+const autoStartApps: AutoStartApp[] = [
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_1',
+		enabled: true,
+		minimized: true
+	}
+];
+
+
+
 
 class DashboardClass {
 	private _constants: Constants;
@@ -55,6 +84,35 @@ class DashboardClass {
 	public get http() {
 		return this._http;
 	}
+
+	private async runAutoStartApps(): Promise<void> {
+		const enabledApps = autoStartApps.filter((app) => app.enabled !== false);
+
+		const results = await Promise.allSettled(
+			enabledApps.map(async (item) => {
+				if (item.delayMs) {
+					await this.sleep(item.delayMs);
+				}
+
+				const opened = item.indexName
+					? await item.app.index_name(item.indexName).open()
+					: await item.app.open();
+
+				if (item.minimized && item.indexName) {
+					window_manager.getByIndexName(item.indexName)?.minimize();
+				}
+
+				return opened;
+			})
+		);
+
+		results.forEach((res, idx) => {
+			if (res.status === 'rejected') {
+				debug.error(`Autostart failed for ${enabledApps[idx].name}: ${res.reason}`);
+			}
+		});
+	}
+
 
 	public sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -132,6 +190,8 @@ class DashboardClass {
 		dashboardLoaded.set(true);
 		debug.system("Terminal initialized. Type 'cmds' to view available commands");
 		terminal.set_terminal_naming(this.constants.TerminalNaming);
+
+		void this.runAutoStartApps();
 		return true;
 	}
 }

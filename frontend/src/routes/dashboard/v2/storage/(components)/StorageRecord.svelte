@@ -5,6 +5,8 @@
 	import { get } from 'svelte/store';
 	import storage_service from '../storage/storage_service.svelte';
 	import { IMAGE_TYPES } from '$lib/dev/file';
+	import { getFileIcon } from '$lib/dev/file_icons';
+	import { getFileLabel } from '$lib/dev/file_labels';
 
 	type Props = {
 		storage_record: V2StorageRecord;
@@ -12,19 +14,26 @@
 
 	let { storage_record }: Props = $props();
 
-	const formula: Record<string, string> = {
-		'application/pdf': 'bxs:file-pdf',
-		folder: 'ant-design:folder-filled',
-		'application/vnd.rar': 'ic:round-folder-zip',
-		'application/x-7z-compressed': 'ic:round-folder-zip',
-		'application/zip': 'ic:round-folder-zip'
-	};
-
-	const isImage = $derived(IMAGE_TYPES.has(storage_record.file_type));
+	const isImage = $derived(
+		IMAGE_TYPES.has(storage_record.file_type.split(';')[0].trim().toLowerCase())
+	);
 	const imageUrl = $derived(
 		`${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`
 	);
-	const fallbackIcon = $derived(formula[storage_record.file_type] ?? 'akar-icons:file');
+	const fallbackIcon = $derived(
+		getFileIcon({
+			mimeType: storage_record.file_type,
+			isFolder: storage_record.file_type === 'folder',
+			fileName: storage_record.file_name
+		})
+	);
+	const typeLabel = $derived(
+		getFileLabel({
+			mimeType: storage_record.file_type,
+			isFolder: storage_record.file_type === 'folder',
+			fileName: storage_record.file_name
+		})
+	);
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -36,6 +45,7 @@
 			? 'border border-blue-600 bg-blue-600/20 hover:bg-blue-600/40'
 			: 'border border-neutral-950 bg-neutral-950 hover:border-neutral-800 hover:bg-neutral-800'
 	} flex h-auto w-30 flex-col items-center gap-1 rounded-md p-2`}
+	title={`${storage_record.file_name} (${typeLabel})`}
 	ondblclick={() => storage_service.onDoubleClickRecord(storage_record)}
 	onclick={(e) => storage_service.onClickRecord(e, storage_record)}
 	onmouseenter={() => storage_service.onMouseEnterRecord(storage_record)}

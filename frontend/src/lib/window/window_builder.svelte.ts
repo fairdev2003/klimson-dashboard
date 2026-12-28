@@ -48,6 +48,11 @@ export class WindowBuilder<
     /** CSS width expression applied to the window container. */
     private _height = 'auto';
 
+    /** Horizontal X coordinate in pixels of modal. */
+    private _x = 0;
+
+    /** Vertical Y coordinate in pixels of modal. */
+    private _y = 0;
 
     /** Whether clicking the backdrop closes the window. */
     private _closeOnBackdrop = true;
@@ -122,6 +127,13 @@ export class WindowBuilder<
     public setName(value: string): this {
         this._name = value; // Store display title
         return this; // Continue fluent chain
+    }
+
+
+    public setCords(cords: { x: number, y: number }) {
+        this._x = cords.x
+        this._y = cords.y
+        return this
     }
 
     /**
@@ -241,12 +253,14 @@ export class WindowBuilder<
             onResult: this._onResult, // <--- tutaj
             onClose: this._onClose,   // <--- i tutaj
             info_component: this._info_component, // Component props
+            cords: { x: this._x, y: this._y },
             meta: {
                 indexName: this._indexName, // Preserve original metadata key
                 name: this._name, // Preserve original title
                 icon: this._icon, // Preserve icon in metadata
                 modal: this._modal, // Modal backdrop setting
                 width: this._width, // Container width
+                cords: { x: this._x, y: this._y },
                 closeOnBackdrop: this._closeOnBackdrop, // Backdrop click behavior
                 singleton: this._singleton, // Singleton behavior
                 height: this._height
