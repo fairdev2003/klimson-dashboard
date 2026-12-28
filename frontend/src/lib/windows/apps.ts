@@ -1,15 +1,14 @@
 import HttpTerminalLogger from "$lib/components/dashboard/dev/HttpTerminalLogger.svelte";
 import TerminalContent from "$lib/components/dashboard/dev/TerminalContent.svelte";
 import SmeggCatContent from "$lib/components/dashboard/search/SmeggCatContent.svelte";
-import type { WindowBuilder } from "$lib/window/window_builder.svelte";
 import { window_manager } from "$lib/window/window_manager.svelte";
 import AdolphinInfoCenter from "./adolphin/AdolphinInfoCenter.svelte";
 import PhiladelphiaInfoCentre from "./philadelphia/PhiladelphiaInfoCentre.svelte";
 import PhiladelphiaWindow from "./philadelphia/PhiladelphiaWindow.svelte";
 import FairLandInfoCentre from "./fairland/FairLandInfoCentre.svelte";
-import { terminal } from "$lib/terminal/logic";
 import AdolphinWindow from "./adolphin/AdolphinWindow.svelte";
 import SpotifyWindow from "./spotify/SpotifyWindow.svelte";
+import type { AdolphinWindowProps } from "./adolphin/helpers/adolphin.types";
 
 
 export function randomIndex(meta: { name?: string, uuid?: number } = { name: "window", uuid: 6 }) {
@@ -19,12 +18,12 @@ export function randomIndex(meta: { name?: string, uuid?: number } = { name: "wi
 }
 
 export const AdolphinApp = window_manager
-    .index_name<{ index: string, view_mode: "select" | "normal" }, boolean>(randomIndex())
+    .index_name<AdolphinWindowProps, boolean>(randomIndex())
     .setName('Adolphin')
     .setComponent(AdolphinWindow)
     .setInfoComponent(AdolphinInfoCenter)
     .setCloseOnBackdrop(false)
-    .setIcon('https://api.klimson.dev/interface/bucket//adolfin.jpeg')
+    .setIcon('https://api.klimson.dev/interface/bucket/adolfin.jpeg')
     .setWidth('60rem')
     .setHeight('50rem')
     .setModal(false);

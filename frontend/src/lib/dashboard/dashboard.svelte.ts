@@ -44,13 +44,13 @@ type AutoStartApp = {
 };
 
 const autoStartApps: AutoStartApp[] = [
-	{
-		name: 'Terminal',
-		app: TerminalApp,
-		indexName: 'terminal_startup_1',
-		enabled: true,
-		minimized: true
-	}
+	// {
+	// 	name: 'Terminal',
+	// 	app: TerminalApp,
+	// 	indexName: 'terminal_startup_1',
+	// 	enabled: true,
+	// 	minimized: true
+	// }
 ];
 
 

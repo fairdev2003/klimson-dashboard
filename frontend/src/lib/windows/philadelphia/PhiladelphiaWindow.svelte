@@ -11,6 +11,7 @@
 	import { PickFileComponent } from '../adolphin_components';
 	import PickFileWindow from '../storage/PickFileWindow.svelte';
 	import KDEButton from '$lib/kde/KDEButton.svelte';
+	import { IMAGE_TYPE_LIST, IMAGE_TYPES } from '$lib/dev/file';
 
 	type Props = {
 		record?: V2StorageRecord;
@@ -67,7 +68,7 @@
 					const index = randomIndex({ name: 'adolphin' });
 					console.log('pick:', index);
 					const result = (await AdolphinApp.index_name(index)
-						.setProps({ index, view_mode: 'select' })
+						.setProps({ index, view_mode: 'select', accept: IMAGE_TYPE_LIST })
 						.setName('Pick file - Adolphin')
 						.open()) as string | undefined;
 

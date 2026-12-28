@@ -1,6 +1,7 @@
 import type { AxiosInstance } from 'axios';
 import type { BaseModel, ServerResponse } from '../types';
 import { Api } from '../api';
+import type { FontMimeType } from '$lib/dev/file';
 
 export type StorageRecord = {
 	name: string;
@@ -13,7 +14,7 @@ export type FileType = "image/png" | "image/webp" | "application/pdf" | "folder"
 
 export type V2StorageRecord = BaseModel & {
 	name: string;
-	file_type: FileType;
+	file_type: FontMimeType;
 	file_name: string;
 	path: string;
 	description: string;

@@ -10,6 +10,7 @@ import { toast } from '$lib/dashboard/stores/toast';
 
 import { AdolphinApp, FairlandInfo, HttpLoggerApp, PhiladelphiaApp, randomIndex, SmeggApp, SpotifyApp, TerminalApp } from '$lib/windows/apps';
 import { PickFileComponent } from '$lib/windows/adolphin_components';
+import { IMAGE_TYPE_LIST, IMAGE_TYPES } from '$lib/dev/file';
 
 export type QuickAction = {
     name: string;
@@ -43,7 +44,9 @@ export const apps: App[] = [
         search_aliases: 'file manager filemanager files',
         icon: 'https://api.klimson.dev/interface/bucket/adolfin.jpeg',
         action: () => {
-            AdolphinApp.setProps({ window: AdolphinApp }).open()
+
+            const index = randomIndex({ name: "adolphin" })
+            AdolphinApp.setProps({ index, accept: IMAGE_TYPE_LIST }).open()
         }
     },
     {

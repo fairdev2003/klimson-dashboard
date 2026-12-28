@@ -199,7 +199,7 @@
 					</div>
 				</div>
 
-				<div class="flex-1 overflow-y-auto">
+				<div class="flex-1 overflow-y-auto text-white">
 					{@render children?.()}
 				</div>
 			</div>
