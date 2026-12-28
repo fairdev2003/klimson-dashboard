@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { base_url } from '$lib/api/api.store';
+	import Dashboard from '$lib/dashboard/dashboard.svelte';
 	import Icon from '@iconify/svelte';
 	import { onMount } from 'svelte';
 
@@ -37,6 +38,19 @@
 	});
 
 	let opened = $state(false);
+
+	function formatCpuModel(model?: string): string {
+		if (!model) return 'Unknown CPU';
+
+		return model
+			.replace(/\(R\)|\(TM\)|\(C\)/gi, '')
+			.replace(/\b(CPU|Processor|with Radeon.*|Graphics)\b/gi, '')
+			.replace(/@.*$/i, '')
+			.replace(/\s+/g, ' ')
+			.trim();
+	}
+
+	let cpuModel = $derived(formatCpuModel(Dashboard.state.fastfetch?.cpu_model));
 </script>
 
 <button
@@ -47,7 +61,11 @@
 			<Icon icon="solar:cpu-bold" />
 			<p>CPU usage</p>
 		</div>
-		<p class="text-xs text-neutral-400">{ws_connection_opened ? os : 'connecting...'}</p>
+		<p class="text-xs text-neutral-400">
+			{ws_connection_opened
+				? formatCpuModel(Dashboard.state.fastfetch?.cpu_model)
+				: 'connecting...'}
+		</p>
 	</div>
 	<div class="w-full flex items-center gap-2 px-2">
 		<p class="text-sm text-neutral-400">{cpuFormatted}%</p>

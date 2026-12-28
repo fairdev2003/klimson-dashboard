@@ -129,10 +129,18 @@
 		<div class="relative flex h-full w-full items-center justify-center p-4">
 			<div
 				transition:scale={{ duration: 300, start: 0.9 }}
-				class="pointer-events-auto flex h-90 flex-col overflow-hidden rounded-md border border-neutral-700 bg-neutral-900 shadow-2xl"
+				class="pointer-events-auto flex h-90 flex-col rounded-md border border-neutral-700 bg-neutral-900 shadow-2xl"
 				style={`width: ${width}; height: ${height}; transform: translate3d(${offset.x}px, ${offset.y}px, 0);`}
 				onmousedown={() => onFocus?.()}
 			>
+				<!-- <img
+					src="https://api.klimson.dev/interface/bucket/windows-decorations/nature.svg"
+					class="absolute -z-1 -top-14 -left-14"
+				/>
+				<img
+					src="https://api.klimson.dev/interface/bucket/windows-decorations/nature.svg"
+					class="absolute -z-1 -top-14 -right-14 rotate-y-180"
+				/> -->
 				<div
 					class="flex h-7 w-full items-center justify-between border-b border-neutral-700 bg-neutral-800/60 px-1 {!modal
 						? dragging

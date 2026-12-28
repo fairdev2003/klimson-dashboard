@@ -43,7 +43,7 @@
 <label
 	class="group inline-flex select-none items-center align-middle gap-2 text-[13px] leading-tight text-[#eff0f1] {disabled
 		? 'cursor-not-allowed opacity-45'
-		: 'cursor-pointer'} {className}"
+		: ''} {className}"
 >
 	<input
 		bind:this={inputEl}

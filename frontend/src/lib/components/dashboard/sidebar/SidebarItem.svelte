@@ -45,24 +45,6 @@
 			{/if}
 		</div>
 	</button>
-	<!-- {#if opened}
-		<div transition:slide={{ duration: 150 }} class="w-full flex flex-col gap-1 pl-6">
-			{#each content.child as child}
-				<button
-					onclick={() => redirectTo(child)}
-					class:selected={$route === child.route}
-					class:normal={$route !== child.route}
-				>
-					<div class=" flex items-center gap-2 px-4">
-						{#if child && child.icon}
-							<Icon icon={child.icon} />
-							<p>{child.name}</p>
-						{/if}
-					</div>
-				</button>
-			{/each}
-		</div>
-	{/if} -->
 </div>
 
 {#snippet RouteRecordIndicator(selected: boolean)}
