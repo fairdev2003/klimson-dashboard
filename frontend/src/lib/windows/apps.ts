@@ -26,7 +26,7 @@ export const AdolphinApp = window_manager
     .setCloseOnBackdrop(false)
     .setIcon('https://api.klimson.dev/interface/bucket//adolfin.jpeg')
     .setWidth('60rem')
-    .setHeight('40rem')
+    .setHeight('50rem')
     .setModal(false);
 
 

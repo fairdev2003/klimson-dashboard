@@ -5,6 +5,7 @@
 	import { PickFileComponent } from '../adolphin_components';
 	import { randomIndex } from '../apps';
 	import { window_manager } from '$lib/window/window_manager.svelte';
+	import AdolphinContent from './components/AdolphinContent.svelte';
 
 	type Props = {
 		index: string;
@@ -32,9 +33,5 @@
 	</div>
 {/if}
 {#if view_mode === 'normal'}
-	<div class="text-white h-full flex flex-col gap-3 p-3">
-		<div class="w-full flex-1 flex flex-col justify-center items-center gap-2">
-			<Icon icon="lucide-lab:mustache" width="350" height="350" class="text-neutral-400/50" />
-		</div>
-	</div>
+	<AdolphinContent />
 {/if}
