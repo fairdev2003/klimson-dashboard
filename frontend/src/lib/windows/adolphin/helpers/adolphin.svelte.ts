@@ -4,7 +4,7 @@ import { error } from "@sveltejs/kit"
 import type { AcceptType } from "./adolphin.types"
 
 class AdolphinManager {
-    public path: string = $state('/images/dogs/candi')
+    public path: string = $state('/dogs/candi')
     public selectedFileIds: number[] = $state([])
     public records: V2StorageRecord[] | undefined = $state([])
 
