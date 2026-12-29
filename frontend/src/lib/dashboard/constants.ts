@@ -68,12 +68,25 @@ const contents: SidebarItems = [
 		icon: 'withicons-soft3d:house-plus',
 		href: '/dashboard/cms',
 		route: 'cms',
-		name: 'Klimson.dev',
-		description: 'Manage website content, pages, and public CMS sections',
+		name: 'CMS',
+		description: 'Track daily moods, emotional patterns, and personal reflections',
 		disabled: false,
-		slug: 'users-access',
+		slug: 'emotion-journal',
+		child: [
+			{
+				icon: 'withicons-soft3d:house-plus',
+				href: '/dashboard/cms/emotion-journal',
+				route: 'emotion-journal',
+				name: 'Klimson.dev',
+				description: 'Manage website content, pages, and public CMS sections',
+				disabled: false,
+				slug: 'emotion-journal',
+				category: 'General'
+			}
+		],
 		category: 'General'
 	},
+
 	{
 		icon: 'withicons-soft3d:file',
 		href: '/dashboard/storage',

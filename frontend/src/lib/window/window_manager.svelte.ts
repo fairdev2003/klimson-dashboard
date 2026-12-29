@@ -1,8 +1,9 @@
 import type { Component } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
 import { WindowBuilder } from './window_builder.svelte';
-import type { WindowInstance, WindowMeta } from './window.types';
+import type { WindowCoords, WindowInstance, WindowMeta } from './window.types';
 import { WindowHandle } from './window.handle';
+import { randomIndex } from '$lib/windows/apps';
 
 /**
  * Manages all open windows/modals using a reactive Svelte 5 Map.
@@ -54,8 +55,9 @@ export class WindowManager {
 		indexName: string;
 		name: string;
 		icon?: string;
-		descripion: string;
-		id: string
+		description: string;
+		id: string;
+		cords: WindowCoords;
 		data: unknown
 		minimized: boolean,
 		onResult: (result: TResult | undefined) => void,
@@ -78,10 +80,7 @@ export class WindowManager {
 			}
 		}
 
-		const id =
-			typeof crypto !== 'undefined' && 'randomUUID' in crypto
-				? crypto.randomUUID()
-				: `win_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+		const id = randomIndex({ name: "win" })
 
 		for (const win of this.windows.values()) {
 			win.focused = false;
@@ -94,7 +93,10 @@ export class WindowManager {
 				name: config.name,
 				data: config.data,
 				icon: config.icon,
-
+				cords: config.cords,
+				onClose: config.onClose,
+				onResult: config.onResult,
+				description: config.description,
 				info_component: config.info_component,
 				component: config.component,
 				props: config.props,

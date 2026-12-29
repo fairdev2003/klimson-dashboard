@@ -1,0 +1,145 @@
+<script lang="ts">
+	import KDEButton from '$lib/kde/KDEButton.svelte';
+	import { window_manager } from '$lib/window/window_manager.svelte';
+	import Icon from '@iconify/svelte';
+
+	let {
+		value = $bindable<number>(0),
+		note = $bindable<string>(''),
+		onSelect,
+		index
+	}: {
+		value?: number;
+		index: string;
+		note?: string;
+		onSelect?: (option: ScaleOption) => void;
+	} = $props();
+
+	export type ScaleOption = {
+		value: number;
+		label: string;
+		icon: string;
+		activeClass: string;
+		dotClass: string;
+	};
+
+	const scaleOptions: ScaleOption[] = [
+		{
+			value: -3,
+			label: 'Deep depression (-3)',
+			icon: 'mdi:emoticon-cry-outline',
+			activeClass: 'bg-blue-700 border-blue-500 text-white',
+			dotClass: 'bg-blue-500'
+		},
+		{
+			value: -2,
+			label: 'Low mood (-2)',
+			icon: 'mdi:emoticon-sad-outline',
+			activeClass: 'bg-blue-500 border-blue-400 text-white',
+			dotClass: 'bg-blue-400'
+		},
+		{
+			value: -1,
+			label: 'Melancholy (-1)',
+			icon: 'mdi:emoticon-frown-outline',
+			activeClass: 'bg-cyan-600 border-cyan-400 text-white',
+			dotClass: 'bg-cyan-400'
+		},
+		{
+			value: 0,
+			label: 'Neutral (0)',
+			icon: 'mdi:emoticon-neutral-outline',
+			activeClass: 'bg-neutral-600 border-neutral-400 text-white',
+			dotClass: 'bg-neutral-400'
+		},
+		{
+			value: 1,
+			label: 'Good (+1)',
+			icon: 'mdi:emoticon-outline',
+			activeClass: 'bg-emerald-600 border-emerald-400 text-white',
+			dotClass: 'bg-emerald-400'
+		},
+		{
+			value: 2,
+			label: 'Hypomania (+2)',
+			icon: 'mdi:emoticon-excited-outline',
+			activeClass: 'bg-amber-500 border-amber-300 text-neutral-950',
+			dotClass: 'bg-amber-400'
+		},
+		{
+			value: 3,
+			label: 'Mania (+3)',
+			icon: 'mdi:lightning-bolt',
+			activeClass:
+				'bg-fuchsia-600 border-fuchsia-400 text-white shadow-[0_0_16px_rgba(217,70,239,0.35)]',
+			dotClass: 'bg-fuchsia-400'
+		}
+	];
+
+	function selectScale(option: ScaleOption) {
+		value = option.value;
+		onSelect?.(option);
+	}
+
+	const selectedOption = $derived(scaleOptions.find((e) => e.value === value));
+
+	const todayLabel = new Intl.DateTimeFormat('pl-PL', {
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric'
+	}).format(new Date());
+</script>
+
+<div class="flex flex-col gap-3 p-5">
+	<p class="px-1 text-sm">Add new day of emotion journal '{todayLabel}'</p>
+	<div class="flex flex-col gap-2">
+		<div class="flex items-center justify-between px-1">
+			<p class="text-sm text-neutral-400">Mood Scale</p>
+			<span class="font-mono text-xs text-neutral-400">
+				{selectedOption?.label}
+			</span>
+		</div>
+
+		<div class="flex flex-wrap gap-2 px-1" role="radiogroup" aria-label="Mood scale">
+			{#each scaleOptions as option (option.value)}
+				{@const isActive = value === option.value}
+				<button
+					type="button"
+					role="radio"
+					aria-checked={isActive}
+					title={option.label}
+					aria-label={option.label}
+					onclick={() => selectScale(option)}
+					class="flex size-10 items-center justify-center rounded border select-none {isActive
+						? `${option.activeClass} scale-[1.04]`
+						: 'border-neutral-700 bg-neutral-800 text-neutral-300 opacity-85 hover:bg-neutral-700 hover:opacity-100'}"
+				>
+					<Icon icon={option.icon} class="size-5" />
+				</button>
+			{/each}
+		</div>
+	</div>
+	<div class="flex flex-col gap-1">
+		<label for="mood-note" class="px-1 text-sm text-neutral-400">Mood Note</label>
+		<textarea
+			id="mood-note"
+			bind:value={note}
+			rows="3"
+			class="rounded-md border border-neutral-800 bg-neutral-950 p-2 text-sm text-neutral-100 outline-none focus:border-neutral-600"
+		></textarea>
+	</div>
+
+	<div class="flex justify-end p-1">
+		<KDEButton size="small" icon="icon-park-solid:correct" theme="transparent">OK</KDEButton>
+		<KDEButton
+			size="small"
+			icon="clarity:cancel-line"
+			theme="transparent"
+			onclick={() => {
+				window_manager.getByIndexName(index)?.close();
+			}}
+		>
+			Cancel
+		</KDEButton>
+	</div>
+</div>

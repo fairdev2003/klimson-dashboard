@@ -1,10 +1,9 @@
 import { api } from "$lib/api/api"
 import type { V2StorageRecord } from "$lib/api/requests/storage"
 import { error } from "@sveltejs/kit"
-import type { AcceptType } from "./adolphin.types"
 
 class AdolphinManager {
-    public path: string = $state('/dogs/candi')
+    public path: string = $state('/')
     public selectedFileIds: number[] = $state([])
     public records: V2StorageRecord[] | undefined = $state([])
 

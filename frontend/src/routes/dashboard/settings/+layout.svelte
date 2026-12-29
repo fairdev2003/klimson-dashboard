@@ -9,7 +9,7 @@
 </script>
 
 <div class="grid grid-rows-20 h-full w-full bg-neutral-900">
-	<div class="flex row-span-19 flex-col w-3xl mx-auto">
+	<div class="flex row-span-17 flex-col w-3xl mx-auto">
 		{@render children()}
 	</div>
 </div>

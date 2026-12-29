@@ -56,7 +56,6 @@ export const RecordInformationComponent = window_manager
     .setModal(false)
 
 export const PickFileComponent = window_manager
-    .create()
     .index_name(randomIndex({ name: "pick-file" }))
     .setComponent(PickFileWindow)
     .setIcon(adolphin_icon)
@@ -64,3 +63,4 @@ export const PickFileComponent = window_manager
     .setWidth('35rem')
     .setHeight('auto')
     .setModal(false)
+

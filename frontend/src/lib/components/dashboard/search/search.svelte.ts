@@ -44,9 +44,8 @@ export const apps: App[] = [
         search_aliases: 'file manager filemanager files',
         icon: 'https://api.klimson.dev/interface/bucket/adolfin.jpeg',
         action: () => {
-
             const index = randomIndex({ name: "adolphin" })
-            AdolphinApp.setProps({ index, accept: IMAGE_TYPE_LIST }).open()
+            AdolphinApp.setProps({ index, accept: IMAGE_TYPE_LIST, view_mode: "select" }).open()
         }
     },
     {
