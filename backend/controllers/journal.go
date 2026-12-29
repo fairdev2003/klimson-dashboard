@@ -16,31 +16,47 @@ import (
 type CreateJournalEntryRequest struct {
 	MoodScale *models.MoodScale `json:"mood_scale" binding:"required"`
 	Note      string            `json:"note"`
-	EntryDate string            `json:"entry_date"` // opcjonalnie "YYYY-MM-DD", domyślnie dzisiaj
 }
 
 type UpdateJournalEntryRequest struct {
 	MoodScale *models.MoodScale `json:"mood_scale"`
 	Note      *string           `json:"note"`
-	EntryDate *string           `json:"entry_date"`
 }
 
-func parseJournalEntryDate(raw string) (time.Time, error) {
+func parseDateBoundary(raw string, endOfDay bool) (time.Time, error) {
 	trimmed := strings.TrimSpace(raw)
-	if trimmed == "" {
-		now := time.Now().UTC()
-		return time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC), nil
-	}
-
 	parsed, err := time.Parse("2006-01-02", trimmed)
 	if err != nil {
 		return time.Time{}, err
+	}
+	if endOfDay {
+		return time.Date(parsed.Year(), parsed.Month(), parsed.Day(), 23, 59, 59, 999999999, time.UTC), nil
 	}
 	return time.Date(parsed.Year(), parsed.Month(), parsed.Day(), 0, 0, 0, 0, time.UTC), nil
 }
 
 func isValidMoodScale(scale models.MoodScale) bool {
 	return scale >= models.MoodDeepDepression && scale <= models.MoodMania
+}
+
+func extractUserID(ctx *gin.Context) (uint, bool) {
+	for _, key := range []string{"user_id", "userID", "uid"} {
+		val, exists := ctx.Get(key)
+		if !exists {
+			continue
+		}
+		switch v := val.(type) {
+		case uint:
+			return v, v > 0
+		case int:
+			return uint(v), v > 0
+		case int64:
+			return uint(v), v > 0
+		case float64:
+			return uint(v), v > 0
+		}
+	}
+	return 0, false
 }
 
 func (gc GlobalController) CreateJournalEntry(ctx *gin.Context) {
@@ -55,16 +71,9 @@ func (gc GlobalController) CreateJournalEntry(ctx *gin.Context) {
 		return
 	}
 
-	entryDate, err := parseJournalEntryDate(req.EntryDate)
-	if err != nil {
-		api.BadRequestResponse(ctx, nil, "Invalid entry_date format, expected YYYY-MM-DD")
-		return
-	}
-
 	entry := &models.EmotionJournalEntry{
 		MoodScale: *req.MoodScale,
 		Note:      strings.TrimSpace(req.Note),
-		EntryDate: entryDate,
 	}
 
 	if err := gc.db.Debug().Create(entry).Error; err != nil {
@@ -89,22 +98,26 @@ func (gc GlobalController) GetJournalEntries(ctx *gin.Context) {
 
 	db := gc.db.Debug().Model(&models.EmotionJournalEntry{})
 
+	if userID, ok := extractUserID(ctx); ok {
+		db = db.Where("user_id = ?", userID)
+	}
+
 	if fromStr := strings.TrimSpace(ctx.Query("from")); fromStr != "" {
-		fromDate, err := parseJournalEntryDate(fromStr)
+		fromDate, err := parseDateBoundary(fromStr, false)
 		if err != nil {
 			api.BadRequestResponse(ctx, nil, "Invalid from date, expected YYYY-MM-DD")
 			return
 		}
-		db = db.Where("entry_date >= ?", fromDate)
+		db = db.Where("created_at >= ?", fromDate)
 	}
 
 	if toStr := strings.TrimSpace(ctx.Query("to")); toStr != "" {
-		toDate, err := parseJournalEntryDate(toStr)
+		toDate, err := parseDateBoundary(toStr, true)
 		if err != nil {
 			api.BadRequestResponse(ctx, nil, "Invalid to date, expected YYYY-MM-DD")
 			return
 		}
-		db = db.Where("entry_date <= ?", toDate)
+		db = db.Where("created_at <= ?", toDate)
 	}
 
 	if moodStr := strings.TrimSpace(ctx.Query("mood")); moodStr != "" {
@@ -117,7 +130,7 @@ func (gc GlobalController) GetJournalEntries(ctx *gin.Context) {
 	}
 
 	var entries []models.EmotionJournalEntry
-	if err := db.Order("entry_date DESC, id DESC").Limit(limit).Find(&entries).Error; err != nil {
+	if err := db.Order("created_at DESC, id DESC").Limit(limit).Find(&entries).Error; err != nil {
 		api.InternalServerErrorResponse(ctx, nil, "Failed to fetch journal entries: "+err.Error())
 		return
 	}
@@ -180,15 +193,6 @@ func (gc GlobalController) UpdateJournalEntry(ctx *gin.Context) {
 
 	if req.Note != nil {
 		updates["note"] = strings.TrimSpace(*req.Note)
-	}
-
-	if req.EntryDate != nil {
-		entryDate, err := parseJournalEntryDate(*req.EntryDate)
-		if err != nil {
-			api.BadRequestResponse(ctx, nil, "Invalid entry_date format, expected YYYY-MM-DD")
-			return
-		}
-		updates["entry_date"] = entryDate
 	}
 
 	if len(updates) == 0 {

@@ -23,7 +23,6 @@ type EmotionJournalEntry struct {
 	UserID    uint           `gorm:"index;not null" json:"user_id"`
 	MoodScale MoodScale      `gorm:"type:smallint;not null;default:0;index" json:"mood_scale"`
 	Note      string         `gorm:"type:text" json:"note"`
-	EntryDate time.Time      `gorm:"type:date;not null;index:idx_user_entry_date,unique" json:"entry_date"`
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`

@@ -1,14 +1,16 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import type { EmotionJournalEntry, MoodScale } from '$lib/api/journal'; // dopasuj ścieżkę do swojego pliku API
-	import { CreateNewJournalWindow } from '$lib/windows/journal_components';
+	import type { EmotionJournalEntry, MoodScale } from '$lib/api/requests/journal';
+	import { CreateNewJournalWindow, UpdateJournalWindow } from '$lib/windows/journal_components';
 	import { invalidateAll } from '$app/navigation';
 	import Icon from '@iconify/svelte';
+	import { randomIndex } from '$lib/windows/apps';
 
 	let { data }: { data: PageData } = $props();
 
 	let entries = $state<EmotionJournalEntry[]>(data.entries ?? []);
 	let refreshing = $state(false);
+	let deletingId = $state<number | null>(null);
 
 	$effect(() => {
 		entries = data.entries ?? [];
@@ -52,13 +54,16 @@
 		}
 	};
 
-	function formatDate(raw: string): string {
+	function formatDate(raw?: string): string {
+		if (!raw) return '';
 		const date = new Date(raw);
 		if (Number.isNaN(date.getTime())) return raw;
 		return new Intl.DateTimeFormat('pl-PL', {
 			day: '2-digit',
 			month: '2-digit',
-			year: 'numeric'
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit'
 		}).format(date);
 	}
 
@@ -78,6 +83,36 @@
 				onSaved: refreshEntries
 			})
 			.open();
+	}
+
+	function openEditWindow(entry: EmotionJournalEntry) {
+		const index = randomIndex({ name: 'journal-edit' });
+		UpdateJournalWindow.setName(`Edit Journal #${entry.id}`)
+			.setProps({
+				index,
+				entry,
+				value: entry.mood_scale,
+				note: entry.note ?? '',
+				entryDate: entry.created_at,
+				onSaved: (updated: EmotionJournalEntry) => {
+					entries = entries.map((item) => (item.id === updated.id ? updated : item));
+					refreshEntries();
+				}
+			})
+			.open();
+	}
+
+	async function deleteEntry(entry: EmotionJournalEntry) {
+		if (deletingId !== null) return;
+		deletingId = entry.id;
+		try {
+			const { api } = await import('$lib/api/api');
+			await api.journal.DeleteEntry(entry.id);
+			entries = entries.filter((item) => item.id !== entry.id);
+			await invalidateAll();
+		} finally {
+			deletingId = null;
+		}
 	}
 </script>
 
@@ -133,14 +168,41 @@
 					class="flex flex-col gap-2 rounded-md border border-neutral-800 bg-neutral-900/70 p-3"
 				>
 					<div class="flex items-center justify-between gap-2">
-						<span
-							class="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium {meta.badgeClass}"
-						>
-							<Icon icon={meta.icon} class="size-4" />
-							{meta.label}
-						</span>
+						<div class="flex items-center gap-1">
+							<span
+								class="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium {meta.badgeClass}"
+							>
+								<Icon icon={meta.icon} class="size-4" />
+								{meta.label}
+							</span>
+
+							<button
+								type="button"
+								onclick={() => openEditWindow(entry)}
+								title="Edit entry"
+								aria-label="Edit emotion journal entry"
+								class="rounded-md p-1 hover:bg-white/10"
+							>
+								<Icon icon="biskit:edit" class="size-4" />
+							</button>
+
+							<button
+								type="button"
+								onclick={() => deleteEntry(entry)}
+								disabled={deletingId === entry.id}
+								title="Delete entry"
+								aria-label="Delete emotion journal entry"
+								class="rounded-md p-1 text-red-300/80 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-50"
+							>
+								<Icon
+									icon={deletingId === entry.id ? 'eos-icons:loading' : 'mdi:trash-can-outline'}
+									class="size-4"
+								/>
+							</button>
+						</div>
+
 						<span class="font-mono text-xs text-neutral-400">
-							{formatDate(entry.entry_date)}
+							{formatDate(entry.created_at)}
 						</span>
 					</div>
 
