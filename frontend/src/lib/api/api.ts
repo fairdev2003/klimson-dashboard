@@ -14,6 +14,7 @@ import { UserClass } from './requests/user';
 import { goto } from '$app/navigation';
 import { Dashboard } from '$lib/dashboard/logic';
 import { debug } from '$lib/terminal/logic';
+import { EmotionJournal } from './requests/journal';
 
 /**
  * Klasa bazowa definiująca konfigurację API.
@@ -203,6 +204,10 @@ export class Api extends ApiStatic {
 
 	public get misc() {
 		return new Misc(this.api);
+	}
+
+	public get journal() {
+		return new EmotionJournal(this.api);
 	}
 
 	public get database() {

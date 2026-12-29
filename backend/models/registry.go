@@ -27,4 +27,5 @@ var MigratableModels = []MigrationType{
 	{Model: &Storage{}, Name: "File Storage", Icon: "material-symbols:storage"},
 	{Model: &Todo{}, Name: "Todo", Icon: "ri:todo-fill"},
 	{Model: &TodoTask{}, Name: "Todo Task", Icon: "idk really"},
+	{Model: &EmotionJournalEntry{}, Name: "Emotion Journal", Icon: "idk really"},
 }

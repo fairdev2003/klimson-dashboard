@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { api } from '$lib/api/api';
+	import type { MoodScale } from '$lib/api/requests/journal';
 	import KDEButton from '$lib/kde/KDEButton.svelte';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import Icon from '@iconify/svelte';
@@ -7,16 +9,18 @@
 		value = $bindable<number>(0),
 		note = $bindable<string>(''),
 		onSelect,
+		onSaved,
 		index
 	}: {
 		value?: number;
 		index: string;
 		note?: string;
 		onSelect?: (option: ScaleOption) => void;
+		onSaved?: () => void;
 	} = $props();
 
 	export type ScaleOption = {
-		value: number;
+		value: MoodScale;
 		label: string;
 		icon: string;
 		activeClass: string;
@@ -76,6 +80,9 @@
 		}
 	];
 
+	let submitting = $state(false);
+	let errorMessage = $state<string | null>(null);
+
 	function selectScale(option: ScaleOption) {
 		value = option.value;
 		onSelect?.(option);
@@ -83,15 +90,46 @@
 
 	const selectedOption = $derived(scaleOptions.find((e) => e.value === value));
 
+	const now = new Date();
 	const todayLabel = new Intl.DateTimeFormat('pl-PL', {
 		day: '2-digit',
 		month: '2-digit',
 		year: 'numeric'
-	}).format(new Date());
+	}).format(now);
+
+	const isoEntryDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+		now.getDate()
+	).padStart(2, '0')}`;
+
+	async function handleSubmit() {
+		if (submitting) return;
+		errorMessage = null;
+		submitting = true;
+
+		try {
+			await api.journal.CreateEntry({
+				mood_scale: value as MoodScale,
+				note: note.trim(),
+				entry_date: isoEntryDate
+			});
+
+			onSaved?.();
+			window_manager.getByIndexName(index)?.close();
+		} catch (err: any) {
+			errorMessage =
+				err?.response?.data?.message ??
+				err?.response?.data?.error ??
+				err?.message ??
+				'Failed to save journal entry';
+		} finally {
+			submitting = false;
+		}
+	}
 </script>
 
 <div class="flex flex-col gap-3 p-2">
 	<p class="px-1 text-sm">Add new day of emotion journal '{todayLabel}'</p>
+
 	<div class="flex flex-col gap-2">
 		<div class="flex items-center justify-between px-1">
 			<p class="text-sm text-neutral-400">Mood Scale</p>
@@ -109,8 +147,9 @@
 					aria-checked={isActive}
 					title={option.label}
 					aria-label={option.label}
+					disabled={submitting}
 					onclick={() => selectScale(option)}
-					class="flex size-10 items-center justify-center rounded border select-none {isActive
+					class="flex size-10 items-center justify-center rounded border select-none disabled:opacity-50 {isActive
 						? `${option.activeClass}`
 						: 'border-neutral-700 bg-neutral-800 text-neutral-300 opacity-85 hover:bg-neutral-700 hover:opacity-100'}"
 				>
@@ -119,22 +158,38 @@
 			{/each}
 		</div>
 	</div>
+
 	<div class="flex flex-col gap-1">
 		<label for="mood-note" class="px-1 text-sm text-neutral-400">Mood Note</label>
 		<textarea
 			id="mood-note"
 			bind:value={note}
+			disabled={submitting}
 			rows="3"
-			class="rounded-md border border-neutral-800 bg-neutral-950 p-2 text-sm text-neutral-100 outline-none focus:border-neutral-600"
+			spellcheck={false}
+			class="rounded-md border border-neutral-800 bg-neutral-950 p-2 text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
 		></textarea>
 	</div>
 
-	<div class="flex justify-end p-1">
-		<KDEButton size="small" icon="icon-park-solid:correct" theme="transparent">OK</KDEButton>
+	{#if errorMessage}
+		<p class="px-1 text-xs text-red-400">{errorMessage}</p>
+	{/if}
+
+	<div class="flex justify-end gap-1 p-1">
+		<KDEButton
+			size="small"
+			icon={submitting ? 'eos-icons:loading' : 'icon-park-solid:correct'}
+			theme="transparent"
+			disabled={submitting}
+			onclick={handleSubmit}
+		>
+			{submitting ? 'Saving...' : 'OK'}
+		</KDEButton>
 		<KDEButton
 			size="small"
 			icon="clarity:cancel-line"
 			theme="transparent"
+			disabled={submitting}
 			onclick={() => {
 				window_manager.getByIndexName(index)?.close();
 			}}

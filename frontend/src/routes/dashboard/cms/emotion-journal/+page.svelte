@@ -1,27 +1,156 @@
 <script lang="ts">
-	import { randomIndex } from '$lib/windows/apps';
+	import type { PageData } from './$types';
+	import type { EmotionJournalEntry, MoodScale } from '$lib/api/journal'; // dopasuj ścieżkę do swojego pliku API
 	import { CreateNewJournalWindow } from '$lib/windows/journal_components';
+	import { invalidateAll } from '$app/navigation';
 	import Icon from '@iconify/svelte';
+
+	let { data }: { data: PageData } = $props();
+
+	let entries = $state<EmotionJournalEntry[]>(data.entries ?? []);
+	let refreshing = $state(false);
+
+	$effect(() => {
+		entries = data.entries ?? [];
+	});
+
+	const moodMeta: Record<MoodScale, { label: string; icon: string; badgeClass: string }> = {
+		[-3]: {
+			label: 'Deep depression (-3)',
+			icon: 'mdi:emoticon-cry-outline',
+			badgeClass: 'bg-blue-950/80 text-blue-300 border-blue-700/60'
+		},
+		[-2]: {
+			label: 'Low mood (-2)',
+			icon: 'mdi:emoticon-sad-outline',
+			badgeClass: 'bg-blue-900/60 text-blue-200 border-blue-600/60'
+		},
+		[-1]: {
+			label: 'Melancholy (-1)',
+			icon: 'mdi:emoticon-frown-outline',
+			badgeClass: 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60'
+		},
+		[0]: {
+			label: 'Neutral (0)',
+			icon: 'mdi:emoticon-neutral-outline',
+			badgeClass: 'bg-neutral-800 text-neutral-300 border-neutral-600/60'
+		},
+		[1]: {
+			label: 'Good (+1)',
+			icon: 'mdi:emoticon-outline',
+			badgeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
+		},
+		[2]: {
+			label: 'Hypomania (+2)',
+			icon: 'mdi:emoticon-excited-outline',
+			badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-600/60'
+		},
+		[3]: {
+			label: 'Mania (+3)',
+			icon: 'mdi:lightning-bolt',
+			badgeClass: 'bg-fuchsia-950/80 text-fuchsia-300 border-fuchsia-600/60'
+		}
+	};
+
+	function formatDate(raw: string): string {
+		const date = new Date(raw);
+		if (Number.isNaN(date.getTime())) return raw;
+		return new Intl.DateTimeFormat('pl-PL', {
+			day: '2-digit',
+			month: '2-digit',
+			year: 'numeric'
+		}).format(date);
+	}
+
+	async function refreshEntries() {
+		refreshing = true;
+		try {
+			await invalidateAll();
+		} finally {
+			refreshing = false;
+		}
+	}
+
+	function openAddWindow() {
+		CreateNewJournalWindow.setName('Add Emotion Journal')
+			.setProps({
+				index: 'journal-add',
+				onSaved: refreshEntries
+			})
+			.open();
+	}
 </script>
 
 <div
-	class="flex flex-col w-2xl mx-auto gap-5 border bg-neutral-960 border-neutral-700 rounded-md h-full"
+	class="mx-auto flex h-full w-2xl flex-col gap-4 rounded-md border border-neutral-700 bg-neutral-950"
 >
-	<div class="py-2 flex px-2 justify-between bg-neutral-800 border-b border-neutral-700">
-		<div class="flex items-center gap-1">
-			<Icon icon="withicons-soft3d:notebook-pen" />
-			<p class="text-sm">Emotion Journal</p>
+	<div
+		class="flex items-center justify-between border-b border-neutral-700 bg-neutral-800 px-3 py-2"
+	>
+		<div class="flex items-center gap-2">
+			<Icon icon="withicons-soft3d:notebook-pen" class="size-5" />
+			<p class="text-sm font-medium">Emotion Journal</p>
 		</div>
 
-		<button
-			onclick={() => {
-				CreateNewJournalWindow.setName('Add Emotion Journal')
-					.setProps({ index: 'journal-add' })
-					.open();
-			}}
-			class="rounded-md p-1 hover:bg-white/10"
-		>
-			<Icon icon="biskit:add" />
-		</button>
+		<div class="flex items-center gap-1">
+			<button
+				type="button"
+				onclick={refreshEntries}
+				disabled={refreshing}
+				title="Refresh"
+				aria-label="Refresh journal entries"
+				class="rounded-md p-1 hover:bg-white/10 disabled:opacity-50"
+			>
+				<Icon icon={refreshing ? 'eos-icons:loading' : 'mdi:refresh'} class="size-4" />
+			</button>
+
+			<button
+				type="button"
+				onclick={openAddWindow}
+				title="Add entry"
+				aria-label="Add emotion journal entry"
+				class="rounded-md p-1 hover:bg-white/10"
+			>
+				<Icon icon="biskit:add" class="size-4" />
+			</button>
+		</div>
+	</div>
+
+	<div class="flex flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
+		{#if data.error}
+			<div class="rounded-md border border-red-800/70 bg-red-950/40 p-3 text-sm text-red-300">
+				{data.error}
+			</div>
+		{:else if entries.length === 0}
+			<div class="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-neutral-400">
+				<Icon icon="mdi:notebook-off-outline" class="size-8 opacity-70" />
+				<p class="text-sm">No journal entries yet.</p>
+			</div>
+		{:else}
+			{#each entries as entry (entry.id)}
+				{@const meta = moodMeta[entry.mood_scale] ?? moodMeta[0]}
+				<article
+					class="flex flex-col gap-2 rounded-md border border-neutral-800 bg-neutral-900/70 p-3"
+				>
+					<div class="flex items-center justify-between gap-2">
+						<span
+							class="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium {meta.badgeClass}"
+						>
+							<Icon icon={meta.icon} class="size-4" />
+							{meta.label}
+						</span>
+						<span class="font-mono text-xs text-neutral-400">
+							{formatDate(entry.entry_date)}
+						</span>
+					</div>
+
+					{#if entry.note}
+						<p class="text-sm whitespace-pre-wrap text-neutral-200">{entry.note}</p>
+					{:else}
+						<p class="text-xs italic text-neutral-500">No note</p>
+					{/if}
+				</article>
+			{/each}
+		{/if}
 	</div>
 </div>

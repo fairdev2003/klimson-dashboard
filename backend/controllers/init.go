@@ -131,6 +131,17 @@ func (controller GlobalController) RegisterRoutes() {
 	controller.adminPath.PATCH("/v2/storage/update-description", controller.UpdateStorageV2Description)
 	controller.adminPath.PUT("/v2/storage/update-visibility", controller.UpdateStorageV2Visibility)
 
+	// emotion journal
+	journalPath := controller.adminPath.Group("/v2/journal")
+	journalPath.Use(helpers.RequirePermission(permission.ADMIN))
+	{
+		journalPath.GET("", controller.GetJournalEntries)
+		journalPath.POST("", controller.CreateJournalEntry)
+		journalPath.GET("/:id", controller.GetJournalEntryByID)
+		journalPath.PATCH("/:id", controller.UpdateJournalEntry)
+		journalPath.DELETE("/:id", controller.DeleteJournalEntry)
+	}
+
 	controller.adminPath.PATCH("/v2/storage/rename/*path", controller.RenameRecord)
 
 	controller.adminPath.GET("/admin/v2/storage/test", func(ctx *gin.Context) {
