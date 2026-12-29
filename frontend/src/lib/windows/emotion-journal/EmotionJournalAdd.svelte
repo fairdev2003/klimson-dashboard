@@ -70,7 +70,8 @@
 			value: 3,
 			label: 'Mania (+3)',
 			icon: 'mdi:lightning-bolt',
-			activeClass: 'bg-fuchsia-600 border-fuchsia-400 text-white ',
+			activeClass:
+				'bg-fuchsia-600 border-fuchsia-400 text-white shadow-[0_0_16px_rgba(217,70,239,0.45)] animate-unstable',
 			dotClass: 'bg-fuchsia-400'
 		}
 	];
@@ -142,3 +143,28 @@
 		</KDEButton>
 	</div>
 </div>
+
+<style>
+	@keyframes unstable-jitter {
+		0%,
+		100% {
+			transform: translate(0, 0) rotate(0deg);
+		}
+		20% {
+			transform: translate(-1px, 0.5px) rotate(-0.8deg);
+		}
+		40% {
+			transform: translate(1px, -0.5px) rotate(0.8deg);
+		}
+		60% {
+			transform: translate(-0.5px, -1px) rotate(-0.4deg);
+		}
+		80% {
+			transform: translate(0.5px, 1px) rotate(0.4deg);
+		}
+	}
+
+	.animate-unstable {
+		animation: unstable-jitter 0.35s infinite ease-in-out;
+	}
+</style>

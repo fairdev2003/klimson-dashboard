@@ -15,7 +15,9 @@
 
 		<button
 			onclick={() => {
-				CreateNewJournalWindow.setProps({ index: 'journal-add' }).open();
+				CreateNewJournalWindow.setName('Add Emotion Journal')
+					.setProps({ index: 'journal-add' })
+					.open();
 			}}
 			class="rounded-md p-1 hover:bg-white/10"
 		>
