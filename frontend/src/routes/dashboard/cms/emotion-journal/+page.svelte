@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import type { EmotionJournalEntry, MoodScale } from '$lib/api/requests/journal';
-	import { CreateNewJournalWindow, UpdateJournalWindow } from '$lib/windows/journal_components';
+	import {
+		CreateNewJournalWindow,
+		DeleteJournalWindow,
+		UpdateJournalWindow
+	} from '$lib/windows/journal_components';
 	import { invalidateAll } from '$app/navigation';
 	import Icon from '@iconify/svelte';
 	import { randomIndex } from '$lib/windows/apps';
@@ -67,6 +71,11 @@
 		}).format(date);
 	}
 
+	function formatSleepHours(hours?: number | null): string | null {
+		if (hours === null || hours === undefined || Number.isNaN(hours)) return null;
+		return `${hours} h`;
+	}
+
 	async function refreshEntries() {
 		refreshing = true;
 		try {
@@ -87,12 +96,17 @@
 
 	function openEditWindow(entry: EmotionJournalEntry) {
 		const index = randomIndex({ name: 'journal-edit' });
-		UpdateJournalWindow.setName(`Edit Journal #${entry.id}`)
+		UpdateJournalWindow.setName(`Edit Journal #${entry.id} - Journalist`)
 			.setProps({
 				index,
 				entry,
 				value: entry.mood_scale,
 				note: entry.note ?? '',
+				medications: entry.medications ?? '',
+				sleepHours:
+					entry.sleep_hours !== null && entry.sleep_hours !== undefined
+						? String(entry.sleep_hours)
+						: '',
 				entryDate: entry.created_at,
 				onSaved: (updated: EmotionJournalEntry) => {
 					entries = entries.map((item) => (item.id === updated.id ? updated : item));
@@ -102,17 +116,23 @@
 			.open();
 	}
 
-	async function deleteEntry(entry: EmotionJournalEntry) {
+	function openDeleteWindow(entry: EmotionJournalEntry) {
 		if (deletingId !== null) return;
+		const index = randomIndex({ name: 'delete-journal' });
 		deletingId = entry.id;
-		try {
-			const { api } = await import('$lib/api/api');
-			await api.journal.DeleteEntry(entry.id);
-			entries = entries.filter((item) => item.id !== entry.id);
-			await invalidateAll();
-		} finally {
-			deletingId = null;
-		}
+
+		DeleteJournalWindow.index_name(index)
+			.setName(`Delete Journal #${entry.id} - Journalist`)
+			.setProps({
+				index,
+				entry,
+				onDeleted: (deletedId: number) => {
+					entries = entries.filter((item) => item.id !== deletedId);
+					deletingId = null;
+					refreshEntries();
+				}
+			})
+			.open();
 	}
 </script>
 
@@ -124,7 +144,7 @@
 	>
 		<div class="flex items-center gap-2">
 			<Icon icon="withicons-soft3d:notebook-pen" class="size-5" />
-			<p class="text-sm font-medium">Emotion Journal</p>
+			<p class="text-sm font-medium">Emotion Journal - Journalist</p>
 		</div>
 
 		<div class="flex items-center gap-1">
@@ -164,6 +184,7 @@
 		{:else}
 			{#each entries as entry (entry.id)}
 				{@const meta = moodMeta[entry.mood_scale] ?? moodMeta[0]}
+				{@const sleepLabel = formatSleepHours(entry.sleep_hours)}
 				<article
 					class="flex flex-col gap-2 rounded-md border border-neutral-800 bg-neutral-900/70 p-3"
 				>
@@ -188,7 +209,7 @@
 
 							<button
 								type="button"
-								onclick={() => deleteEntry(entry)}
+								onclick={() => openDeleteWindow(entry)}
 								disabled={deletingId === entry.id}
 								title="Delete entry"
 								aria-label="Delete emotion journal entry"
@@ -205,6 +226,28 @@
 							{formatDate(entry.created_at)}
 						</span>
 					</div>
+
+					{#if entry.medications || sleepLabel}
+						<div class="flex flex-wrap items-center gap-2 text-xs text-neutral-300">
+							{#if sleepLabel}
+								<span
+									class="inline-flex items-center gap-1 rounded border border-neutral-700/80 bg-neutral-800/70 px-2 py-0.5 font-mono text-neutral-200"
+								>
+									<Icon icon="mdi:sleep" class="size-3.5 text-indigo-300" />
+									{sleepLabel}
+								</span>
+							{/if}
+
+							{#if entry.medications}
+								<span
+									class="inline-flex items-center gap-1 rounded border border-neutral-700/80 bg-neutral-800/70 px-2 py-0.5 text-neutral-200"
+								>
+									<Icon icon="mdi:pill" class="size-3.5 text-teal-300" />
+									{entry.medications}
+								</span>
+							{/if}
+						</div>
+					{/if}
 
 					{#if entry.note}
 						<p class="text-sm whitespace-pre-wrap text-neutral-200">{entry.note}</p>

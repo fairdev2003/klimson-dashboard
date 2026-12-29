@@ -7,19 +7,25 @@ export type EmotionJournalEntry = BaseModel & {
     user_id: number;
     mood_scale: MoodScale;
     note: string;
-    entry_date: string; // "YYYY-MM-DD" lub ISO string z backendu
+    medications: string;
+    sleep_hours: number | null;
+    created_at: string;
+    updated_at: string;
 };
 
 export type CreateJournalEntryPayload = {
     mood_scale: MoodScale;
     note?: string;
-    entry_date?: string; // opcjonalnie "YYYY-MM-DD"
+    medications?: string;
+    sleep_hours?: number | null;
 };
 
 export type UpdateJournalEntryPayload = {
     mood_scale?: MoodScale;
     note?: string;
-    entry_date?: string;
+    medications?: string;
+    sleep_hours?: number | null;
+    clear_sleep?: boolean;
 };
 
 export type GetJournalEntriesParams = {

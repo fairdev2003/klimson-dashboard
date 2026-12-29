@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"errors"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -14,13 +15,18 @@ import (
 )
 
 type CreateJournalEntryRequest struct {
-	MoodScale *models.MoodScale `json:"mood_scale" binding:"required"`
-	Note      string            `json:"note"`
+	MoodScale   *models.MoodScale `json:"mood_scale" binding:"required"`
+	Note        string            `json:"note"`
+	Medications string            `json:"medications"`
+	SleepHours  *float32          `json:"sleep_hours"`
 }
 
 type UpdateJournalEntryRequest struct {
-	MoodScale *models.MoodScale `json:"mood_scale"`
-	Note      *string           `json:"note"`
+	MoodScale   *models.MoodScale `json:"mood_scale"`
+	Note        *string           `json:"note"`
+	Medications *string           `json:"medications"`
+	SleepHours  *float32          `json:"sleep_hours"`
+	ClearSleep  bool              `json:"clear_sleep"`
 }
 
 func parseDateBoundary(raw string, endOfDay bool) (time.Time, error) {
@@ -37,6 +43,14 @@ func parseDateBoundary(raw string, endOfDay bool) (time.Time, error) {
 
 func isValidMoodScale(scale models.MoodScale) bool {
 	return scale >= models.MoodDeepDepression && scale <= models.MoodMania
+}
+
+func isValidSleepHours(hours float32) bool {
+	return !math.IsNaN(float64(hours)) && !math.IsInf(float64(hours), 0) && hours >= 0 && hours <= 24
+}
+
+func normalizeSleepHours(hours float32) float32 {
+	return float32(math.Round(float64(hours)*10) / 10)
 }
 
 func extractUserID(ctx *gin.Context) (uint, bool) {
@@ -71,9 +85,21 @@ func (gc GlobalController) CreateJournalEntry(ctx *gin.Context) {
 		return
 	}
 
+	var sleepHours *float32
+	if req.SleepHours != nil {
+		if !isValidSleepHours(*req.SleepHours) {
+			api.BadRequestResponse(ctx, nil, "Sleep hours must be between 0 and 24")
+			return
+		}
+		rounded := normalizeSleepHours(*req.SleepHours)
+		sleepHours = &rounded
+	}
+
 	entry := &models.EmotionJournalEntry{
-		MoodScale: *req.MoodScale,
-		Note:      strings.TrimSpace(req.Note),
+		MoodScale:   *req.MoodScale,
+		Note:        strings.TrimSpace(req.Note),
+		Medications: strings.TrimSpace(req.Medications),
+		SleepHours:  sleepHours,
 	}
 
 	if err := gc.db.Debug().Create(entry).Error; err != nil {
@@ -193,6 +219,20 @@ func (gc GlobalController) UpdateJournalEntry(ctx *gin.Context) {
 
 	if req.Note != nil {
 		updates["note"] = strings.TrimSpace(*req.Note)
+	}
+
+	if req.Medications != nil {
+		updates["medications"] = strings.TrimSpace(*req.Medications)
+	}
+
+	if req.ClearSleep {
+		updates["sleep_hours"] = nil
+	} else if req.SleepHours != nil {
+		if !isValidSleepHours(*req.SleepHours) {
+			api.BadRequestResponse(ctx, nil, "Sleep hours must be between 0 and 24")
+			return
+		}
+		updates["sleep_hours"] = normalizeSleepHours(*req.SleepHours)
 	}
 
 	if len(updates) == 0 {

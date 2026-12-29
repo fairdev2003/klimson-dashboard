@@ -9,7 +9,13 @@
 		entry,
 		value = $bindable<number>(entry?.mood_scale ?? 0),
 		note = $bindable<string>(entry?.note ?? ''),
-		entryDate = $bindable<string>(entry?.entry_date ?? ''),
+		medications = $bindable<string>(entry?.medications ?? ''),
+		sleepHours = $bindable<string>(
+			entry?.sleep_hours !== null && entry?.sleep_hours !== undefined
+				? String(entry.sleep_hours)
+				: ''
+		),
+		entryDate = $bindable<string>(entry?.created_at ?? ''),
 		onSelect,
 		onSaved,
 		index
@@ -18,6 +24,8 @@
 		value?: number;
 		index: string;
 		note?: string;
+		medications?: string;
+		sleepHours?: string;
 		entryDate?: string;
 		onSelect?: (option: ScaleOption) => void;
 		onSaved?: (updated: EmotionJournalEntry) => void;
@@ -86,25 +94,21 @@
 
 	let submitting = $state(false);
 	let errorMessage = $state<string | null>(null);
+	let syncedEntryId = $state<number | null>(null);
 
 	$effect(() => {
-		if (entry) {
+		if (entry && entry.id !== syncedEntryId) {
+			syncedEntryId = entry.id;
 			value = entry.mood_scale;
 			note = entry.note ?? '';
-			entryDate = normalizeDateInput(entry.entry_date);
+			medications = entry.medications ?? '';
+			sleepHours =
+				entry.sleep_hours !== null && entry.sleep_hours !== undefined
+					? String(entry.sleep_hours)
+					: '';
+			entryDate = entry.created_at ?? '';
 		}
 	});
-
-	function normalizeDateInput(raw?: string): string {
-		if (!raw) return '';
-		const match = raw.match(/^(\d{4}-\d{2}-\d{2})/);
-		if (match) return match[1];
-		const parsed = new Date(raw);
-		if (Number.isNaN(parsed.getTime())) return '';
-		return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(
-			parsed.getDate()
-		).padStart(2, '0')}`;
-	}
 
 	function selectScale(option: ScaleOption) {
 		value = option.value;
@@ -114,15 +118,30 @@
 	const selectedOption = $derived(scaleOptions.find((e) => e.value === value));
 
 	const displayDateLabel = $derived.by(() => {
-		const normalized = normalizeDateInput(entryDate || entry?.entry_date);
-		const target = normalized ? new Date(`${normalized}T00:00:00`) : new Date();
-		if (Number.isNaN(target.getTime())) return normalized || '';
+		const raw = entryDate || entry?.created_at;
+		if (!raw) return '';
+		const target = new Date(raw);
+		if (Number.isNaN(target.getTime())) return raw;
 		return new Intl.DateTimeFormat('pl-PL', {
 			day: '2-digit',
 			month: '2-digit',
-			year: 'numeric'
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit'
 		}).format(target);
 	});
+
+	function parseSleepHours(raw: string): { value: number | null; error?: string } {
+		const trimmed = raw.trim().replace(',', '.');
+		if (!trimmed) return { value: null };
+
+		const parsed = Number(trimmed);
+		if (!Number.isFinite(parsed) || parsed < 0 || parsed > 24) {
+			return { value: null, error: 'Sleep hours must be between 0 and 24' };
+		}
+
+		return { value: Math.round(parsed * 10) / 10 };
+	}
 
 	async function handleSubmit() {
 		if (submitting) return;
@@ -132,23 +151,38 @@
 		}
 
 		errorMessage = null;
+
+		const parsedSleep = parseSleepHours(sleepHours);
+		if (parsedSleep.error) {
+			errorMessage = parsedSleep.error;
+			return;
+		}
+
+		const hadSleepBefore = entry.sleep_hours !== null && entry.sleep_hours !== undefined;
+		const clearSleep = parsedSleep.value === null && hadSleepBefore;
+
 		submitting = true;
 
-		const normalizedDate = normalizeDateInput(entryDate);
+		const trimmedNote = note.trim();
+		const trimmedMedications = medications.trim();
 
 		try {
 			const res = await api.journal.UpdateEntry(entry.id, {
 				mood_scale: value as MoodScale,
-				note: note.trim(),
-				...(normalizedDate ? { entry_date: normalizedDate } : {})
+				note: trimmedNote,
+				medications: trimmedMedications,
+				...(parsedSleep.value !== null ? { sleep_hours: parsedSleep.value } : {}),
+				clear_sleep: clearSleep
 			});
 
 			const updated: EmotionJournalEntry = res.data?.data ?? {
 				...entry,
 				mood_scale: value as MoodScale,
-				note: note.trim(),
-				entry_date: normalizedDate || entry.entry_date
+				note: trimmedNote,
+				medications: trimmedMedications,
+				sleep_hours: parsedSleep.value
 			};
+
 			window_manager.getByIndexName(index)?.close();
 			onSaved?.(updated);
 		} catch (err: any) {
@@ -211,6 +245,34 @@
 					<Icon icon={option.icon} class="size-5" />
 				</button>
 			{/each}
+		</div>
+	</div>
+
+	<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+		<div class="flex flex-col gap-1">
+			<label for="mood-medications" class="px-1 text-sm text-neutral-400">Medications</label>
+			<input
+				id="mood-medications"
+				type="text"
+				bind:value={medications}
+				disabled={submitting}
+				placeholder="e.g. Lamotrigine 100mg"
+				spellcheck={false}
+				class="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-2 text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
+			/>
+		</div>
+
+		<div class="flex flex-col gap-1">
+			<label for="mood-sleep" class="px-1 text-sm text-neutral-400">Sleep (hours)</label>
+			<input
+				id="mood-sleep"
+				type="text"
+				inputmode="decimal"
+				bind:value={sleepHours}
+				disabled={submitting}
+				placeholder="e.g. 7.5"
+				class="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-2 font-mono text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
+			/>
 		</div>
 	</div>
 

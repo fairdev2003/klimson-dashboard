@@ -19,13 +19,15 @@ const (
 )
 
 type EmotionJournalEntry struct {
-	ID        uint           `gorm:"primaryKey" json:"id"`
-	UserID    uint           `gorm:"index;not null" json:"user_id"`
-	MoodScale MoodScale      `gorm:"type:smallint;not null;default:0;index" json:"mood_scale"`
-	Note      string         `gorm:"type:text" json:"note"`
-	CreatedAt time.Time      `json:"created_at"`
-	UpdatedAt time.Time      `json:"updated_at"`
-	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
+	ID          uint           `gorm:"primaryKey" json:"id"`
+	UserID      uint           `gorm:"index;not null" json:"user_id"`
+	MoodScale   MoodScale      `gorm:"type:smallint;not null;default:0;index" json:"mood_scale"`
+	Note        string         `gorm:"type:text" json:"note"`
+	Medications string         `gorm:"type:text" json:"medications"`
+	SleepHours  *float32       `gorm:"type:numeric(4,1)" json:"sleep_hours"`
+	CreatedAt   time.Time      `json:"created_at"`
+	UpdatedAt   time.Time      `json:"updated_at"`
+	DeletedAt   gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
 func (EmotionJournalEntry) TableName() string {

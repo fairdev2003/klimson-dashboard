@@ -8,6 +8,8 @@
 	let {
 		value = $bindable<number>(0),
 		note = $bindable<string>(''),
+		medications = $bindable<string>(''),
+		sleepHours = $bindable<string>(''),
 		onSelect,
 		onSaved,
 		index
@@ -15,6 +17,8 @@
 		value?: number;
 		index: string;
 		note?: string;
+		medications?: string;
+		sleepHours?: string;
 		onSelect?: (option: ScaleOption) => void;
 		onSaved?: () => void;
 	} = $props();
@@ -83,6 +87,25 @@
 	let submitting = $state(false);
 	let errorMessage = $state<string | null>(null);
 
+	function autosize(node: HTMLTextAreaElement, _value?: string) {
+		const resize = () => {
+			node.style.height = 'auto';
+			node.style.height = `${node.scrollHeight}px`;
+		};
+
+		resize();
+		node.addEventListener('input', resize);
+
+		return {
+			update() {
+				resize();
+			},
+			destroy() {
+				node.removeEventListener('input', resize);
+			}
+		};
+	}
+
 	function selectScale(option: ScaleOption) {
 		value = option.value;
 		onSelect?.(option);
@@ -97,20 +120,36 @@
 		year: 'numeric'
 	}).format(now);
 
-	const isoEntryDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
-		now.getDate()
-	).padStart(2, '0')}`;
+	function parseSleepHours(raw: string): { value: number | null; error?: string } {
+		const trimmed = raw.trim().replace(',', '.');
+		if (!trimmed) return { value: null };
+
+		const parsed = Number(trimmed);
+		if (!Number.isFinite(parsed) || parsed < 0 || parsed > 24) {
+			return { value: null, error: 'Sleep hours must be between 0 and 24' };
+		}
+
+		return { value: Math.round(parsed * 10) / 10 };
+	}
 
 	async function handleSubmit() {
 		if (submitting) return;
 		errorMessage = null;
+
+		const parsedSleep = parseSleepHours(sleepHours);
+		if (parsedSleep.error) {
+			errorMessage = parsedSleep.error;
+			return;
+		}
+
 		submitting = true;
 
 		try {
 			await api.journal.CreateEntry({
 				mood_scale: value as MoodScale,
 				note: note.trim(),
-				entry_date: isoEntryDate
+				medications: medications.trim(),
+				sleep_hours: parsedSleep.value
 			});
 
 			onSaved?.();
@@ -159,15 +198,44 @@
 		</div>
 	</div>
 
+	<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+		<div class="flex flex-col gap-1">
+			<label for="mood-medications" class="px-1 text-sm text-neutral-400">Medications</label>
+			<input
+				id="mood-medications"
+				type="text"
+				bind:value={medications}
+				disabled={submitting}
+				placeholder="e.g. Lamotrigine 100mg"
+				spellcheck={false}
+				class="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-2 text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
+			/>
+		</div>
+
+		<div class="flex flex-col gap-1">
+			<label for="mood-sleep" class="px-1 text-sm text-neutral-400">Sleep (hours)</label>
+			<input
+				id="mood-sleep"
+				type="text"
+				inputmode="decimal"
+				bind:value={sleepHours}
+				disabled={submitting}
+				placeholder="e.g. 7.5"
+				class="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-2 font-mono text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
+			/>
+		</div>
+	</div>
+
 	<div class="flex flex-col gap-1">
 		<label for="mood-note" class="px-1 text-sm text-neutral-400">Mood Note</label>
 		<textarea
 			id="mood-note"
 			bind:value={note}
+			use:autosize={note}
 			disabled={submitting}
 			rows="3"
 			spellcheck={false}
-			class="rounded-md border border-neutral-800 bg-neutral-950 p-2 text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
+			class="max-h-64 min-h-20 w-full resize-none overflow-y-auto rounded-md border border-neutral-800 bg-neutral-950 p-2 text-sm text-neutral-100 outline-none focus:border-neutral-600 disabled:opacity-60"
 		></textarea>
 	</div>
 
