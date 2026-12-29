@@ -15,8 +15,7 @@
 
 		<button
 			onclick={() => {
-				const index = randomIndex();
-				CreateNewJournalWindow.index_name(index).setProps({ index }).open();
+				CreateNewJournalWindow.setProps({ index: 'journal-add' }).open();
 			}}
 			class="rounded-md p-1 hover:bg-white/10"
 		>

@@ -70,8 +70,7 @@
 			value: 3,
 			label: 'Mania (+3)',
 			icon: 'mdi:lightning-bolt',
-			activeClass:
-				'bg-fuchsia-600 border-fuchsia-400 text-white shadow-[0_0_16px_rgba(217,70,239,0.35)]',
+			activeClass: 'bg-fuchsia-600 border-fuchsia-400 text-white ',
 			dotClass: 'bg-fuchsia-400'
 		}
 	];
@@ -90,7 +89,7 @@
 	}).format(new Date());
 </script>
 
-<div class="flex flex-col gap-3 p-5">
+<div class="flex flex-col gap-3 p-2">
 	<p class="px-1 text-sm">Add new day of emotion journal '{todayLabel}'</p>
 	<div class="flex flex-col gap-2">
 		<div class="flex items-center justify-between px-1">
@@ -111,7 +110,7 @@
 					aria-label={option.label}
 					onclick={() => selectScale(option)}
 					class="flex size-10 items-center justify-center rounded border select-none {isActive
-						? `${option.activeClass} scale-[1.04]`
+						? `${option.activeClass}`
 						: 'border-neutral-700 bg-neutral-800 text-neutral-300 opacity-85 hover:bg-neutral-700 hover:opacity-100'}"
 				>
 					<Icon icon={option.icon} class="size-5" />
