@@ -43,7 +43,9 @@
 <div class="relative h-full w-full" onmouseenter={showPreview} onmouseleave={scheduleHidePreview}>
 	<button
 		type="button"
-		onclick={() => window_manager.toggleMinimize(item.id)}
+		onclick={() => {
+			window_manager.toggleMinimize(item.id);
+		}}
 		class={`group relative flex h-10 w-10 items-center justify-center border border-transparent hover:bg-blue-500/30 ${
 			item.minimized ? 'border-neutral-800 bg-neutral-800' : 'bg-blue-500/30'
 		}`}
