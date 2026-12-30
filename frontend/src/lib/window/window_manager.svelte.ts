@@ -107,6 +107,7 @@ export class WindowManager {
 				resolve
 			});
 
+
 			this.windows.set(id, instance);
 		});
 	}

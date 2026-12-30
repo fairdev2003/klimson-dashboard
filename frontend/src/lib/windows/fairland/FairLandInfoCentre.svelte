@@ -4,12 +4,29 @@
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import { Versions } from '$lib/dashboard/versions';
 	import KDEButton from '$lib/kde/KDEButton.svelte';
+	import { useWindow } from '$lib/window/window_context';
 
 	type Props = {
 		index_name: string;
 	};
 
 	let { index_name }: Props = $props();
+
+	const win = useWindow();
+
+	function handleChangeName() {
+		console.log(win);
+		const new_name = 'About Wayland :3';
+		if (!win) return;
+
+		if (win.name !== new_name) {
+			win.name = new_name;
+			win.icon = 'https://api.klimson.dev/interface/bucket/wayland.webp';
+		} else {
+			win.name = 'About Fairland';
+			win.icon = 'https://api.klimson.dev/interface/bucket/fairland.webp';
+		}
+	}
 </script>
 
 <div class="text-white w-full mb-4">
@@ -49,23 +66,7 @@
 		</div>
 
 		<div class="flex justify-end px-2">
-			<KDEButton
-				onclick={() => {
-					const window = window_manager.getByIndexName(index_name);
-					const new_name = 'About Wayland :3';
-					if (!window) return;
-
-					if (window.name !== new_name) {
-						window.name = new_name;
-						window.icon = 'https://api.klimson.dev/interface/bucket/wayland.webp';
-					} else {
-						window.name = 'About Fairland';
-						window.icon = `https://api.klimson.dev/interface/bucket/fairland.webp`;
-					}
-				}}
-				icon="withicons-soft3d:edit"
-				theme="base"
-			>
+			<KDEButton onclick={handleChangeName} icon="withicons-soft3d:edit" theme="base">
 				Change Name
 			</KDEButton>
 		</div>

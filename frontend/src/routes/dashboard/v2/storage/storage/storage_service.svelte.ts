@@ -160,13 +160,13 @@ class StorageService {
                 : '/dashboard/v2/storage';
 
             navigator.clipboard.writeText(targetUrl)
-            toast.show("Copied folder url to clipboard!")
+            toast.show({ message: "Copied folder url to clipboard!" })
             return;
         }
 
         const url = `${get(base_url)}/admin/v2/storage/get-file${storage_record.path}/${storage_record.file_name}`;
         navigator.clipboard.writeText(url)
-        toast.show("Copied to clipboard!")
+        toast.show({ message: "Copied file link to clipboard!" })
     }
 
     public CopyPath(path: string) {

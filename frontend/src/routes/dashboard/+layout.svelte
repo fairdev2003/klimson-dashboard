@@ -19,6 +19,7 @@
 	import KDEDashboardSearch from '$lib/kde/KDEDashboardSearch.svelte';
 	import WindowHost from '$lib/window/WindowHost.svelte';
 	import SquareLoader from './redis/(components)/SquareLoader.svelte';
+	import TaskBar from '$lib/windows/TaskBar.svelte';
 
 	onMount(async () => {
 		const preventZoom = (e: any) => {

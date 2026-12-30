@@ -11,6 +11,7 @@ class State {
 	public dockComponent: Component | undefined = $state(BaseDockComponent);
 	public sidebarChild: SidebarItemType | undefined = $state()
 	public sidebarItem: SidebarItemType | undefined = $state()
+	public previous
 
 
 	public latestRoutes: SidebarItemType[] = $state([])

@@ -14,7 +14,6 @@
 
 	let entries = $state<EmotionJournalEntry[]>(data.entries ?? []);
 	let refreshing = $state(false);
-	let deletingId = $state<number | null>(null);
 
 	$effect(() => {
 		entries = data.entries ?? [];
@@ -117,9 +116,7 @@
 	}
 
 	function openDeleteWindow(entry: EmotionJournalEntry) {
-		if (deletingId !== null) return;
 		const index = randomIndex({ name: 'delete-journal' });
-		deletingId = entry.id;
 
 		DeleteJournalWindow.index_name(index)
 			.setName(`Delete Journal #${entry.id} - Journalist`)
@@ -128,7 +125,6 @@
 				entry,
 				onDeleted: (deletedId: number) => {
 					entries = entries.filter((item) => item.id !== deletedId);
-					deletingId = null;
 					refreshEntries();
 				}
 			})
@@ -210,15 +206,11 @@
 							<button
 								type="button"
 								onclick={() => openDeleteWindow(entry)}
-								disabled={deletingId === entry.id}
 								title="Delete entry"
 								aria-label="Delete emotion journal entry"
 								class="rounded-md p-1 text-red-300/80 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-50"
 							>
-								<Icon
-									icon={deletingId === entry.id ? 'eos-icons:loading' : 'mdi:trash-can-outline'}
-									class="size-4"
-								/>
+								<Icon icon="mdi:trash-can-outline" class="size-4" />
 							</button>
 						</div>
 

@@ -1,4 +1,4 @@
-import type { Component } from 'svelte';
+import { setContext, type Component } from 'svelte';
 import type { WindowManager } from './window_manager.svelte';
 
 /**
@@ -155,6 +155,7 @@ export class WindowBuilder<
      */
     public setComponent<C extends Component<any>>(component: C): this {
         this._component = component; // Store target Svelte component
+
         return this; // Continue fluent chain
     }
 

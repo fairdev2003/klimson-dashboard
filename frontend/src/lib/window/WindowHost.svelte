@@ -15,6 +15,7 @@
 {#each window_manager.list as win (win.id)}
 	{@const Content = win.component}
 	<KDEModal
+		{win}
 		opened={true}
 		minimized={Boolean(win.minimized)}
 		bind:windowName={win.name}
@@ -32,10 +33,6 @@
 		}}
 		onMinimize={() => window_manager.minimize(win.id)}
 	>
-		<Content
-			{...win.props}
-			windowId={win.id}
-			close={(result?: unknown) => window_manager.close(win.id, result)}
-		/>
+		<Content {...win.props} />
 	</KDEModal>
 {/each}

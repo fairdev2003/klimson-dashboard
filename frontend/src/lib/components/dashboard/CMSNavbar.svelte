@@ -46,9 +46,11 @@
 			>
 				<Icon icon="ant-design:search-outlined" />
 			</button>
-			{#each window_manager.list as item (item.id)}
-				<TaskbarItem {item} />
-			{/each}
+			<div class="flex gap-1">
+				{#each window_manager.list as item (item.id)}
+					<TaskbarItem {item} />
+				{/each}
+			</div>
 		</div>
 	</div>
 

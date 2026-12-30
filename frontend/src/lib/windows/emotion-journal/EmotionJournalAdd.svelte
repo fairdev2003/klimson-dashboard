@@ -2,6 +2,7 @@
 	import { api } from '$lib/api/api';
 	import type { MoodScale } from '$lib/api/requests/journal';
 	import KDEButton from '$lib/kde/KDEButton.svelte';
+	import { useWindow } from '$lib/window/window_context';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import Icon from '@iconify/svelte';
 
@@ -30,6 +31,8 @@
 		activeClass: string;
 		dotClass: string;
 	};
+
+	const win = useWindow();
 
 	const scaleOptions: ScaleOption[] = [
 		{
@@ -153,7 +156,7 @@
 			});
 
 			onSaved?.();
-			window_manager.getByIndexName(index)?.close();
+			let window = window_manager.get(win.id)?.close();
 		} catch (err: any) {
 			errorMessage =
 				err?.response?.data?.message ??

@@ -4,7 +4,8 @@
 	import { scale } from 'svelte/transition';
 	import { window_manager } from '../window/window_manager.svelte';
 	import type { WindowBuilder } from '../window/window_builder.svelte';
-	import type { WindowCoords } from '$lib/window/window.types';
+	import type { WindowCoords, WindowInstance } from '$lib/window/window.types';
+	import { setWindowContext } from '$lib/window/window_context';
 
 	type Props = {
 		opened: boolean;
@@ -22,6 +23,7 @@
 		onMinimize?: () => void;
 		onFocus?: () => void;
 		children: Snippet;
+		win: WindowInstance;
 	};
 
 	let {
@@ -39,8 +41,13 @@
 		onClose,
 		onMinimize,
 		onFocus,
-		children
+		children,
+		win
 	}: Props = $props();
+
+	if (win) {
+		setWindowContext(win);
+	}
 
 	let offset = $state({ x: 0, y: 0 });
 	let dragging = $state(false);

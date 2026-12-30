@@ -2,6 +2,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { api } from '$lib/api/api';
 	import { debug } from '$lib/terminal/logic';
+	import { useWindow } from '$lib/window/window_context';
 	import { window_manager } from '$lib/window/window_manager.svelte';
 	import Icon from '@iconify/svelte';
 	import axios from 'axios';
@@ -13,13 +14,14 @@
 
 	let { id, terminal_index }: Props = $props();
 
+	const win = useWindow();
+
 	async function deleteFileOrFolder() {
 		try {
 			const response = await api.storage_v2.RemoveFile(String(id));
 
 			debug.system(response.data);
 			await invalidateAll();
-			window_manager.closeByIndexName(terminal_index);
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
 				debug.log(error.response?.data);

@@ -44,13 +44,48 @@ type AutoStartApp = {
 };
 
 const autoStartApps: AutoStartApp[] = [
-	// {
-	// 	name: 'Terminal',
-	// 	app: TerminalApp,
-	// 	indexName: 'terminal_startup_1',
-	// 	enabled: true,
-	// 	minimized: true
-	// }
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_1',
+		enabled: true,
+		minimized: true
+	},
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_2',
+		enabled: true,
+		minimized: true
+	},
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_3',
+		enabled: true,
+		minimized: true
+	},
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_4',
+		enabled: true,
+		minimized: true
+	},
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_5',
+		enabled: true,
+		minimized: true
+	},
+	{
+		name: 'Terminal',
+		app: TerminalApp,
+		indexName: 'terminal_startup_6',
+		enabled: true,
+		minimized: true
+	},
 ];
 
 
@@ -191,7 +226,7 @@ class DashboardClass {
 		debug.system("Terminal initialized. Type 'cmds' to view available commands");
 		terminal.set_terminal_naming(this.constants.TerminalNaming);
 
-		void this.runAutoStartApps();
+		// void this.runAutoStartApps();
 		return true;
 	}
 }
