@@ -5,4 +5,5 @@ export type EmotionJournalRecordProps = {
     refreshing: boolean;
     openDeleteWindow: (entry: EmotionJournalEntry) => void;
     openEditWindow: (entry: EmotionJournalEntry) => void;
+    isShown: boolean;
 }

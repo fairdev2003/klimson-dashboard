@@ -32,8 +32,6 @@
 		dotClass: string;
 	};
 
-	const win = useWindow();
-
 	const scaleOptions: ScaleOption[] = [
 		{
 			value: -3,
@@ -156,7 +154,7 @@
 			});
 
 			onSaved?.();
-			let window = window_manager.get(win.id)?.close();
+			let window = window_manager.getByIndexName(index)?.close();
 		} catch (err: any) {
 			errorMessage =
 				err?.response?.data?.message ??

@@ -6,8 +6,9 @@
 	import Icon from '@iconify/svelte';
 	import type { EmotionJournalRecordProps } from '../emotion_journal.types';
 
-	let { entry, refreshing, openDeleteWindow, openEditWindow }: EmotionJournalRecordProps = $props();
-	let hidden = $state<boolean>(false);
+	let { entry, refreshing, openDeleteWindow, openEditWindow, isShown }: EmotionJournalRecordProps =
+		$props();
+	let hidden = $derived(isShown);
 
 	const moodMeta: Record<MoodScale, { label: string; icon: string; badgeClass: string }> = {
 		[-3]: {

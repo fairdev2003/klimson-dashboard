@@ -112,11 +112,17 @@
 					class="relative h-30 my-2 verflow-hidden rounded bg-neutral-900"
 				>
 					<div
-						class="pointer-events-none absolute top-1/2 left-1/2 transform-gpu"
+						class="pointer-events-none absolute top-1/2 left-1/2 w-full transform-gpu"
 						style={`transform: translate(-50%, -50%) scale(${previewScale});`}
 					>
-						<div bind:clientWidth={contentW} class="backdrop-blur-xl" bind:clientHeight={contentH}>
-							<item.component {...item.props} />
+						<div
+							bind:clientWidth={contentW}
+							class="backdrop-blur-xl w-full"
+							bind:clientHeight={contentH}
+						>
+							<div class="w-full h-full">
+								<item.component {...item.props} />
+							</div>
 						</div>
 					</div>
 				</div>

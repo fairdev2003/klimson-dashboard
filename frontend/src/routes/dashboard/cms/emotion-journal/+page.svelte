@@ -15,6 +15,7 @@
 
 	let entries = $state<EmotionJournalEntry[]>(data.entries ?? []);
 	let refreshing = $state<boolean>(false);
+	let shown = $state(false);
 
 	$effect(() => {
 		entries = data.entries ?? [];
@@ -91,6 +92,17 @@
 		<div class="flex items-center gap-1">
 			<button
 				type="button"
+				onclick={() => {
+					shown = !shown;
+				}}
+				title="Delete entry"
+				aria-label="Delete emotion journal entry"
+				class="rounded-md p-1 text-neutral-400 hover:bg-white/10 disabled:opacity-50"
+			>
+				<Icon icon={shown ? 'dashicons:hidden' : 'bx:show'} class="size-4" />
+			</button>
+			<button
+				type="button"
 				onclick={refreshEntries}
 				disabled={refreshing}
 				title="Refresh"
@@ -124,7 +136,13 @@
 			</div>
 		{:else}
 			{#each entries as entry (entry.id)}
-				<EmotionJournalRecord {entry} {openEditWindow} {openDeleteWindow} {refreshing} />
+				<EmotionJournalRecord
+					{entry}
+					{openEditWindow}
+					{openDeleteWindow}
+					{refreshing}
+					isShown={shown}
+				/>
 			{/each}
 		{/if}
 	</div>
