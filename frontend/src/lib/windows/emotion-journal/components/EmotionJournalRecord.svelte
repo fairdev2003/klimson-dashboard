@@ -74,7 +74,6 @@
 
 		if (diffDays === 0) return `Today, ${time}`;
 		if (diffDays === 1) return `Yesterday, ${time}`;
-		if (diffDays > 1 && diffDays < 7) return `${diffDays} days ago, ${time}`;
 
 		const formattedDate = new Intl.DateTimeFormat('pl-PL', {
 			day: '2-digit',

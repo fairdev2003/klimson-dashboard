@@ -167,7 +167,7 @@
 	}
 </script>
 
-<div class="flex flex-col gap-3 p-2">
+<div class="flex flex-col gap-3 p-2 w-full h-full">
 	<p class="px-1 text-sm">Add new day of emotion journal '{todayLabel}'</p>
 
 	<div class="flex flex-col gap-2">

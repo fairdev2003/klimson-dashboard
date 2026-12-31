@@ -7,3 +7,7 @@ export type EmotionJournalRecordProps = {
     openEditWindow: (entry: EmotionJournalEntry) => void;
     isShown: boolean;
 }
+
+export type EmotionJournalStatsProps = {
+    entries: EmotionJournalEntry[]
+}

@@ -136,7 +136,7 @@
 			></div>
 		{/if}
 
-		<div class="relative flex h-full w-full items-center justify-center p-4">
+		<div class="relative flex h-screen w-screen items-center justify-center p-4">
 			<div
 				transition:scale={{ duration: 300, start: 0.9 }}
 				class="pointer-events-auto flex h-90 flex-col rounded-md border border-neutral-700 bg-neutral-900 shadow-2xl"

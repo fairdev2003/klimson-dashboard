@@ -4,6 +4,7 @@
 	import {
 		CreateNewJournalWindow,
 		DeleteJournalWindow,
+		JournalStatsWindow,
 		UpdateJournalWindow
 	} from '$lib/windows/journal_components';
 	import { invalidateAll } from '$app/navigation';
@@ -76,7 +77,20 @@
 			})
 			.open();
 	}
+
+	function toggleShown() {
+		shown = !shown;
+	}
+
+	function openStatsWindow() {
+		JournalStatsWindow.setName('Journal Stats - Journalist').setProps({ entries }).open();
+	}
 </script>
+
+<svelte:head>
+	<title>Emotion Journal</title>
+	<meta name="description" content="Panel Admina HarcQuiz" />
+</svelte:head>
 
 <div
 	class="mx-auto flex h-full w-2xl flex-col gap-4 rounded-md border border-neutral-700 bg-neutral-950"
@@ -92,14 +106,21 @@
 		<div class="flex items-center gap-1">
 			<button
 				type="button"
-				onclick={() => {
-					shown = !shown;
-				}}
+				onclick={toggleShown}
 				title="Delete entry"
 				aria-label="Delete emotion journal entry"
 				class="rounded-md p-1 text-neutral-400 hover:bg-white/10 disabled:opacity-50"
 			>
 				<Icon icon={shown ? 'dashicons:hidden' : 'bx:show'} class="size-4" />
+			</button>
+			<button
+				type="button"
+				onclick={openStatsWindow}
+				title="Overall Stats"
+				aria-label="See overall stats"
+				class="rounded-md p-1 text-neutral-400 hover:bg-white/10 disabled:opacity-50"
+			>
+				<Icon icon="gridicons:stats-alt" class="size-4" />
 			</button>
 			<button
 				type="button"

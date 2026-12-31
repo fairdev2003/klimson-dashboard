@@ -1,6 +1,8 @@
 import { window_manager } from "$lib/window/window_manager.svelte"
 import { randomIndex } from "./apps"
+import type { EmotionJournalStatsProps } from "./emotion-journal/emotion_journal.types"
 import EmotionalJournalDelete from "./emotion-journal/EmotionalJournalDelete.svelte"
+import EmotionalJournalStats from "./emotion-journal/EmotionalJournalStats.svelte"
 import EmotionJournalAdd from "./emotion-journal/EmotionJournalAdd.svelte"
 import EmotionJournalUpdate from "./emotion-journal/EmotionJournalUpdate.svelte"
 
@@ -30,5 +32,14 @@ export const DeleteJournalWindow = window_manager
     .setIcon(emotional_journal_icon)
     .setCloseOnBackdrop(false)
     .setWidth('35rem')
+    .setHeight('auto')
+    .setModal(false)
+
+export const JournalStatsWindow = window_manager
+    .index_name<EmotionJournalStatsProps>("journal-stats")
+    .setComponent(EmotionalJournalStats)
+    .setIcon(emotional_journal_icon)
+    .setCloseOnBackdrop(false)
+    .setWidth('40rem')
     .setHeight('auto')
     .setModal(false)
